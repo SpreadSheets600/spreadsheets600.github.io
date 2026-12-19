@@ -7,7 +7,7 @@ const PER_PAGE = 100;
 
 const token = process.env.GITHUB_TOKEN || process.env.GITHUB_PAT || "";
 
-const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${PER_PAGE}&type=owner`, {
+const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=${PER_PAGE}&type=owner`, {
   headers: {
     Accept: "application/vnd.github+json",
     "User-Agent": "Astro-Portfolio",

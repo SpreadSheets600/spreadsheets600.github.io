@@ -93,7 +93,7 @@ export async function fetchPublicRepos(username: string, tokenOverride?: string)
 		const controller = new AbortController();
 		const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-		const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=200&type=owner`, {
+		const response = await fetch(`https://api.github.com/users/${username}/repos?sort=pushed&per_page=100&type=owner`, {
 			headers: {
 				Accept: "application/vnd.github+json",
 				"X-GitHub-Api-Version": "2022-11-28",
