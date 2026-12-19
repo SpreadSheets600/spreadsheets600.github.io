@@ -9,7 +9,6 @@ const tileSkeletons = Array(6).fill(0);
 		</div>
 		<h2 class="text-2xl font-bold text-white">GitHub Activity</h2>
 		<span id="gh-status" class="hidden max-w-full truncate rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/60"></span>
-		<span id="gh-sync" class="ml-auto text-xs text-white/40"></span>
 	</div>
 
 	<div id="gh-root" class="space-y-4">
@@ -24,12 +23,11 @@ const tileSkeletons = Array(6).fill(0);
 </section>
 
 <script>
-	import { onSnapshot, pick, refresh, snapshotTime } from "../../lib/api";
-	import { html, toHtml, fmt, timeAgo, longDate, esc, raw } from "../../lib/format";
+	import { onSnapshot, pick, refresh } from "../../lib/api";
+	import { html, toHtml, fmt, longDate, esc, raw } from "../../lib/format";
 	import { observeReveals } from "../../lib/fx";
 
 	const root = document.getElementById("gh-root")!;
-	const syncEl = document.getElementById("gh-sync")!;
 	const statusEl = document.getElementById("gh-status")!;
 
 	const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -190,8 +188,6 @@ const tileSkeletons = Array(6).fill(0);
 
 	onSnapshot((snapshot, meta) => {
 		const g = pick(snapshot, "github");
-		const time = snapshotTime(snapshot);
-		syncEl.textContent = time ? `${meta.error ? "Offline · " : ""}Updated ${timeAgo(time)}` : "";
 
 		if (!g) {
 			if (last === "error" || !snapshot && !meta.error) return;
