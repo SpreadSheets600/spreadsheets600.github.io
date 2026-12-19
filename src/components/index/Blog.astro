@@ -1,0 +1,57 @@
+---
+const BLOG = "https://blogs.spreadsheets600.xyz";
+
+interface Post {
+	title: string;
+	url: string;
+	date: Date;
+	excerpt: string;
+}
+
+const decode = (value: string) =>
+	value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, entity: string) => ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" })[entity]!);
+
+const tag = (item: string, name: string) => decode(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? "").trim();
+
+let posts: Post[] = [];
+try {
+	const response = await fetch(`${BLOG}/rss.xml`, { signal: AbortSignal.timeout(10000) });
+	const xml = response.ok ? await response.text() : "";
+	posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+		.map(([, item]) => ({ title: tag(item, "title"), link: new URL(tag(item, "link")), date: new Date(tag(item, "pubDate")), excerpt: tag(item, "description") }))
+		// The feed also carries bookmarked links; only show written posts. It still uses the old domain, so rebase onto the live one.
+		.filter((post) => post.link.pathname.startsWith("/blog/"))
+		.slice(0, 3)
+		.map(({ link, ...post }) => ({ ...post, url: BLOG + link.pathname }));
+} catch {
+	// Feed unreachable at build time: the section is simply left out.
+}
+---
+
+{
+	posts.length > 0 && (
+		<section id="blog" class="scroll-mt-24 mt-8 sm:mt-12">
+			<div class="mb-8 flex items-center gap-3">
+				<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
+					<i class="ph-light ph-article text-2xl" />
+				</div>
+				<h2 class="text-2xl font-bold text-white">Latest Posts</h2>
+				<a href={BLOG} target="_blank" rel="noopener noreferrer" class="ml-auto text-sm text-white/50 transition-colors hover:text-white">
+					All posts <i class="ph ph-arrow-up-right" />
+				</a>
+			</div>
+
+			<div class="grid gap-4 sm:gap-6 md:grid-cols-3">
+				{posts.map((post) => (
+					<a href={post.url} target="_blank" rel="noopener noreferrer" class="card-shell group flex flex-col p-5 hover:-translate-y-1 hover:bg-black/35">
+						<time datetime={post.date.toISOString()} class="text-xs text-white/40">
+							{post.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+						</time>
+						<h3 class="mt-2 font-semibold text-white group-hover:underline">{post.title}</h3>
+						{post.excerpt && <p class="mt-2 line-clamp-3 text-sm text-white/60">{post.excerpt}</p>}
+					</a>
+				))}
+			</div>
+		</section>
+	)
+}

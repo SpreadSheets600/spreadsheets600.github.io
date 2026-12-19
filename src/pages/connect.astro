@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
 
 import LinksCard from "../components/connect/LinksCard.astro";
 import SteamCard from "../components/connect/SteamCard.astro";
@@ -19,29 +20,18 @@ const sections = [
 
 <Layout title="Connect | SpreadSheets600">
 	<div class="py-8 sm:py-16 flex-1">
-		<header class="mb-8 sm:mb-12" data-reveal>
-			<div class="card-shell-lg p-6 sm:p-8">
-				<div class="relative z-10 flex flex-col gap-6">
-					<div class="max-w-2xl">
-						<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
-							<span class="bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent">Connections</span>
-						</h1>
-						<p class="mt-3 text-sm text-white/60 sm:text-base">Where I hang out, what I play, listen to and watch.</p>
-					</div>
-
-					<nav class="flex flex-wrap gap-2" aria-label="Sections">
-						{
-							sections.map((section) => (
-								<a href={`#${section.id}`} class="lift inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 hover:border-white/25 hover:text-white">
-									<i class={`ph ${section.icon}`} />
-									{section.label}
-								</a>
-							))
-						}
-					</nav>
-				</div>
-			</div>
-		</header>
+		<PageHeader title="Connect" subtitle="Where I hang out, what I play, listen to and watch." icon="ph-link" subtitleId="connect-status">
+			<nav slot="aside" class="flex flex-wrap gap-2" aria-label="Sections">
+				{
+					sections.map((section) => (
+						<a href={`#${section.id}`} class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
+							<i class={`ph ${section.icon}`} />
+							{section.label}
+						</a>
+					))
+				}
+			</nav>
+		</PageHeader>
 
 		<section id="social-links" class="scroll-mt-24 mb-12">
 			<LinksCard />
@@ -84,3 +74,17 @@ const sections = [
 		</section>
 	</div>
 </Layout>
+
+<script>
+	import { onSnapshot, pick } from "../lib/api";
+
+	const status = document.getElementById("connect-status")!;
+	const LABEL: Record<string, string> = { online: "Online", idle: "Idle", dnd: "Busy" };
+
+	onSnapshot((snapshot) => {
+		const presence = pick(snapshot, "discord")?.presence;
+		if (!presence) return;
+		const activity = presence.activity?.name ? ` · ${presence.activity.name}` : "";
+		status.textContent = presence.status === "offline" ? "Offline right now. Links below still work." : `${LABEL[presence.status] ?? "Online"}${activity}`;
+	});
+</script>

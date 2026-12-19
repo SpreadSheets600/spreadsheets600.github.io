@@ -1,0 +1,151 @@
+---
+import featuredConfig from "../../data/featured-projects.json";
+import socialConfig from "../../data/social-links.json";
+
+const projects = featuredConfig.projects.filter((project) => project.enabled !== false).map((project) => ({ name: project.title, url: project.homepage || project.github || `https://github.com/SpreadSheets600/${project.repo}` }));
+const socials = socialConfig.links.filter((link) => link.enabled !== false && link.url.startsWith("http")).map((link) => ({ name: link.title.toLowerCase(), url: link.url }));
+---
+
+<section id="terminal" class="scroll-mt-24 mt-8 sm:mt-12">
+	<div class="mb-8 flex items-center gap-3">
+		<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
+			<i class="ph-light ph-terminal-window text-2xl"></i>
+		</div>
+		<h2 class="text-2xl font-bold text-white">Terminal</h2>
+		<span class="ml-auto hidden text-xs text-white/40 sm:inline">type <code>help</code> to look around</span>
+	</div>
+
+	<div class="card-shell-lg overflow-hidden font-mono text-[13px] sm:text-sm" data-projects={JSON.stringify(projects)} data-socials={JSON.stringify(socials)} id="term">
+		<div class="relative z-10 flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+			<span class="h-3 w-3 rounded-full bg-rose-400/80"></span>
+			<span class="h-3 w-3 rounded-full bg-amber-300/80"></span>
+			<span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+			<span class="ml-2 text-xs text-white/40">guest@spreadsheets600: ~</span>
+		</div>
+		<div id="term-log" class="relative z-10 h-72 overflow-y-auto p-4 leading-relaxed text-white/80" role="log" aria-live="polite"></div>
+		<form id="term-form" class="relative z-10 flex items-center gap-2 border-t border-white/10 px-4 py-3">
+			<label for="term-input" class="shrink-0 text-emerald-300">guest@s600:~$</label>
+			<input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="min-w-0 flex-1 bg-transparent text-white caret-emerald-300 outline-none placeholder:text-white/25" placeholder="help" />
+		</form>
+	</div>
+</section>
+
+<script>
+	import { onSnapshot, pick, type Snapshot } from "../../lib/api";
+	import { duration } from "../../lib/format";
+
+	type Link = { name: string; url: string };
+
+	const root = document.getElementById("term")!;
+	const log = document.getElementById("term-log")!;
+	const form = document.getElementById("term-form") as HTMLFormElement;
+	const input = document.getElementById("term-input") as HTMLInputElement;
+	const projects: Link[] = JSON.parse(root.dataset.projects!);
+	const socials: Link[] = JSON.parse(root.dataset.socials!);
+
+	let snapshot: Snapshot | null = null;
+	onSnapshot((next) => (snapshot = next ?? snapshot));
+
+	const LOADING = "still fetching live data, try again in a second";
+
+	const list = (links: Link[]) => links.map((link, i) => `  ${String(i + 1).padStart(2)}. ${link.name.padEnd(22)} ${link.url}`).join("\n");
+
+	const COMMANDS: Record<string, { help: string; run: (args: string[]) => string }> = {
+		help: { help: "list commands", run: () => Object.entries(COMMANDS).map(([name, cmd]) => `  ${name.padEnd(10)} ${cmd.help}`).join("\n") },
+		whoami: { help: "who is this", run: () => "Soham Maity (SpreadSheets600). I build small utilities and automations that take the boring parts out of everyday work." },
+		education: { help: "where I study", run: () => "  B.Tech       Bengal Institute of Technology\n  BS (Data Science)  IIT Madras" },
+		projects: { help: "featured projects, `open <n>` to visit", run: () => `${list(projects)}\n\nAll of them: /projects` },
+		socials: { help: "where to find me, `open <name>` to visit", run: () => list(socials) },
+		stats: {
+			help: "coding time from WakaTime",
+			run: () => {
+				const waka = pick(snapshot, "wakatime");
+				if (!waka) return LOADING;
+				const top = waka.languages?.filter((language: { name: string }) => language.name !== "Other").slice(0, 3).map((language: { name: string }) => language.name).join(", ");
+				return `  this week   ${duration(waka.weekSeconds)}\n  all time    ${Math.floor(waka.totalSeconds / 3600)} hrs\n  top langs   ${top}`;
+			},
+		},
+		now: {
+			help: "what I'm up to right now",
+			run: () => {
+				if (!snapshot) return LOADING;
+				const presence = pick(snapshot, "discord")?.presence;
+				const spotify = pick(snapshot, "spotify");
+				const track = spotify?.playing ? spotify : spotify?.lastPlayed;
+				return [
+					`  discord   ${presence ? `${presence.status}${presence.activity?.name ? ` · ${presence.activity.name}` : ""}` : "unknown"}`,
+					track ? `  spotify   ${spotify.playing ? "playing" : "last played"} ${track.title} · ${track.artists}` : null,
+				]
+					.filter(Boolean)
+					.join("\n");
+			},
+		},
+		anime: {
+			help: "latest anime from AniList",
+			run: () => {
+				const anilist = pick(snapshot, "anilist");
+				if (!anilist) return LOADING;
+				const latest = anilist.latestAnime;
+				return `  latest    ${latest.title} (${latest.progress}/${latest.total ?? "?"}, ${latest.status.toLowerCase()})\n  total     ${anilist.anime.count} anime, ${anilist.anime.episodesWatched} episodes`;
+			},
+		},
+		open: {
+			help: "open a project number or social name",
+			run: ([target = ""]) => {
+				const link = projects[Number(target) - 1] ?? socials.find((social) => social.name === target.toLowerCase());
+				if (!link) return `open: nothing called "${target}". Try \`projects\` or \`socials\`.`;
+				window.open(link.url, "_blank", "noopener");
+				return `opening ${link.url}`;
+			},
+		},
+		cv: { help: "download my CV", run: () => (window.open("/CV.pdf", "_blank"), "opening CV.pdf") },
+		contact: { help: "send me a message", run: () => (document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), "scrolling to the contact form") },
+		clear: { help: "clear the screen", run: () => ((log.textContent = ""), "") },
+	};
+
+	const EASTER_EGGS: Record<string, string> = {
+		sudo: "nice try. this incident will be reported.",
+		ls: "about.txt  projects/  socials/  definitely-not-secrets.env",
+		"rm -rf /": "no.",
+		exit: "there is no escape. try `help`.",
+		vim: "you are now stuck in vim. just kidding, type `help`.",
+	};
+
+	const print = (text: string, className = "") => {
+		if (!text) return;
+		const line = document.createElement("pre");
+		line.className = `whitespace-pre-wrap break-words ${className}`;
+		line.textContent = text;
+		log.append(line);
+		log.scrollTop = log.scrollHeight;
+	};
+
+	const history: string[] = [];
+	let cursor = 0;
+
+	print("Welcome to s600 shell. Type `help` to see what's here.", "text-white/50");
+
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const raw = input.value.trim();
+		input.value = "";
+		print(`guest@s600:~$ ${raw}`, "text-white");
+		if (!raw) return;
+		history.push(raw);
+		cursor = history.length;
+
+		const [name, ...args] = raw.split(/\s+/);
+		const command = COMMANDS[name.toLowerCase()];
+		const egg = EASTER_EGGS[raw.toLowerCase()] ?? EASTER_EGGS[name.toLowerCase()];
+		print(command ? command.run(args) : (egg ?? `${name}: command not found. Try \`help\`.`), command ? "" : "text-white/60");
+	});
+
+	input.addEventListener("keydown", (event) => {
+		if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+		event.preventDefault();
+		cursor = Math.max(0, Math.min(history.length, cursor + (event.key === "ArrowUp" ? -1 : 1)));
+		input.value = history[cursor] ?? "";
+	});
+
+	log.addEventListener("click", () => input.focus());
+</script>
