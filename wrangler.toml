@@ -8,6 +8,7 @@ pages_build_output_dir = "dist"
 # STEAM_API_KEY = "your-steam-api-key"
 # GITHUB_TOKEN = "your-github-pat"
 # RAWG_API_KEY = "your-rawg-api-key"
+# DISCORD_WEBHOOK_URL: contact form target; set as a secret in the Cloudflare dashboard (and in .env for dev), never commit it
 
 # Required for session support (optional - remove if not using sessions)
 # [[kv_namespaces]]
