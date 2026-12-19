@@ -99,11 +99,16 @@ const languageSegments =
 	<main class="py-8 sm:py-16 flex-1">
 		<PageHeader title="Projects" subtitle="Everything I've built in public, most recently active first." icon="ph-folder-open">
 			<ul slot="aside" class="flex flex-wrap gap-2 text-xs">
-				<li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-white/70">
-					<i class="ph ph-git-branch" /><span class="font-semibold text-white">{repoCountLabel}</span> repositories
+				<li>
+					<a href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`} target="_blank" rel="noopener noreferrer" class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
+						<i class="ph ph-git-branch" /><span class="font-semibold text-white">{repoCountLabel}</span> repositories
+					</a>
 				</li>
-				<li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-white/70">
-					<i class="ph ph-star" /><span class="font-semibold text-white">{starCountLabel}</span> stars
+				<li>
+					{/* The count is stars received, so this opens the repos sorted by stars (the profile's Stars tab lists repos starred by me). */}
+					<a href={`https://github.com/${GITHUB_USERNAME}?tab=repositories&sort=stargazers`} target="_blank" rel="noopener noreferrer" class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
+						<i class="ph ph-star" /><span class="font-semibold text-white">{starCountLabel}</span> stars
+					</a>
 				</li>
 			</ul>
 			{
