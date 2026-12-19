@@ -1,58 +1,163 @@
 ---
 ---
 
-<header class="relative py-12 sm:py-16 lg:py-20">
-	<div
-		class="grid items-center gap-8 lg:gap-10 lg:grid-cols-2 justify-center"
-	>
-		<div class="flex flex-col items-center text-center order-2 lg:order-1">
-			<h1
-				class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white"
-			>
-				<span
-					class="bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent"
-				>
-					「 SOHAM MAITY 」
-				</span>
-			</h1>
-			<p class="mt-4 max-w-xl text-white/80 text-sm sm:text-base">
-				Computer Science Major • Tech Enthusiast • Anime Lover • Blogger
-			</p>
-			<div class="mt-6 flex flex-wrap gap-3 justify-center">
-				<a href="/projects" class="btn-outline"
-					>View Projects <i class="ph ph-arrow-right"></i></a
-				>
-				<a href="#contact" class="btn-outline"
-					>Contact Me <i class="ph ph-address-book"></i></a
-				>
-				<a
-					href="https://blogs.spreadsheets600.buzz"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="btn-outline">My Blog <i class="ph ph-article"></i></a
-				>
-				<a
-					href="/CV.pdf"
-					download="Soham-Maity-CV.pdf"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="btn-outline"
-					>Download CV<i class="ph ph-download"></i></a
-				>
-			</div>
-		</div>
-		<div class="flex justify-center lg:justify-end order-1 lg:order-2">
-			<div class="relative">
-				<div
-					class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-white/20 via-white/10 to-transparent blur-xl"
-				>
-				</div>
-				<img
-					src="https://avatars.githubusercontent.com/u/115402296?v=4&s=640" width="320" height="320" fetchpriority="high" decoding="async"
-					alt="Soham profile picture"
-					class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-2xl object-cover ring-1 ring-white/20 shadow-[0_0_40px_rgba(255,255,255,0.15)]"
-				/>
-			</div>
-		</div>
-	</div>
+<header class="relative py-14 sm:py-20 lg:py-28">
+  <div class="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+    <div class="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+      <h1 class="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        Soham Maity
+      </h1>
+      <p class="mt-5 min-h-[4.5rem] max-w-xl text-base text-white/75 sm:min-h-0 sm:text-lg">
+        I build <span id="hero-word" class="hero-word font-medium text-white">small utilities</span> that take the boring parts out of everyday work. Online as <span class="font-mono text-white">SpreadSheets600</span>.
+      </p>
+      <ul id="now-strip" class="mt-5 flex min-h-7 flex-wrap justify-center gap-2 text-xs text-white/70 lg:justify-start" aria-live="polite"></ul>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+        <a href="/projects" class="btn-solid">
+          View Projects <i class="ph ph-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn-outline">
+          Contact Me <i class="ph ph-address-book"></i>
+        </a>
+        <div class="flex w-full items-center justify-center gap-4 sm:w-auto sm:border-l sm:border-white/15 sm:pl-4">
+          <a
+            href="https://blogs.spreadsheets600.xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-1 text-sm text-white/60 transition-colors hover:text-white"
+          >
+            <i class="ph ph-article"></i> Blog
+          </a>
+          <a
+            href="/CV.pdf"
+            download="Soham-Maity-CV.pdf"
+            class="inline-flex items-center gap-1.5 px-1 text-sm text-white/60 transition-colors hover:text-white"
+          >
+            <i class="ph ph-download"></i> CV
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="order-1 flex justify-center lg:order-2">
+      <button type="button" id="avatar" class="avatar-btn relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/40" aria-label="Say hi">
+        <img
+          src="https://avatars.githubusercontent.com/u/115402296?v=4&s=640"
+          width="288"
+          height="288"
+          fetchpriority="high"
+          decoding="async"
+          alt="Soham's pixel-art avatar"
+          class="h-40 w-40 rounded-3xl object-cover ring-1 ring-white/15 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+          style="image-rendering: pixelated"
+        />
+        <span id="avatar-bubble" class="avatar-bubble absolute -top-3 left-1/2 whitespace-nowrap rounded-xl border border-white/15 bg-black/80 px-3 py-1.5 text-xs text-white shadow-lg backdrop-blur" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
 </header>
+
+<script>
+  import { onSnapshot, pick } from "../../lib/api";
+  import { html, toHtml } from "../../lib/format";
+  import { prefersReducedMotion } from "../../lib/fx";
+
+  const strip = document.getElementById("now-strip")!;
+
+  const DOT: Record<string, string> = {
+    online: "bg-emerald-400",
+    idle: "bg-amber-400",
+    dnd: "bg-rose-500",
+  };
+
+  onSnapshot((snapshot) => {
+    const presence = pick(snapshot, "discord")?.presence;
+    const spotify = pick(snapshot, "spotify");
+    const topLanguage = pick(snapshot, "wakatime")?.languages?.find((language: any) => language.name !== "Other")?.name;
+    const track = spotify?.playing ? spotify : null;
+
+    const online = presence && presence.status !== "offline";
+
+    const chip = (icon: unknown, text: unknown) =>
+      html`<li class="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-white/10 bg-white/5 px-3 py-1">${icon}${text}</li>`;
+
+    const parts = [
+      online
+        ? chip(html`<span class="h-2 w-2 shrink-0 rounded-full ${DOT[presence.status] ?? "bg-slate-500"}"></span>`, presence.activity?.name ?? (presence.status === "dnd" ? "Busy" : "Online"))
+        : null,
+      topLanguage ? chip(html`<i class="ph ph-code"></i>`, `coding in ${topLanguage} this week`) : null,
+      track?.title ? chip(html`<i class="ph ph-music-notes"></i>`, `${track.title} · ${track.artists}`) : null,
+    ].filter(Boolean);
+
+    strip.innerHTML = parts.map((part) => toHtml(part!)).join("");
+  });
+
+  const WORDS = ["small utilities", "automations", "CLI tools", "browser extensions", "tiny web apps"];
+  const word = document.getElementById("hero-word")!;
+  if (!prefersReducedMotion()) {
+    let index = 0;
+    window.setInterval(() => {
+      word.classList.add("is-out");
+      window.setTimeout(() => {
+        index = (index + 1) % WORDS.length;
+        word.textContent = WORDS[index];
+        word.classList.remove("is-out");
+      }, 250);
+    }, 2800);
+  }
+
+  const QUIPS = ["hi! o/", "probably automating something", "yes, the hair is pixels", "try Ctrl+K", "I should be studying", "there's a terminal below :)"];
+  const avatar = document.getElementById("avatar")!;
+  const bubble = document.getElementById("avatar-bubble")!;
+  let quip = -1;
+  let hideTimer: number | undefined;
+  avatar.addEventListener("click", () => {
+    quip = (quip + 1) % QUIPS.length;
+    bubble.textContent = QUIPS[quip];
+    avatar.classList.remove("is-waving");
+    void avatar.offsetWidth; // restart the wiggle animation on repeated clicks
+    avatar.classList.add("is-waving", "is-talking");
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => avatar.classList.remove("is-talking"), 2200);
+  });
+</script>
+
+<style>
+  .hero-word {
+    display: inline-block;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .hero-word.is-out {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .avatar-btn img {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .avatar-btn:hover img {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  .avatar-btn.is-waving img {
+    animation: wiggle 0.5s ease;
+  }
+
+  .avatar-bubble {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .avatar-btn.is-talking .avatar-bubble {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+
+  @keyframes wiggle {
+    25% { transform: rotate(-5deg); }
+    50% { transform: rotate(4deg); }
+    75% { transform: rotate(-2deg); }
+  }
+</style>

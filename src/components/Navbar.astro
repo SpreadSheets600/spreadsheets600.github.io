@@ -1,160 +1,121 @@
 ---
 const { pathname } = Astro.url;
 
-const isActive = (path: string) => {
-	if (path === "/") {
-		return pathname === "/";
-	}
-	return pathname.startsWith(path);
-};
+const isActive = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
 
 const navLinks = [
-	{ name: "Home", path: "/" },
-	{ name: "Projects", path: "/projects" },
-	{ name: "Connect", path: "/connect" },
-	{ name: "Blogs", path: "https://blogs.spreadsheets600.buzz" },
+  { name: "Home", path: "/" },
+  { name: "Projects", path: "/projects" },
+  { name: "Connect", path: "/connect" },
+  { name: "Blogs", path: "https://blogs.spreadsheets600.xyz" },
 ];
+const external = (path: string) => path.startsWith("http");
 ---
 
-<nav
-	class="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl"
->
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="flex h-16 items-center justify-between">
-			<a href="/" class="text-lg font-semibold tracking-wide">
-				<span
-					class="bg-gradient-to-r from-white via-white/80 to-white/60 bg-clip-text text-transparent"
-				>
-					SpreadSheets600
-				</span>
-			</a>
+<nav class="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href="/" class="group flex items-center gap-2.5 rounded-md text-lg font-semibold tracking-wide outline-none focus-visible:ring-2 focus-visible:ring-white/40">
+        <img src="https://avatars.githubusercontent.com/u/115402296?v=4&s=64" width="28" height="28" alt="" class="h-7 w-7 rounded-md ring-1 ring-white/15 transition-transform duration-300 group-hover:-rotate-6" style="image-rendering: pixelated" />
+        <span class="bg-gradient-to-r from-white via-white/80 to-white/60 bg-clip-text text-transparent">SpreadSheets600</span>
+      </a>
 
-			<ul class="hidden gap-8 md:flex">
-				{
-					navLinks.map((link) => (
-						<li>
-							<a
-								href={link.path}
-								class:list={[
-									"nav-link",
-									{ active: isActive(link.path) },
-								]}
-								target={
-									link.path.startsWith("http")
-										? "_blank"
-										: undefined
-								}
-								rel={
-									link.path.startsWith("http")
-										? "noopener noreferrer"
-										: undefined
-								}
-							>
-								{link.name}
-							</a>
-						</li>
-					))
-				}
-			</ul>
+      <div class="flex items-center gap-6 md:gap-8">
+        <ul class="hidden gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.path}
+                class:list={["nav-link", { active: isActive(link.path) }]}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                target={external(link.path) ? "_blank" : undefined}
+                rel={external(link.path) ? "noopener noreferrer" : undefined}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-			<button
-				id="mobile-menu-btn"
-				class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-white/70 hover:text-white hover:bg-white/10 transition"
-				aria-label="Toggle Menu"
-			>
-				<i id="menu-icon-list" class="ph ph-list text-xl"></i>
-				<i id="menu-icon-x" class="ph ph-x text-xl hidden"></i>
-			</button>
-		</div>
-	</div>
+        <div class="flex items-center gap-1">
+          <button type="button" data-open-palette class="icon-btn" aria-label="Search (Ctrl K)" title="Search (Ctrl K)">
+            <i class="ph ph-magnifying-glass text-lg"></i>
+          </button>
+          <!-- Wrapper carries md:hidden: the scoped .icon-btn display would otherwise override it. -->
+          <div class="md:hidden">
+            <button id="mobile-menu-btn" type="button" class="icon-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <i class="ph ph-list text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-	<div
-		id="mobile-menu"
-		class="hidden border-t border-white/10 bg-black/40 backdrop-blur-xl md:hidden"
-	>
-		<div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-			<ul class="grid gap-2">
-				{
-					navLinks.map((link) => (
-						<li>
-							<a
-								href={link.path}
-								class:list={[
-									"mobile-nav-link",
-									{ active: isActive(link.path) },
-								]}
-								target={
-									link.path.startsWith("http")
-										? "_blank"
-										: undefined
-								}
-								rel={
-									link.path.startsWith("http")
-										? "noopener noreferrer"
-										: undefined
-								}
-							>
-								{link.name}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</div>
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-black/40 backdrop-blur-xl md:hidden">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <ul class="grid gap-2">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.path}
+              class:list={["mobile-nav-link", { active: isActive(link.path) }]}
+              target={external(link.path) ? "_blank" : undefined}
+              rel={external(link.path) ? "noopener noreferrer" : undefined}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </nav>
 
 <script>
-	const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-	const mobileMenu = document.getElementById("mobile-menu");
-	const menuIconList = document.getElementById("menu-icon-list");
-	const menuIconX = document.getElementById("menu-icon-x");
-
-	if (mobileMenuBtn && mobileMenu && menuIconList && menuIconX) {
-		mobileMenuBtn.addEventListener("click", () => {
-			const isExpanded = !mobileMenu.classList.contains("hidden");
-
-			if (isExpanded) {
-				mobileMenu.classList.add("hidden");
-				menuIconList.classList.remove("hidden");
-				menuIconX.classList.add("hidden");
-			} else {
-				mobileMenu.classList.remove("hidden");
-				menuIconList.classList.add("hidden");
-				menuIconX.classList.remove("hidden");
-			}
-		});
-
-		const mobileLinks = mobileMenu.querySelectorAll("a");
-		mobileLinks.forEach((link) => {
-			link.addEventListener("click", () => {
-				mobileMenu.classList.add("hidden");
-				menuIconList.classList.remove("hidden");
-				menuIconX.classList.add("hidden");
-			});
-		});
-	}
+  const menuButton = document.getElementById("mobile-menu-btn")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle("hidden", !open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.querySelector("i")!.className = `ph ${open ? "ph-x" : "ph-list"} text-xl`;
+  };
+  menuButton.addEventListener("click", () => setMenu(menu.classList.contains("hidden")));
+  menu.addEventListener("click", (event) => (event.target as Element).closest("a") && setMenu(false));
 </script>
 
 <style>
-	.nav-link {
-		@apply text-sm font-semibold text-white/70 hover:text-white transition-all duration-200 relative;
-	}
+  .nav-link {
+    @apply relative text-[15px] font-medium text-white/65 outline-none transition-colors duration-200 hover:text-white focus-visible:text-white;
+  }
 
-	.nav-link.active {
-		@apply text-white;
-	}
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-[21px] left-0 right-0 h-0.5 origin-left scale-x-0 rounded-full bg-white/40 transition-transform duration-300;
+  }
 
-	.nav-link.active::after {
-		content: "";
-		@apply absolute -bottom-4 left-0 right-0 h-0.5 bg-gradient-to-r from-white/60 to-white/30 rounded-full;
-	}
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    @apply scale-x-100;
+  }
 
-	.mobile-nav-link {
-		@apply block rounded-md px-3 py-2 text-sm font-semibold text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200;
-	}
+  .nav-link.active {
+    @apply text-white;
+  }
 
-	.mobile-nav-link.active {
-		@apply text-white bg-white/10;
-	}
+  .nav-link.active::after {
+    @apply scale-x-100 bg-white/80;
+  }
+
+  .mobile-nav-link {
+    @apply block rounded-md px-3 py-2 text-[15px] font-medium text-white/70 transition-colors duration-200 hover:bg-white/10 hover:text-white;
+  }
+
+  .mobile-nav-link.active {
+    @apply bg-white/10 text-white;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-md text-white/70 outline-none transition-all hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90;
+  }
 </style>

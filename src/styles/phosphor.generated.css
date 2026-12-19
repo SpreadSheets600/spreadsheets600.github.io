@@ -61,6 +61,9 @@
 .ph.ph-calendar-check:before {
   content: "\e712";
 }
+.ph.ph-caret-down:before {
+  content: "\e136";
+}
 .ph.ph-chart-line-up:before {
   content: "\e156";
 }
@@ -109,6 +112,12 @@
 .ph.ph-github-logo:before {
   content: "\e576";
 }
+.ph.ph-graduation-cap:before {
+  content: "\e62c";
+}
+.ph.ph-house:before {
+  content: "\e2c2";
+}
 .ph.ph-infinity:before {
   content: "\e634";
 }
@@ -117,6 +126,12 @@
 }
 .ph.ph-list:before {
   content: "\e2f0";
+}
+.ph.ph-magnifying-glass:before {
+  content: "\e30c";
+}
+.ph.ph-map-pin:before {
+  content: "\e316";
 }
 .ph.ph-music-notes:before {
   content: "\e340";
@@ -138,6 +153,9 @@
 }
 .ph.ph-television:before {
   content: "\e754";
+}
+.ph.ph-terminal-window:before {
+  content: "\eae8";
 }
 .ph.ph-timer:before {
   content: "\e492";
@@ -223,6 +241,9 @@
 .ph-light.ph-calendar-check:before {
   content: "\e712";
 }
+.ph-light.ph-caret-down:before {
+  content: "\e136";
+}
 .ph-light.ph-chart-line-up:before {
   content: "\e156";
 }
@@ -271,6 +292,12 @@
 .ph-light.ph-github-logo:before {
   content: "\e576";
 }
+.ph-light.ph-graduation-cap:before {
+  content: "\e62c";
+}
+.ph-light.ph-house:before {
+  content: "\e2c2";
+}
 .ph-light.ph-infinity:before {
   content: "\e634";
 }
@@ -279,6 +306,12 @@
 }
 .ph-light.ph-list:before {
   content: "\e2f0";
+}
+.ph-light.ph-magnifying-glass:before {
+  content: "\e30c";
+}
+.ph-light.ph-map-pin:before {
+  content: "\e316";
 }
 .ph-light.ph-music-notes:before {
   content: "\e340";
@@ -300,6 +333,9 @@
 }
 .ph-light.ph-television:before {
   content: "\e754";
+}
+.ph-light.ph-terminal-window:before {
+  content: "\eae8";
 }
 .ph-light.ph-timer:before {
   content: "\e492";
@@ -385,6 +421,9 @@
 .ph-fill.ph-calendar-check:before {
   content: "\e712";
 }
+.ph-fill.ph-caret-down:before {
+  content: "\e136";
+}
 .ph-fill.ph-chart-line-up:before {
   content: "\e156";
 }
@@ -433,6 +472,12 @@
 .ph-fill.ph-github-logo:before {
   content: "\e576";
 }
+.ph-fill.ph-graduation-cap:before {
+  content: "\e62c";
+}
+.ph-fill.ph-house:before {
+  content: "\e2c2";
+}
 .ph-fill.ph-infinity:before {
   content: "\e634";
 }
@@ -441,6 +486,12 @@
 }
 .ph-fill.ph-list:before {
   content: "\e2f0";
+}
+.ph-fill.ph-magnifying-glass:before {
+  content: "\e30c";
+}
+.ph-fill.ph-map-pin:before {
+  content: "\e316";
 }
 .ph-fill.ph-music-notes:before {
   content: "\e340";
@@ -462,6 +513,9 @@
 }
 .ph-fill.ph-television:before {
   content: "\e754";
+}
+.ph-fill.ph-terminal-window:before {
+  content: "\eae8";
 }
 .ph-fill.ph-timer:before {
   content: "\e492";

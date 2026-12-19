@@ -40,7 +40,7 @@
 
 @layer components {
   .btn-outline {
-    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-150 outline-none;
+    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-150 outline-none active:scale-[0.97];
   }
 
   .btn-outline:hover {
@@ -58,6 +58,18 @@
 
   .btn-outline svg {
     @apply pointer-events-none size-4 shrink-0;
+  }
+
+  .filter-chip {
+    @apply cursor-pointer rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs text-white/70 transition-all hover:border-white/25 hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-white/40 outline-none;
+  }
+
+  .filter-chip.is-active {
+    @apply border-white/30 bg-white/15 text-white;
+  }
+
+  .btn-solid {
+    @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-4 py-2 text-sm font-medium text-black shadow-sm transition-all duration-150 outline-none hover:bg-white/85 focus-visible:ring-2 focus-visible:ring-white/50 active:scale-[0.97];
   }
 }
 
@@ -390,15 +402,4 @@ html.js [data-reveal].is-in {
   50% { opacity: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-}
 

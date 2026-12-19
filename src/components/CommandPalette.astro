@@ -1,0 +1,64 @@
+---
+const items = [
+	{ label: "Home", hint: "Go to", href: "/", icon: "ph-house" },
+	{ label: "Projects", hint: "Go to", href: "/projects", icon: "ph-folder-open" },
+	{ label: "Connect", hint: "Go to", href: "/connect", icon: "ph-link" },
+	{ label: "Blog", hint: "Open", href: "https://blogs.spreadsheets600.xyz", icon: "ph-article" },
+	{ label: "Contact form", hint: "Jump to", href: "/#contact", icon: "ph-paper-plane-tilt" },
+	{ label: "Download CV", hint: "Download", href: "/CV.pdf", icon: "ph-download" },
+	{ label: "GitHub", hint: "Open", href: "https://github.com/SpreadSheets600", icon: "ph-github-logo" },
+];
+---
+
+<dialog id="palette" class="m-auto mt-[15vh] w-[min(32rem,92vw)] rounded-xl border border-white/15 bg-black/85 p-0 text-white backdrop-blur-xl backdrop:bg-black/50" aria-label="Command palette">
+	<input id="palette-input" type="text" placeholder="Jump to…" autocomplete="off" class="w-full border-b border-white/10 bg-transparent px-4 py-3 text-sm outline-none placeholder:text-white/40" />
+	<ul id="palette-list" class="max-h-72 overflow-y-auto p-2" role="listbox">
+		{
+			items.map((item) => (
+				<li role="option">
+					<a href={item.href} class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/10 focus:bg-white/10 focus:outline-none" target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined} download={item.href.endsWith(".pdf") ? "Soham-Maity-CV.pdf" : undefined}>
+						<i class={`ph ${item.icon} text-lg`} />
+						<span class="flex-1">{item.label}</span>
+						<span class="text-xs text-white/40">{item.hint}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</dialog>
+
+<script>
+	const dialog = document.getElementById("palette") as HTMLDialogElement;
+	const input = document.getElementById("palette-input") as HTMLInputElement;
+	const rows = Array.from(document.querySelectorAll<HTMLLIElement>("#palette-list > li")).filter((li) => li.querySelector("a"));
+
+	const open = () => {
+		input.value = "";
+		rows.forEach((row) => (row.hidden = false));
+		dialog.showModal();
+		input.focus();
+	};
+
+	document.addEventListener("keydown", (event) => {
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+			event.preventDefault();
+			dialog.open ? dialog.close() : open();
+		}
+	});
+
+	document.addEventListener("click", (event) => (event.target as Element).closest("[data-open-palette]") && open());
+
+	// Click on the backdrop (the dialog element itself) closes it
+	dialog.addEventListener("click", (event) => event.target === dialog && dialog.close());
+	dialog.addEventListener("click", (event) => (event.target as Element).closest("a") && dialog.close());
+
+	input.addEventListener("input", () => {
+		const query = input.value.trim().toLowerCase();
+		rows.forEach((row) => (row.hidden = !row.textContent!.toLowerCase().includes(query)));
+	});
+
+	input.addEventListener("keydown", (event) => {
+		if (event.key !== "Enter") return;
+		rows.find((row) => !row.hidden)?.querySelector("a")?.click();
+	});
+</script>
