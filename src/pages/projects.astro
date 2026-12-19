@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
 
 export const prerender = true;
 
@@ -61,6 +62,14 @@ const sortedLanguages = languageRows.filter((row) => row.count > 0).sort((a, b) 
 const totalLangCount = sortedLanguages.reduce((sum, row) => sum + row.count, 0);
 const languageColorMap = await getLanguageColorMap();
 
+const sortedProjects = [...allProjects].sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
+const FILTER_LIMIT = 8;
+const languageCounts = new Map<string, number>();
+for (const project of sortedProjects) {
+	if (project.language) languageCounts.set(project.language, (languageCounts.get(project.language) ?? 0) + 1);
+}
+const filterLanguages = [...languageCounts].sort((a, b) => b[1] - a[1]).slice(0, FILTER_LIMIT).map(([language]) => language);
+
 const topLanguageStats = sortedLanguages.slice(0, 5).map((row) => ({
 	language: row.language,
 	count: row.count,
@@ -88,69 +97,25 @@ const languageSegments =
 
 <Layout title="Projects | SpreadSheets600">
 	<main class="py-8 sm:py-16 flex-1">
-		<header class="mb-8 sm:mb-12">
-			<div class="card-shell-lg p-6 sm:p-8">
-				<div class="flex flex-col gap-6">
-					<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-						<div class="max-w-2xl">
-							<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
-								<span class="bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent">My Projects</span>
-							</h1>
-						</div>
-
-						<div class="grid grid-cols-2 gap-2 w-full lg:w-auto">
-							<div class="card-shell group relative overflow-hidden px-3 py-2.5">
-								<div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"></div>
-								<div class="relative flex items-center gap-2.5">
-									<div class="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-300/30 bg-cyan-400/10 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)]">
-										<i class="ph ph-git-branch text-lg"></i>
-									</div>
-									<div class="leading-tight">
-										<p class="text-[11px] uppercase tracking-[0.14em] text-white/50">Repositories</p>
-										<p class="mt-0.5 text-xl font-bold text-white">{repoCountLabel}</p>
-									</div>
-								</div>
-							</div>
-							<div class="card-shell group relative overflow-hidden px-3 py-2.5">
-								<div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-amber-300/10 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"></div>
-								<div class="relative flex items-center gap-2.5">
-									<div class="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200/30 bg-amber-200/10 text-amber-200 shadow-[0_0_16px_rgba(251,191,36,0.16)]">
-										<i class="ph ph-star text-lg"></i>
-									</div>
-									<div class="leading-tight">
-										<p class="text-[11px] uppercase tracking-[0.14em] text-white/50">Total Stars</p>
-										<p class="mt-0.5 text-xl font-bold text-white">{starCountLabel}</p>
-									</div>
-								</div>
-							</div>
-						</div>
+		<PageHeader title="Projects" subtitle="Everything I've built in public, most recently active first." icon="ph-folder-open">
+			<ul slot="aside" class="flex flex-wrap gap-2 text-xs">
+				<li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-white/70">
+					<i class="ph ph-git-branch" /><span class="font-semibold text-white">{repoCountLabel}</span> repositories
+				</li>
+				<li class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-white/70">
+					<i class="ph ph-star" /><span class="font-semibold text-white">{starCountLabel}</span> stars
+				</li>
+			</ul>
+			{
+				totalLangCount > 0 && (
+					<div class="mt-8 flex h-2 overflow-hidden rounded-full bg-white/5" role="img" aria-label={languageSegments.map((segment) => `${segment.language} ${Math.round(segment.percent)}%`).join(", ")}>
+						{languageSegments.map((segment) => (
+							<div class="h-full transition-[filter] hover:brightness-125" style={`flex: 0 0 ${segment.percent.toFixed(2)}%; background: ${segment.color}; min-width: 2px;`} data-tip={`${segment.language} · ${Math.round(segment.percent)}%`} />
+						))}
 					</div>
-
-					{
-						totalLangCount === 0 ?
-							<p class="text-sm text-white/50">No language data yet.</p>
-						:	<div class="rounded-2xl">
-								<div class="relative flex h-4 overflow-hidden rounded-full border border-white/10 bg-white/5">
-									{languageSegments.map((segment) => (
-										<div class="h-full" style={`flex: 0 0 ${segment.percent.toFixed(2)}%; background: ${segment.color}; min-width: 2px;`} title={`${segment.language} · ${Math.round(segment.percent)}%`} />
-									))}
-									<div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-white/10" />
-								</div>
-
-								<div class="mt-4 flex flex-wrap gap-2">
-									{languageSegments.map((segment) => (
-										<div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs text-white/70">
-											<span class="h-2 w-2 rounded-full" style={`background: ${segment.color};`} />
-											<span class="font-semibold text-white">{segment.language}</span>
-											<span>{Math.round(segment.percent)}%</span>
-										</div>
-									))}
-								</div>
-							</div>
-					}
-				</div>
-			</div>
-		</header>
+				)
+			}
+		</PageHeader>
 
 		{
 			error ?
@@ -164,12 +129,65 @@ const languageSegments =
 					<p class="text-white/60">No projects found.</p>
 				</div>
 			:	<>
-					<div class="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-						{allProjects.map((project) => (
-							<ProjectCard project={project} />
+					<div class="mb-6 flex flex-wrap gap-2" id="lang-filters" role="group" aria-label="Filter by language">
+						<button type="button" class="filter-chip is-active" data-lang="">All</button>
+						{filterLanguages.map((language) => (
+							<button type="button" class="filter-chip inline-flex items-center gap-1.5" data-lang={language}>
+								<span class="h-2 w-2 rounded-full" style={`background: ${getLanguageColorSync(language, languageColorMap)};`} />
+								{language}
+							</button>
 						))}
+					</div>
+					<div class="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
+						{sortedProjects.map((project) => (
+							<div data-lang={project.language ?? ""} class="contents">
+								<ProjectCard project={project} />
+							</div>
+						))}
+					</div>
+					<div class="mt-8 flex justify-center">
+						<button type="button" id="load-more" class="btn-outline">
+							Load more <span id="load-more-count" class="text-white/50"></span> <i class="ph ph-caret-down"></i>
+						</button>
 					</div>
 				</>
 		}
 	</main>
 </Layout>
+
+<script>
+	const PAGE_SIZE = 12;
+	const filters = document.getElementById("lang-filters");
+	const loadMore = document.getElementById("load-more");
+	const cards = [...document.querySelectorAll<HTMLElement>("#project-grid > [data-lang]")];
+	let language = "";
+	let limit = PAGE_SIZE;
+
+	const render = () => {
+		const matches = cards.filter((card) => !language || card.dataset.lang === language);
+		for (const card of cards) {
+			const index = matches.indexOf(card);
+			const show = index > -1 && index < limit;
+			card.classList.toggle("contents", show);
+			card.classList.toggle("hidden", !show);
+		}
+		loadMore?.classList.toggle("hidden", matches.length <= limit);
+		document.getElementById("load-more-count")!.textContent = `${Math.min(limit, matches.length)} of ${matches.length}`;
+	};
+
+	filters?.addEventListener("click", (event) => {
+		const chip = (event.target as Element).closest<HTMLButtonElement>("[data-lang]");
+		if (!chip) return;
+		filters.querySelectorAll(".filter-chip").forEach((el) => el.classList.toggle("is-active", el === chip));
+		language = chip.dataset.lang ?? "";
+		limit = PAGE_SIZE;
+		render();
+	});
+
+	loadMore?.addEventListener("click", () => {
+		limit += PAGE_SIZE;
+		render();
+	});
+
+	render();
+</script>

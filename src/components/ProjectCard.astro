@@ -12,6 +12,7 @@ interface Props {
 		stargazers_count?: number;
 		description: string | null;
 		image?: string | null;
+		preview?: string | null;
 		languageColor?: string;
 	};
 }
@@ -23,9 +24,16 @@ const langColor = project.languageColor ?? getLanguageColorSync(project.language
 
 <article class="group card-shell flex flex-col py-3 px-4 sm:py-4 sm:px-6 hover:-translate-y-1 hover:bg-black/35">
 	{
-		project.image && (
-			<div class="mb-4 overflow-hidden rounded-xl border border-white/10 bg-white/5">
-				<img src={project.image} alt={`${project.name} preview`} loading="lazy" class="h-36 w-full object-cover" />
+		project.preview ?
+			<a href={project.preview} target="_blank" rel="noopener noreferrer" class="relative mb-4 block aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-white/5" aria-label={`Open ${project.name} live site`}>
+				{/* Rendered at 4x size and scaled down so the site shows its desktop layout. Inert and loaded only once
+				    visible: embedded sites that focus an input on load would otherwise scroll this page down to them. */}
+				<iframe data-src={project.preview} title={`${project.name} live preview`} inert tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" class="pointer-events-none absolute left-0 top-0 h-[400%] w-[400%] origin-top-left scale-[0.25] border-0" />
+				<span class="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />Live</span>
+			</a>
+		: project.image && (
+			<div class="mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-white/5">
+				<img src={project.image} alt={`${project.name} preview`} loading="lazy" class="h-full w-full object-cover" />
 			</div>
 		)
 	}
@@ -37,8 +45,8 @@ const langColor = project.languageColor ?? getLanguageColorSync(project.language
 		<h3 class="text-base sm:text-lg font-semibold text-white truncate flex-1">{project.name}</h3>
 	</div>
 
-	<p class="text-xs sm:text-sm text-white/75 mb-4 flex-1 line-clamp-2">
-		{project.description || "No description available"}
+	<p class:list={["text-xs sm:text-sm mb-4 flex-1 line-clamp-2", project.description ? "text-white/75" : "italic text-white/40"]}>
+		{project.description || "No description yet"}
 	</p>
 
 	{
@@ -99,3 +107,18 @@ const langColor = project.languageColor ?? getLanguageColorSync(project.language
 		</div>
 	</div>
 </article>
+
+<script>
+	const previews = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				const frame = entry.target as HTMLIFrameElement;
+				frame.src = frame.dataset.src!;
+				previews.unobserve(frame);
+			}
+		},
+		{ threshold: 0.25 },
+	);
+	document.querySelectorAll("iframe[data-src]").forEach((frame) => previews.observe(frame));
+</script>

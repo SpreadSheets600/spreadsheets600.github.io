@@ -6,6 +6,19 @@ import { fetchPublicRepos, type GitHubRepo } from "../../lib/repositories.ts";
 type FeaturedProject = Omit<GitHubRepo, "html_url"> & {
 	html_url?: string | null;
 	image?: string | null;
+	preview?: string | null;
+};
+
+// Sites that forbid framing (X-Frame-Options / CSP frame-ancestors) fall back to the screenshot.
+const canEmbed = async (url: string): Promise<boolean> => {
+	try {
+		const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(8000) });
+		if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return false;
+		if (response.headers.get("x-frame-options")) return false;
+		return !/frame-ancestors/i.test(response.headers.get("content-security-policy") ?? "");
+	} catch {
+		return false;
+	}
 };
 
 interface FeaturedProjectConfig {
@@ -54,10 +67,14 @@ const githubToken = Astro.locals.runtime?.env?.GITHUB_PAT || Astro.locals.runtim
 					stargazers_count: featured.stargazers_count ?? repo?.stargazers_count ?? 0,
 					forks_count: featured.forks_count ?? repo?.forks_count ?? 0,
 					updated_at: repo?.updated_at || "",
+					pushed_at: repo?.pushed_at || "",
 					image: featured.image?.trim() || null,
 				} satisfies FeaturedProject;
 			})
 			.filter(Boolean) as FeaturedProject[];
+		projects = await Promise.all(
+			projects.map(async (project) => ({ ...project, preview: project.homepage && (await canEmbed(project.homepage)) ? project.homepage : null })),
+		);
 	} else if (baseRepos.length > 0) {
 		projects = baseRepos.slice(0, 6).map((repo) => ({ ...repo }));
 	}

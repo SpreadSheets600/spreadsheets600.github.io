@@ -8,6 +8,8 @@ export interface GitHubRepo {
 	stargazers_count: number;
 	forks_count: number;
 	updated_at: string;
+	// Last commit; updated_at also moves on stars and description edits, so this is the real activity signal.
+	pushed_at: string;
 }
 
 interface RepositoryFetchResult {
@@ -74,6 +76,7 @@ const parseRepoFromYaml = (raw: string): GitHubRepo | null => {
 		stargazers_count: Number(parsed.get("stargazers_count")) || 0,
 		forks_count: Number(parsed.get("forks_count")) || 0,
 		updated_at: parsed.get("updated_at") || "",
+		pushed_at: parsed.get("pushed_at") || parsed.get("updated_at") || "",
 	};
 };
 
@@ -117,6 +120,7 @@ export async function fetchPublicRepos(username: string, tokenOverride?: string)
 							stargazers_count: repo.stargazers_count,
 							forks_count: repo.forks_count,
 							updated_at: repo.updated_at,
+							pushed_at: repo.pushed_at,
 						}) satisfies GitHubRepo,
 				);
 

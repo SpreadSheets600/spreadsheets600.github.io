@@ -46,6 +46,7 @@ for (const repo of repos) {
     `stargazers_count: ${Number(repo.stargazers_count) || 0}`,
     `forks_count: ${Number(repo.forks_count) || 0}`,
     `updated_at: ${safeYaml(repo.updated_at || "")}`,
+    `pushed_at: ${safeYaml(repo.pushed_at || "")}`,
     "topics:",
     ...(repo.topics || []).map((topic) => `  - ${safeYaml(topic)}`),
   ];
