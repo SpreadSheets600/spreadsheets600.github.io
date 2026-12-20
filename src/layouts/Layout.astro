@@ -23,10 +23,34 @@ interface Props {
 const SITE = "https://spreadsheets600.xyz";
 const {
 	title,
-	description = "Soham Maity builds small utilities and automations that make everyday work easier. Projects, live coding stats and what Soham is up to right now.",
+	description = "Soham Maity (SpreadSheets600) is a developer who tinkers with ideas and turns them into small utilities and automations. Projects, live coding stats, blog and what Soham is building right now.",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE).href;
 const ogImage = `${SITE}/og.png`;
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Person",
+			"@id": `${SITE}/#person`,
+			name: "Soham Maity",
+			alternateName: "SpreadSheets600",
+			url: SITE,
+			image: ogImage,
+			jobTitle: "Software developer",
+			description: "Developer who tinkers with ideas and builds small utilities and automations.",
+			sameAs: ["https://github.com/SpreadSheets600", "https://blogs.spreadsheets600.xyz", "https://anilist.co/user/SpreadSheeets"],
+		},
+		{
+			"@type": "WebSite",
+			"@id": `${SITE}/#website`,
+			url: SITE,
+			name: "SpreadSheets600",
+			alternateName: "Soham Maity",
+			author: { "@id": `${SITE}/#person` },
+		},
+	],
+};
 ---
 
 <!doctype html>
@@ -51,6 +75,7 @@ const ogImage = `${SITE}/og.png`;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="theme-color" content="#0a0a0a" />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		<link rel="preconnect" href="https://spreadsheets600-api-io.spreadsheets600.workers.dev" crossorigin />
 		<script is:inline>
 			document.documentElement.classList.add("js");
