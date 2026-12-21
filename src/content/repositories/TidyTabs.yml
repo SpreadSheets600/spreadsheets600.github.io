@@ -1,12 +1,12 @@
 name: TidyTabs
-description: AI powered browser tab organization by topic, domain, and context using OpenRouter LLMS
+description: AI powered browser tab organization by topic, domain, and context.
 html_url: "https://github.com/SpreadSheets600/TidyTabs"
 homepage: "https://chromewebstore.google.com/detail/tidytabs/cpmlaapifmhgklniidiijogjgnnhcbmn?authuser=3&pageId=none"
 language: JavaScript
 stargazers_count: 38
 forks_count: 0
-updated_at: "2026-11-10T13:51:11Z"
-pushed_at: "2026-12-20T07:40:30Z"
+updated_at: "2026-12-21T04:02:59Z"
+pushed_at: "2026-12-21T05:12:01Z"
 topics:
   - chrome-extension
   - gemini

@@ -1,10 +1,10 @@
 name: Typeahead
-description: ""
+description: Spelling and grammar fixes in every Windows app, quick enough that you never notice it.
 html_url: "https://github.com/SpreadSheets600/Typeahead"
 homepage: ""
 language: Rust
 stargazers_count: 1
 forks_count: 0
-updated_at: "2026-12-14T19:30:50Z"
-pushed_at: "2026-12-20T06:47:22Z"
+updated_at: "2026-12-21T04:02:29Z"
+pushed_at: "2026-12-21T05:07:51Z"
 topics:
