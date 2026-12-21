@@ -10,5 +10,5 @@
 /uploads/*
   Cache-Control: public, max-age=2592000
 
-/favicon.svg
+/avatar-icon.png
   Cache-Control: public, max-age=86400
