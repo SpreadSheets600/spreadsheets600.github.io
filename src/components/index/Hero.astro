@@ -1,14 +1,15 @@
 ---
+import { profile } from "../../data/profile";
 ---
 
 <header class="relative py-14 sm:py-20 lg:py-28">
   <div class="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
     <div class="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
       <h1 class="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-        Soham Maity
+        {profile.name}
       </h1>
       <p class="mt-5 min-h-[4.5rem] max-w-xl text-base text-white/75 sm:min-h-0 sm:text-lg">
-        I build <span id="hero-word" class="hero-word font-medium text-white">small utilities</span> that take the boring parts out of everyday work. Online as <span class="font-mono text-white">SpreadSheets600</span>.
+        I build <span id="hero-word" class="hero-word font-medium text-white">{profile.work[0]}</span> {profile.purpose} Online as <span class="font-mono text-white">{profile.handle}</span>.
       </p>
       <ul id="now-strip" class="mt-5 flex min-h-7 flex-wrap justify-center gap-2 text-xs text-white/70 lg:justify-start" aria-live="polite"></ul>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -40,7 +41,7 @@
     <div class="order-1 flex justify-center lg:order-2">
       <button type="button" id="avatar" class="avatar-btn relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/40" aria-label="Say hi">
         <img
-          src="/soham-avatar.png"
+          src={profile.avatar}
           width="288"
           height="288"
           fetchpriority="high"
@@ -90,7 +91,8 @@
     strip.innerHTML = parts.map((part) => toHtml(part!)).join("");
   });
 
-  const WORDS = ["small utilities", "automations", "CLI tools", "browser extensions", "tiny web apps"];
+  import { profile } from "../../data/profile";
+  const WORDS = profile.work;
   const word = document.getElementById("hero-word")!;
   if (!prefersReducedMotion()) {
     let index = 0;
