@@ -1,0 +1,10 @@
+name: Komado
+description: Anime player and manga reader for desktop and Android, in Rust and GPUI
+html_url: "https://github.com/SpreadSheets600/Komado"
+homepage: ""
+language: Rust
+stargazers_count: 1
+forks_count: 0
+updated_at: "2026-12-23T07:44:51Z"
+pushed_at: "2026-12-23T09:19:44Z"
+topics:
