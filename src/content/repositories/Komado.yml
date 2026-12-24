@@ -3,8 +3,16 @@ description: Anime player and manga reader for desktop and Android, in Rust and 
 html_url: "https://github.com/SpreadSheets600/Komado"
 homepage: ""
 language: Rust
-stargazers_count: 1
+stargazers_count: 2
 forks_count: 0
-updated_at: "2026-12-23T07:44:51Z"
-pushed_at: "2026-12-23T09:19:44Z"
+updated_at: "2026-12-24T03:10:45Z"
+pushed_at: "2026-12-23T18:45:44Z"
 topics:
+  - anime
+  - aniyomi
+  - aniyomi-fork
+  - gpui
+  - mihon
+  - mihon-fork
+  - rust
+  - rust-lang
