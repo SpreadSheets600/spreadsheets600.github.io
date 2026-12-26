@@ -1,12 +1,12 @@
 name: Tincan
 description: Files, chat, calls and screens, straight from one computer to another
 html_url: "https://github.com/SpreadSheets600/Tincan"
-homepage: ""
+homepage: "https://tincan.spreadsheets600.workers.dev/"
 language: Rust
-stargazers_count: 0
-forks_count: 0
-updated_at: "2026-12-24T10:55:42Z"
-pushed_at: "2026-12-25T09:32:51Z"
+stargazers_count: 1
+forks_count: 1
+updated_at: "2026-12-25T17:48:43Z"
+pushed_at: "2026-12-26T09:02:24Z"
 topics:
   - file-sharing
   - gpui
