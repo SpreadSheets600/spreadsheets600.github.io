@@ -3,9 +3,9 @@ description: Reverse trivia where the obvious answer is the wrong one. Pixel art
 html_url: "https://github.com/SpreadSheets600/Krillimited"
 homepage: "https://krillimited.spreadsheets600.workers.dev"
 language: JavaScript
-stargazers_count: 0
+stargazers_count: 1
 forks_count: 0
-updated_at: "2026-12-26T07:50:59Z"
+updated_at: "2026-12-26T11:49:14Z"
 pushed_at: "2026-12-26T09:09:09Z"
 topics:
   - cloudflare-workers
