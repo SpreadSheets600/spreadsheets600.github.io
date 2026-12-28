@@ -6,7 +6,7 @@ tags:
   - Linux
   - Wuthering Waves
   - Gaming
-  - Windwos
+  - Windows
   - Debloat
   - Dual Boot
   - Secure Boot

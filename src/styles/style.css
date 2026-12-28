@@ -83,6 +83,11 @@ body:not(.front) .hero-in{padding-bottom:32px}
 body:not(.front) h1{font-size:112px;line-height:.8;text-shadow:4px 4px 0 color-mix(in oklab,var(--a) 55%,#000)}
 h1{font:400 84px/.86 var(--pix);letter-spacing:0;text-wrap:balance}
 .hero p{font-size:17px;line-height:1.5;max-width:46ch;margin-top:12px;text-wrap:pretty}
+.hero .filed{display:flex;align-items:center;gap:12px;margin-top:20px;font:400 26px/1 var(--pix)}
+.filed span{display:flex;align-items:center;gap:12px;color:var(--mid)}
+.filed span::before{content:"";width:6px;height:6px;background:var(--a)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags .tag{padding:3px 10px;font-size:13px;background:var(--bg)}
 body.post h1{font-size:68px;line-height:.88;text-shadow:3px 3px 0 color-mix(in oklab,var(--a) 55%,#000)}
 h2,.nums b,.clock time,.clock b,.prose h3{font-family:var(--pix);font-weight:400;letter-spacing:0}
 .clock{flex:none;text-align:right;font-size:14px;line-height:1.6}
