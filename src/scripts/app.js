@@ -460,13 +460,16 @@ const place = () => {
 wide.onchange = place
 place()
 
-const spots = all('main section[id], .prose h2')
-if (spots.length > 2) $('#index').innerHTML = each(spots, (s) => `<a href="#${s.id}">${esc((s.querySelector('h2') ?? s).textContent)}</a>`)
+const spots = all('main section[id], .prose :is(h2, h3, h4)')
+if (spots.length > 2) $('#index').innerHTML = each(spots, (s) => `<a href="#${s.id}"${s.tagName > spots[0].tagName ? ' class="step"' : ''}>${esc((s.querySelector('h2') ?? s).textContent)}</a>`)
 const tabs = all('#index a')
 const mark = () => {
   let i = spots.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * 0.35)
   if (scrollY + innerHeight > document.documentElement.scrollHeight - 40) i = spots.length - 1
   tabs.forEach((a, k) => (k === Math.max(i, 0) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+  // a long list scrolls to keep the current heading in view
+  const now = tabs[Math.max(i, 0)]
+  if (now) $('#index').scrollTop = now.offsetTop - $('#index').clientHeight / 2
 }
 // on a phone the search button steps aside while you read down
 let was = 0
