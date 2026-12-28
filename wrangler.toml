@@ -18,12 +18,10 @@ PAGE = "/guestbook#guests"
 # binding = "SESSION"
 # id = "your-kv-namespace-id"
 
-# Guestbook. Until this exists the page says it is not answering. To turn it on:
-#   1. wrangler d1 create guestbook, then uncomment this with the id it prints
-#   2. wrangler d1 execute guestbook --remote --command "$(cat schema.sql)"
-#   3. a GitHub OAuth app with the callback https://spreadsheets600.xyz/api/guestbook/callback
-#   4. the secrets GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET and SESSION_SECRET (a long random text)
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "guestbook"
-# database_id = ""
+# Guestbook. The tables are in schema.sql. Signing in needs three secrets, set for production and preview each:
+# SESSION_SECRET (a long random text), and GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET of a public GitHub App without
+# permissions, whose callbacks are /api/guestbook/callback on both sites.
+[[d1_databases]]
+binding = "DB"
+database_name = "guestbook"
+database_id = "4307cbd4-861c-4386-93cb-35deb39cb3ed"

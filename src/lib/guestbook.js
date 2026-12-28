@@ -93,6 +93,7 @@ async function list(env, user) {
   const { results } = await env.DB.prepare('SELECT id, user_id, login, body, created_at FROM entries WHERE body IS NOT NULL ORDER BY id DESC LIMIT 100').all()
   return json({
     me: user && { id: user.id, login: user.login },
+    canSign: !!env.GITHUB_CLIENT_ID,
     entries: results.map((e) => ({ id: e.id, user: e.user_id, login: e.login, body: e.body, at: e.created_at, canDelete: !!user && (e.user_id === user.id || isOwner(env, user)) })),
   })
 }
