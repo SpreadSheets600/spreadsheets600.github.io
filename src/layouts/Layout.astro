@@ -104,7 +104,7 @@ try{localStorage.last=wall;if(!sessionStorage.seen&&!matchMedia('(prefers-reduce
 		<div class="page">
 			<main id="main"><slot /></main>
 			{/* the pixels at the bottom fit about 16 letters */}
-			<label class="end" id="end"><canvas aria-hidden="true"></canvas><input aria-label="Type a word and flowers grow out of it" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" /><span>Type your name and watch it grow</span></label>
+			<div class="end" id="end"><canvas role="img" aria-label="SpreadSheets600 with pixel flowers growing out of the letters"></canvas></div>
 			<footer><span>© {new Date().getFullYear()} Soham Maity</span><span id="ftime"></span><span id="fpush"></span></footer>
 		</div>
 		<div id="peek" aria-hidden="true"></div>
