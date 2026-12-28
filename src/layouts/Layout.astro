@@ -15,7 +15,7 @@ const SITE = profile.site;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "");
 const here = path.replace(/^\/(prompts|links)\//, "/blog/").split("/", 2).join("/");
 const current = (page: string) => (here === page ? "page" : undefined);
-const ogImage = `${SITE}/og.png?v=2`;
+const ogImage = `${SITE}/og.png?v=3`;
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [

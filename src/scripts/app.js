@@ -1,4 +1,5 @@
 import { me, playlists, quips } from '../data/site.ts'
+import { dissolve } from '../lib/pixels.js'
 import { freshSong, live } from '../lib/presence.js'
 
 
@@ -28,11 +29,9 @@ const bars = (list, label) => {
 }
 
 /* opening: a sharp wallpaper that turns into pixel art and falls apart into the page: late on the home page, slowly on the others */
-const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + 0.5) / 64)
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches
-const SHADES = 7
 // where pixel art starts and ends taking over, then where the page does, as parts of the height
-const [P0, P1, G0, G1] = document.body.matches('.front') ? [0.76, 0.86, 0.84, 1] : [0.3, 0.52, 0.42, 1]
+const zones = document.body.matches('.front') ? [0.76, 0.86, 0.84, 1] : [0.3, 0.52, 0.42, 1]
 const hero = $('.hero'), wall = $('#wall'), pixels = $('#pixels'), sky = $('#sky')
 const clamp = (v) => Math.max(0, Math.min(1, v))
 let cell, W, H, art, enter = still ? 0 : 1
@@ -60,22 +59,10 @@ const measure = () => {
 const draw = () => {
   if (!art) return
   const rise = enter + (scrollY / hero.clientHeight) * 0.25
-  const out = new ImageData(W, H), d = out.data
-  const top = Math.max(0, Math.min(H, Math.floor((P0 - rise) * H)))
+  const out = new ImageData(W, H)
+  const top = dissolve(art.data, out.data, W, H, zones, rise)
   // the sharp picture stops where the cells take over, so the ones that fall away show the page
   wall.style.clipPath = `inset(0 0 ${wall.clientHeight - top * cell}px 0)`
-  for (let y = top; y < H; y++) {
-    const t = (y + 0.5) / H + rise
-    const pixel = (t - P0) / (P1 - P0), gone = (t - G0) / (G1 - G0)
-    for (let x = 0; x < W; x++) {
-      const i = (y * W + x) * 4, b = BAYER[(y % 8) * 8 + (x % 8)]
-      if (gone > b) continue
-      const tone = BAYER[((y + 3) % 8) * 8 + ((x + 5) % 8)]
-      for (let c = 0; c < 3; c++) d[i + c] = pixel > b ? (Math.floor((art.data[i + c] / 255) * (SHADES - 1) + tone) / (SHADES - 1)) * 255 : art.data[i + c]
-      // the last cells dim as they thin out, or they end in one bright row
-      d[i + 3] = 255 * Math.min(1, (1 - gone) * 2.5)
-    }
-  }
   pixels.getContext('2d').putImageData(out, 0, 0)
 }
 const settle = () => {
