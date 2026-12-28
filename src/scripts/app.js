@@ -84,21 +84,11 @@ new IntersectionObserver(([e]) => {
   document.body.classList.toggle('past', !above)
 }, { rootMargin: '-57px 0px 0px' }).observe(hero)
 
-/* weather: whatever Kolkata has right now, drawn in the same pixels */
-const ICONS = {
-  sun: ['.....#......', '.#...#...#..', '..#.....#...', '....###.....', '...#####....', '##.#####.##.', '...#####....', '....###.....', '..#.....#...', '.#...#...#..', '.....#......'],
-  moon: ['....####....', '..###.......', '.###........', '.##.........', '###.........', '###.........', '####.....#..', '.####...##..', '.#########..', '..#######...', '....###.....'],
-  cloud: ['............', '.....###....', '....#####...', '..#######...', '.##########.', '############', '############', '.##########.'],
-  petals: ['.....##.....', '....####....', '.##.####.##.', '####.##.####', '#####..#####', '.###....###.', '...##..##...', '..########..', '..####.####.', '...##...##..'],
-  rain: ['.....###....', '....#####...', '..########..', '.##########.', '############', '.##########.', '............', '..#...#...#.', '.#...#...#..', '............', '...#...#....'],
-}
-const icon = (name) => `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${ICONS[name].flatMap((r, y) => [...r].map((c, x) => (c === '#' ? `<path fill="currentColor" d="M${x} ${y}h1v1h-1z"/>` : ''))).join('')}</svg>`
-const SKY = [[0, 'Clear'], [1, 'Mostly clear'], [2, 'Partly cloudy'], [3, 'Cloudy'], [48, 'Foggy'], [57, 'Drizzling'], [67, 'Raining'], [77, 'Snowing'], [82, 'Raining'], [99, 'Thunderstorm']]
+/* weather: whatever falls in Kolkata right now, drawn in the same pixels */
 const hour = +kolkata({ hour: '2-digit', hour12: false }) % 24
 let fall = hour > 5 && hour < 18 ? 'petals' : 'fireflies', bits = []
 const COUNT = { rain: 90, petals: 30, fireflies: 46 }
 const spawn = () => { bits = Array.from({ length: Math.round(COUNT[fall] * Math.min(1, 0.35 + SW / 400)) }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random() * 0.8, p: Math.random() * 6.3 })) }
-const sign = (name, text) => { $('#weather').innerHTML = icon(name) + text }
 const weather = async () => {
   let w
   try { w = JSON.parse(sessionStorage.sky) } catch {}
@@ -106,25 +96,8 @@ const weather = async () => {
     w = { ...(await get('https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current=temperature_2m,weather_code,is_day', 9000)).current, at: Date.now() }
     try { sessionStorage.sky = JSON.stringify(w) } catch {}
   }
-  const [, name] = SKY.find(([code]) => w.weather_code <= code) ?? SKY[3]
-  const wet = w.weather_code > 48
-  if (asked) return
-  fall = wet ? 'rain' : w.is_day ? 'petals' : 'fireflies'
+  fall = w.weather_code > 48 ? 'rain' : w.is_day ? 'petals' : 'fireflies'
   spawn()
-  if ($('#weather')) sign(wet ? 'rain' : w.weather_code > 1 ? 'cloud' : w.is_day ? 'sun' : 'moon', `${name}, ${Math.round(w.temperature_2m)}°C in Kolkata`)
-}
-// the real sky until somebody asks for another one
-let asked = 0
-const ASK = [['rain', 'Rain, because you asked'], ['petals', 'Petals, because you asked'], ['fireflies', 'Fireflies, because you asked']]
-if ($('#weather')) {
-  sign('cloud', 'Looking at the sky')
-  $('#weather').onclick = () => {
-    let next
-    do next = ASK[asked++ % 3]; while (next[0] === fall)
-    fall = next[0]
-    spawn()
-    sign(fall === 'fireflies' ? 'moon' : fall, next[1])
-  }
 }
 const brush = sky.getContext('2d')
 let last = 0
@@ -165,13 +138,9 @@ const drift = (now) => {
   }
 }
 
-/* clock, and what comes after the song */
+/* the time in the footer, and what comes after the song */
 let song = null
 const tick = () => {
-  if ($('#clock')) {
-    $('#clock').textContent = kolkata({ hour: '2-digit', minute: '2-digit' })
-    $('#day').textContent = kolkata({ weekday: 'long', day: 'numeric', month: 'long' })
-  }
   $('#ftime').textContent = `${kolkata({ hour: 'numeric', minute: '2-digit', hour12: true })} in Kolkata`
   if (song && Date.now() - song.start > song.duration + 4000) { data.spotify = { playing: false, lastPlayed: song }; song = null; refresh().catch(() => {}) }
 }
@@ -540,7 +509,8 @@ if ($('#sign')) {
   let mine = null
   const open = async () => {
     const { me: user, entries, canSign } = await ask('')
-    $('#total').textContent = entries.length ? `${entries.length} ${entries.length === 1 ? 'note' : 'notes'}` : ''
+    $('#total').hidden = !entries.length
+    $('#total').innerHTML = `<b>${entries.length}</b><span>${entries.length === 1 ? 'note' : 'notes'} so far</span>`
     $('#book').innerHTML = each(entries, (g) => `<li>${photo({ id: g.user })}<div><a href="https://github.com/${esc(g.login)}"><b>${esc(g.login)}</b></a><span class="dim">${day(new Date(g.at).toISOString().slice(0, 10))}</span><p>${esc(g.body)}</p></div>${g.canDelete ? `<button data-id="${g.id}" aria-label="Delete the note by ${esc(g.login)}">${ph('e4a6')}</button>` : ''}</li>`) || '<li class="none">No notes yet. Yours would be the first.</li>'
     // a half-written note must survive the list being drawn again
     if (mine === (user?.login ?? '')) return
@@ -610,7 +580,7 @@ function stats() {
   inView.forEach(reveal)
 }
 
-weather().catch(() => { if ($('#weather') && !asked) sign('cloud', 'Change the weather') })
+weather().catch(() => {})
 spawn()
 if (!still) requestAnimationFrame(drift)
 tick()

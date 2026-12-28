@@ -6,7 +6,7 @@ import Friends from "../components/Friends.astro";
 <Layout class="book" title="Guestbook of Soham Maity" description="Write to Soham Maity or sign the guestbook.">
 	<Fragment slot="hero">
 		<div><h1>Leave a Mark</h1><p>Write to me in private, or sign the book for everyone to read.</p></div>
-		<div class="clock"><time id="clock"></time><span id="day"></span></div>
+		<div class="count" id="total" hidden><b></b><span></span></div>
 	</Fragment>
 	<section id="contact">
 		<Head title="Write to Me" />
@@ -19,7 +19,7 @@ import Friends from "../components/Friends.astro";
 		</form>
 	</section>
 	<section id="guests">
-		<Head title="Guestbook"><span id="total"></span></Head>
+		<Head title="Guestbook" />
 		<div id="sign"></div><p id="signed" role="status"></p><ul class="guests" id="book"></ul>
 	</section>
 	<Friends />
