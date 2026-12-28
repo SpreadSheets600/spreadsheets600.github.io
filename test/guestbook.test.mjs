@@ -34,6 +34,11 @@ let list = (await call('GET', '', { cookie: ann })).data
 assert.deepEqual(list.entries.map((e) => [e.login, e.body, e.canDelete]), [['bob', "'); DROP TABLE entries;--", false], ['ann', 'hello there <b>', true]])
 assert.equal((await call('GET')).data.me, null)
 
+// without the GitHub keys the notes can still be read
+assert.equal((await call('GET')).data.canSign, true)
+const { GITHUB_CLIENT_ID, ...unset } = env
+assert.equal((await (await handle(new Request(`${site}/api/guestbook`), unset)).json()).canSign, false)
+
 // a cookie with another id in it, or an old one, is nobody
 const forged = `gb=${btoa(JSON.stringify({ id: 1, login: 'owner', until: Date.now() + 1e9 }))}.${ann.split('.')[1]}`
 assert.equal((await call('GET', '', { cookie: forged })).data.me, null)
