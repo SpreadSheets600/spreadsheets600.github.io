@@ -1,9 +1,39 @@
 {
   "friends": [
-    { "name": "Utkarsh", "kind": "Tool Tinkerer", "says": "Builds small tools for the terminal, for time zones, and quite a few for X.", "pic": "/uploads/friend-utkarsh.webp", "url": "https://utkarsh.quest/" },
-    { "name": "Sniket", "kind": "Shutter Mage", "says": "Susobhan Pradhan, developer and photographer. Shoots streets, landscapes and abstract patterns.", "pic": "/uploads/friend-sniket.webp", "url": "https://xpsniket.de5.net/" },
-    { "name": "Aritra Mondal", "kind": "Party Leader", "says": "Community manager, and Outreach Lead at GDG on Campus BIT. Turns ideas into events.", "pic": "/uploads/friend-aritra-mondal.webp", "url": "https://aritramondal.vercel.app/" },
-    { "name": "Shib Sankar Das", "kind": "Warrior Poet", "says": "Into code, hardware and AI. Also a quizzer, a martial artist and a poet.", "pic": "/uploads/friend-shib-sankar-das.webp", "url": "https://shib-sankar-das-portfolio.netlify.app/" },
-    { "name": "Samar Nathani", "kind": "Agent Summoner", "says": "Builds AI agents and search tools. Came 2nd of 800+ in a deep learning project at IIT Madras.", "pic": "/uploads/friend-samar-nathani.webp", "url": "https://sammysn-car.github.io/" }
+    {
+      "name": "Utkarsh",
+      "kind": "Tool Tinkerer",
+      "says": "Builds small tools for the terminal, for time zones, and quite a few for X.",
+      "pic": "/uploads/friend-utkarsh.webp",
+      "url": "https://utkarsh.quest/"
+    },
+    {
+      "name": "Samar Nathani",
+      "kind": "Agent Summoner",
+      "says": "Builds AI agents and search tools. Came 2nd of 800+ in a deep learning project at IIT Madras.",
+      "pic": "/uploads/friend-samar-nathani.webp",
+      "url": "https://sammysn-car.github.io/"
+    },
+    {
+      "name": "Shib Sankar Das",
+      "kind": "Warrior Poet",
+      "says": "Into code, hardware and AI. Also a quizzer, a martial artist and a poet.",
+      "pic": "/uploads/friend-shib-sankar-das.webp",
+      "url": "https://shib-sankar-das-portfolio.netlify.app/"
+    },
+    {
+      "name": "Sniket",
+      "kind": "Shutter Mage",
+      "says": "Susobhan Pradhan, developer and photographer. Shoots streets, landscapes and abstract patterns.",
+      "pic": "/uploads/friend-sniket.webp",
+      "url": "https://xpsniket.de5.net/"
+    },
+    {
+      "name": "Aritra Mondal",
+      "kind": "Party Leader",
+      "says": "Community manager, and Outreach Lead at GDG on Campus BIT. Turns ideas into events.",
+      "pic": "/uploads/friend-aritra-mondal.webp",
+      "url": "https://aritramondal.vercel.app/"
+    }
   ]
 }
