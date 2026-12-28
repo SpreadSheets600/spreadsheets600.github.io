@@ -20,7 +20,7 @@ export function live({ discord_status, activities, spotify }) {
     presence: {
       status: discord_status,
       custom: custom?.state ? { text: custom.state } : null,
-      activity: main ? { kind: KIND[main.type], name: main.name, details: main.details, state: main.state, image: picture(main), since: main.timestamps?.start } : null,
+      activity: main ? { kind: KIND[main.type], name: main.name, details: main.details, state: main.state, image: picture(main) } : null,
     },
     song: spotify?.timestamps?.end ? {
       playing: true, title: spotify.song, artists: spotify.artist.replaceAll(';', ','), album: spotify.album, image: spotify.album_art_url,

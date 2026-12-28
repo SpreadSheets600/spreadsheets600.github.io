@@ -178,21 +178,15 @@ const drift = (now) => {
   }
 }
 
-/* clock, song progress */
+/* clock, and what comes after the song */
 let song = null
-const clock = (ms) => `${Math.floor(ms / 6e4)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`
 const tick = () => {
   if ($('#clock')) {
     $('#clock').textContent = kolkata({ hour: '2-digit', minute: '2-digit' })
     $('#day').textContent = kolkata({ weekday: 'long', day: 'numeric', month: 'long' })
   }
   $('#ftime').textContent = `${kolkata({ hour: 'numeric', minute: '2-digit', hour12: true })} in Kolkata`
-  if ($('#for')) $('#for').textContent = `For ${time(Math.max(60, (Date.now() - $('#for').dataset.since) / 1000))}`
-  if (!song) return
-  const at = Date.now() - song.start
-  for (const bar of all('.track.song i')) bar.style.width = `${Math.min(100, (at / song.duration) * 100)}%`
-  if ($('#at')) $('#at').textContent = clock(Math.max(0, Math.min(at, song.duration)))
-  if (at > song.duration + 4000) { data.spotify = { playing: false, lastPlayed: song }; song = null; refresh().catch(() => {}) }
+  if (song && Date.now() - song.start > song.duration + 4000) { data.spotify = { playing: false, lastPlayed: song }; song = null; refresh().catch(() => {}) }
 }
 
 /* face and cat */
@@ -269,12 +263,11 @@ const busy = (p) => (p.activity?.name && p.activity.name !== 'Spotify' ? p.activ
 const verb = (a) => (EDITOR.test(a.name) ? 'Working in' : VERB[a.kind] ?? 'Playing')
 const tag = (p) => (p.tag ? `<span class="tag">${p.badgeUrl ? `<img src="${esc(p.badgeUrl)}" alt="">` : ''}${esc(p.tag)}</span>` : '')
 // one row for everything with a cover: the song, the latest anime and the latest manga
-const media = (cls, url, img, small, title, text, foot = '') => `<a class="media ${cls}" href="${esc(url)}"><img src="${esc(img)}" alt=""><div><span class="dim">${small}</span><b title="${esc(title)}">${esc(title)}</b>${text}</div>${foot}</a>`
+const media = (cls, url, img, small, title, text, foot = '') => `<a class="media ${cls}" href="${esc(url)}"><img src="${esc(img)}" alt=""><div>${small && `<span class="dim">${small}</span>`}<b title="${esc(title)}">${esc(title)}</b>${text}</div>${foot}</a>`
 const track = (part, cls = '') => `<span class="track ${cls}"><i style="width:${Math.min(100, part * 100)}%"></i></span>`
-const EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'
 const player = (s) => {
   const t = s?.playing ? s : s?.lastPlayed
-  return t ? media('', t.url, t.image, s.playing ? `${EQ}Now playing` : 'Last played', t.title, `<span>${esc(t.artists)}</span>`, s.playing ? track(0, 'song') : '') : ''
+  return t ? media('', t.url, t.image, '', t.title, `<span>${esc(t.artists)}</span>`) : ''
 }
 const DM = 'https://discord.com/users/727012870683885578'
 function now() {
@@ -287,8 +280,8 @@ function now() {
   tick()
 }
 
-// both cards: a picture, a few lines and one row below them on each side
-const half = (pic, lines, foot) => `<div class="half">${pic}<div class="lines">${lines}</div><div class="foot">${foot}</div></div>`
+// both cards: a picture, a few lines and maybe a button below them on each side
+const half = (pic, lines, foot = '') => `<div class="half">${pic}<div class="lines">${lines}</div>${foot}</div>`
 const line = (text) => (text ? `<span>${esc(text)}</span>` : '')
 function discordCard(d) {
   const p = d?.presence
@@ -296,7 +289,7 @@ function discordCard(d) {
   const button = `<a class="btn" href="${DM}">${ph('e61a')}Message me</a>`
   put($('#dc'), (p ? half(face(p), `<div class="nm"><h3>${esc(p.name)}</h3><span class="medals">${each(d.profile?.badges, (b) => `<img src="https://cdn.discordapp.com/badge-icons/${esc(b.icon)}.png" alt="${esc(b.description)}" title="${esc(b.description)}">`)}</span></div><div class="nm">@${esc(p.username)}${tag(p)}</div>${line(p.custom?.text)}`, button)
     : half(`<i class="tile">${ph('e61a')}</i>`, '<h3>Discord</h3><p>Not answering right now, but messages still reach me.</p>', button))
-    + (act ? half(act.image ? `<img src="${esc(act.image)}" alt="" onerror="this.style.visibility='hidden'">` : `<i class="tile">${ph(EDITOR.test(act.name) ? 'e1bc' : 'e26e')}</i>`, `<span class="dim">${verb(act)}</span><h3 title="${esc(act.name)}">${esc(act.name)}</h3>${line(act.details)}${line(act.state)}`, `${act.since ? `<span id="for" data-since="${Number(act.since)}"></span>` : ''}<i class="mochi" aria-hidden="true"></i>`)
+    + (act ? half(act.image ? `<img src="${esc(act.image)}" alt="" onerror="this.style.visibility='hidden'">` : `<i class="tile">${ph(EDITOR.test(act.name) ? 'e1bc' : 'e26e')}</i>`, `<h3 title="${esc(act.name)}">${esc(act.name)}</h3>${line(act.details)}${line(act.state)}`)
     : '<div class="half nap"><i aria-hidden="true"></i><p>No activity right now</p></div>'))
 }
 
@@ -304,8 +297,8 @@ function discordCard(d) {
 const picks = playlists.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, p]) => p)
 function spotifyCard(s) {
   const t = s?.playing ? s : s?.lastPlayed
-  put($('#sp'), (t ? half(`<img src="${esc(t.image)}" alt="">`, `<span class="dim">${s.playing ? `${EQ}Now playing` : 'Last played'}</span><h3 title="${esc(t.title)}">${esc(t.title)}</h3>${line(t.artists)}${line(t.album)}`, s.playing ? `${track(0, 'song')}<span id="at"></span><span>${clock(t.duration)}</span>` : `<a class="btn" href="${esc(t.url)}">${ph('e66e')}Listen on Spotify</a>`)
-    : half(`<i class="tile">${ph('e66e')}</i>`, '<h3>Spotify</h3><p>Not answering right now.</p>', ''))
+  put($('#sp'), (t ? half(`<img src="${esc(t.image)}" alt="">`, `<h3 title="${esc(t.title)}">${esc(t.title)}</h3>${line(t.artists)}`, `<a class="btn" href="${esc(t.url)}">${ph('e66e')}Listen on Spotify</a>`)
+    : half(`<i class="tile">${ph('e66e')}</i>`, '<h3>Spotify</h3><p>Not answering right now.</p>'))
     + `<div class="half lists"><p>From my playlists</p>${each(picks, (p) => `<a href="https://open.spotify.com/playlist/${p.id}"><img src="/img/playlist/${p.img}.webp" alt=""><span title="${esc(p.name)}">${esc(p.name)}</span></a>`)}</div>`)
 }
 
