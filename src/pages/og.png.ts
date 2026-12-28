@@ -2,64 +2,67 @@ import path from "node:path";
 import sharp from "sharp";
 
 import { profile } from "../data/profile";
+import { dissolve } from "../lib/pixels.js";
 export const prerender = true;
 
+// The share image is the home page header as a still: wallpaper, pixels, fireflies, portrait and name.
 const W = 1200;
 const H = 630;
-const PAD = 80;
+const PAD = 72;
+const CELL = 5;
+const WALL = "public/img/wall/165.webp";
 
-// Share images are prerendered at build time from the project root, so these resolve from there.
-// sharp/pango cannot load .woff, hence the TTF copies of the site's Poppins.
-const BOLD = path.resolve("src/assets/fonts/Poppins-Bold.ttf");
-const MEDIUM = path.resolve("src/assets/fonts/Poppins-Medium.ttf");
-const escapeMarkup = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Prerendered at build time from the project root, so these resolve from there.
+// sharp/pango cannot load .woff, hence the TTF copies of the site's fonts.
+const PIXEL = { name: "Jersey 15", file: path.resolve("src/assets/fonts/Jersey15-Regular.ttf") };
+const PLAIN = { name: "Poppins Medium", file: path.resolve("src/assets/fonts/Poppins-Medium.ttf") };
 
-const text = (value: string, fontfile: string, size: number, alpha: number, width: number) =>
-  sharp({
-    text: {
-      text: `<span foreground="#ffffff" fgalpha="${alpha}%">${escapeMarkup(value)}</span>`,
-      // The Medium file registers as its own family, so it is named as one (trailing comma ends the family list).
-      font: fontfile === BOLD ? `Poppins Bold ${size}` : `Poppins Medium, ${size}`,
-      fontfile,
-      width,
-      wrap: "word",
-      rgba: true,
-      spacing: Math.round(size * 0.15),
-    },
-  })
+const text = (value: string, font: typeof PIXEL, size: number, color: string) =>
+  // The trailing comma ends the family list, or pango reads part of the name as a style.
+  sharp({ text: { text: `<span foreground="${color}">${value}</span>`, font: `${font.name}, ${size}`, fontfile: font.file, rgba: true } })
     .png()
     .toBuffer({ resolveWithObject: true });
 
-// Portfolio mark: a selected spreadsheet cell with its fill handle, over a faint grid.
-const background = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <rect width="${W}" height="${H}" fill="#0a0a0a"/>
-  <g stroke="#fff" stroke-opacity=".045" stroke-width="1.5">
-    ${Array.from({ length: 9 }, (_, i) => `<path d="M${(i + 1) * 120} 0v${H}"/>`).join("")}
-    ${Array.from({ length: 4 }, (_, i) => `<path d="M0 ${(i + 1) * 126}h${W}"/>`).join("")}
-  </g>
-  <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="28" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
-  <g transform="translate(${PAD} ${PAD}) scale(0.75)">
-    <rect width="64" height="64" rx="14" fill="#0a0a0a" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>
-    <rect x="12.5" y="20.5" width="39" height="23" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-width="4"/>
-    <rect x="46" y="38" width="11" height="11" rx="1.5" fill="#fff" stroke="#0a0a0a" stroke-width="2.5"/>
+// [x, y, brightness] in cells
+const fireflies = [[14, 22, 1], [47, 11, 0.6], [68, 34, 1], [92, 17, 0.8], [118, 40, 0.5], [186, 52, 1], [203, 24, 0.7], [221, 60, 0.8], [229, 13, 1], [166, 74, 0.6], [30, 48, 0.5]];
+
+const shade = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <linearGradient id="g" x2="0" y2="1"><stop offset=".3" stop-color="#0b0b0d" stop-opacity="0"/><stop offset=".75" stop-color="#0b0b0d" stop-opacity=".8"/></linearGradient>
+  <rect width="${W}" height="${H}" fill="url(#g)"/>
+  <g transform="scale(${CELL})" shape-rendering="crispEdges">
+    ${fireflies.map(([x, y, lit]) => `<g opacity="${lit}"><path fill="#ffd66e" fill-opacity=".4" d="M${x - 1} ${y}h3v1h-3zM${x} ${y - 1}h1v3h-1z"/><path fill="#ffeeaa" d="M${x} ${y}h1v1h-1z"/></g>`).join("")}
   </g>
 </svg>`;
 
 export async function GET() {
-  const label = await text(profile.handle, MEDIUM, 22, 60, 720);
-  const name = await text(profile.name, BOLD, 84, 100, 700);
-  const intro = await text(`I build ${profile.work[0]} ${profile.purpose}`, MEDIUM, 30, 65, 660);
-  const domain = await text(new URL(profile.site).hostname, MEDIUM, 22, 45, 700);
+  const w = W / CELL;
+  const h = H / CELL;
+  const wall = await sharp(WALL).resize(W, H).png().toBuffer();
+  const art = await sharp(wall).resize(w, h).ensureAlpha().raw().toBuffer();
+  const cells = new Uint8ClampedArray(art.length);
+  const top = dissolve(art, cells, w, h, [0.5, 0.68, 0.62, 1]) * CELL;
+  const pixels = await sharp(cells, { raw: { width: w, height: h, channels: 4 } }).resize(W, H, { kernel: "nearest" }).png().toBuffer();
+  const sharpPart = await sharp(wall).extract({ left: 0, top: 0, width: W, height: top }).toBuffer();
+
+  const face = 168;
   const portrait = await sharp(path.join("public", profile.avatar))
-    .resize(300, 300, { kernel: "nearest" })
-    .composite([{input: Buffer.from('<svg width="300" height="300"><rect width="300" height="300" rx="36"/></svg>'), blend: "dest-in"}])
-    .png().toBuffer();
-  const png = await sharp(Buffer.from(background)).composite([
-    {input: label.data, left: PAD + 68, top: 93},
-    {input: name.data, left: PAD, top: 230},
-    {input: intro.data, left: PAD, top: 340},
-    {input: domain.data, left: PAD, top: 534},
-    {input: portrait, left: 820, top: 165},
-  ]).png().toBuffer();
-  return new Response(new Uint8Array(png), {headers: {"Content-Type": "image/png"}});
+    .resize(face, face)
+    .composite([{ input: Buffer.from(`<svg width="${face}" height="${face}"><rect width="${face}" height="${face}" rx="20"/></svg>`), blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const name = await text(profile.name, PIXEL, 150, "#f1f1f3");
+  const intro = await text(`I build small tools ${profile.purpose}`, PLAIN, 31, "#f1f1f3");
+
+  const png = await sharp({ create: { width: W, height: H, channels: 3, background: "#0b0b0d" } })
+    .composite([
+      { input: sharpPart, left: 0, top: 0 },
+      { input: pixels, left: 0, top: 0 },
+      { input: Buffer.from(shade), left: 0, top: 0 },
+      { input: portrait, left: PAD, top: 206 },
+      { input: name.data, left: PAD, top: 408 },
+      { input: intro.data, left: PAD, top: H - PAD - intro.info.height },
+    ])
+    .png()
+    .toBuffer();
+  return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 }
