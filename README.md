@@ -22,6 +22,8 @@ Open `/admin`, sign in, and press New. Saving commits the post to the branch the
 
 Posts, links and prompts are Markdown files in `src/content`, pictures are in `public/uploads`.
 
+Under Site, `/admin` also edits the friends (`src/data/friends.json`) and the profile numbers no API can read (`src/data/numbers.json`).
+
 - **Sign In with GitHub** needs the secrets `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` on the `sveltia-cms-auth` worker
 - **Sign In Using Access Token** works without them: a fine-grained token for this repository only, with Contents set to read and write
 

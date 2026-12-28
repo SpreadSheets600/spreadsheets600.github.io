@@ -4,6 +4,13 @@ import Head from "../components/Head.astro";
 import Icon from "../components/Icon.astro";
 import Strip from "../components/Strip.astro";
 import { profiles } from "../data/site";
+import numbers from "../data/numbers.json";
+
+// a number left empty in the editor is not shown
+const nums = (name: string) => {
+	const filled = Object.entries(numbers[name as keyof typeof numbers] ?? {}).filter(([, n]) => typeof n === "number");
+	return filled.length ? JSON.stringify(filled.map(([label, n]) => [n, label])) : undefined;
+};
 ---
 <Layout class="connect" title="Connect with Soham Maity" description="Where to find Soham Maity online, and what he is playing, watching and listening to.">
 	<Fragment slot="hero">
@@ -14,7 +21,7 @@ import { profiles } from "../data/site";
 		<Head title="Find Me" />
 		<ul class="social">
 			{profiles.map(({ name, at, url, color, says }) => (
-				<li style={`--b:${color}`}><a href={url} data-who={name} data-at={says && at} data-says={says}><Icon name={name} /><span><b>{name}</b>{at}</span></a></li>
+				<li style={`--b:${color}`}><a href={url} data-who={name} data-at={says && at} data-says={says} data-nums={nums(name)}><Icon name={name} /><span><b>{name}</b>{at}</span></a></li>
 			))}
 		</ul>
 	</section>

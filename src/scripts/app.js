@@ -395,9 +395,9 @@ let held = null
 const hide = () => { held = null; card.classList.remove('on') }
 const show = (a) => {
   if (a === held) return true
-  const { pic, words, foot, who, at, says } = a.dataset
+  const { pic, words, foot, who, at, says, nums = '[]' } = a.dataset
   if (who) {
-    const x = says ? ['/img/icon.png', at, says, []] : about[who]?.()
+    const x = says ? ['/img/icon.png', at, says, who === 'Twitter' && data.twitter ? Object.entries(data.twitter).map(([label, n]) => [n, label]) : JSON.parse(nums)] : about[who]?.()
     if (!x) return hide()
     const [face, name, line, list] = x
     card.innerHTML = `<div><div class="top"><img src="${esc(face)}" alt=""><div><b>${esc(name)}</b>${esc(line)}</div></div>${list.length ? `<dl>${each(list, ([n, l]) => `<dd><b>${num(n)}</b>${l}</dd>`)}</dl>` : ''}</div>`

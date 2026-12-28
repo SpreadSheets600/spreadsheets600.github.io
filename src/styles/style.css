@@ -286,7 +286,6 @@ h2,.nums b,.clock time,.clock b,.prose h3{font-family:var(--pix);font-weight:400
 .friend{display:grid;padding:20px;border:1px solid var(--line);border-radius:14px 14px 0 0;background:var(--up)}
 .friend article{grid-area:1/1;display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center;visibility:hidden}
 .friend .on{visibility:visible}
-.portrait,.slots label{display:grid;place-items:center;font:400 96px/1 var(--pix);color:var(--dim)}
 .portrait{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg) 0 0/cover;image-rendering:pixelated}
 .portrait img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
 .on .portrait img{animation:develop .5s steps(4)}
@@ -294,11 +293,9 @@ h2,.nums b,.clock time,.clock b,.prose h3{font-family:var(--pix);font-weight:400
 .friend h3{font:400 34px/1 var(--pix)}
 .friend .kind{margin:4px 0 10px;font-size:14px;color:var(--a)}
 .friend .btn{margin-top:16px}
-.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;padding:20px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
-.slots>*{position:relative;aspect-ratio:1;border-radius:8px;background:var(--up)}
-.slots span{border:1px dashed var(--line);background:none}
-.slots label{font-size:44px;cursor:pointer}
-.slots label:hover{color:var(--ink);background:#1b1b20}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,76px);justify-content:center;gap:12px;padding:20px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px}
+.slots label{position:relative;aspect-ratio:1}
+.slots label:hover img{filter:brightness(1.2)}
 .slots input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .slots img{width:100%;height:100%;border-radius:8px;image-rendering:pixelated}
 .slots :checked{opacity:1;appearance:none;border:3px solid var(--a);border-radius:8px}
@@ -508,7 +505,7 @@ dialog::backdrop{background:#000000b8}
   .gate{flex-direction:column;align-items:flex-start;gap:16px}
   .friend article{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px}
   .portrait{width:128px}
-  .slots{grid-template-columns:repeat(4,1fr)}
+  .slots{grid-template-columns:repeat(auto-fit,60px)}
   .posts a{grid-template-columns:84px 1fr;gap:14px;align-items:start}
   .posts img{width:84px;height:54px;margin-top:4px}
   .rows a{min-height:44px;align-content:center}

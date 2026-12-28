@@ -29,7 +29,7 @@ export const pages: { name: string; path: string; icon: Icon }[] = [
 	{ name: "Guestbook", path: "/guestbook", icon: "guestbook" },
 ];
 
-// `says` fills the hover preview of the profiles that give no numbers away.
+// `says` is the line in the hover preview of profiles without one of their own. Their numbers are in numbers.json.
 export const profiles: { name: Icon; at: string; url: string; color: string; says?: string }[] = [
 	{ name: "GitHub", at: "SpreadSheets600", url: "https://github.com/SpreadSheets600", color: "#f0f3f6" },
 	{ name: "LinkedIn", at: "SpreadSheets600", url: "https://linkedin.com/in/SpreadSheets600", color: "#0a66c2", says: "B.Tech at Bengal Institute of Technology and BS in Data Science at IIT Madras." },
@@ -99,9 +99,6 @@ export const study = [
 	{ name: "IIT Madras", course: "BS in Data Science" },
 	{ name: "Bengal Institute of Technology", course: "B.Tech in Computer Science" },
 ];
-
-// The friends to pick from on the guestbook page. `pic` is a square picture in public/img/friends, `kind` a made-up class like in a game.
-export const friends: { name: string; kind: string; says: string; pic: string; url: string }[] = [];
 
 // Connect shows three of these at random. `id` is the end of the Spotify link, `img` the cover in public/img/playlist (208 px webp).
 export const playlists = [
