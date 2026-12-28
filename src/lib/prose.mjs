@@ -8,7 +8,7 @@ export const prose = () => async (tree, file) => {
 	const visit = async (node) => {
 		for (const [i, child] of (node.children ?? []).entries()) {
 			await visit(child);
-			if (/^h[1-6]$/.test(child.tagName)) child.tagName = ["h1", "h2"].includes(child.tagName) ? "h2" : "h3";
+			if (/^h[1-6]$/.test(child.tagName)) child.tagName = `h${Math.min(Math.max(child.tagName[1], 2), 4)}`;
 			if (child.tagName === "pre") Object.assign(child.properties, { tabIndex: 0, role: "group", ariaLabel: "Code" });
 			if (child.tagName !== "img") continue;
 			const { src, alt } = child.properties;
