@@ -27,6 +27,12 @@ assert.equal(await status('POST', '', { cookie: ann, body: { body: 'hi' }, origi
 assert.equal(await status('POST', '', { cookie: ann, body: { body: 'hi' }, origin: null }), 403)
 for (const body of ['', '   \n ', 'x'.repeat(281), 'see https://spam.test', 5, undefined]) assert.equal(await status('POST', '', { cookie: ann, body: { body } }), 400)
 
+// what reaches Discord
+const real = fetch, posts = []
+let discord = 204
+globalThis.fetch = async (u, { body }) => { posts.push([u, JSON.parse(body)]); return new Response(null, { status: discord }) }
+env.DISCORD_WEBHOOK_URL = 'https://discord.test/hook'
+
 // two presses at once: one note
 assert.deepEqual((await Promise.all([1, 2].map(() => status('POST', '', { cookie: ann, body: { body: ' hello\n\u202ethere <b>' } })))).sort(), [201, 429])
 assert.equal(await status('POST', '', { cookie: bob, body: { body: "'); DROP TABLE entries;--" } }), 201)
@@ -47,19 +53,31 @@ Date.now = () => realNow() + 8 * 86_400_000
 assert.equal((await call('GET', '', { cookie: ann })).data.me, null)
 Date.now = realNow
 
-// only the author or the owner deletes, and deleting gives no second note
+// only the author or the owner deletes, and deleting lets the author sign again
 const [bobs, anns] = list.entries.map((e) => e.id)
 assert.equal(await status('DELETE', `/${bobs}`, { cookie: ann }), 404)
 assert.equal(await status('DELETE', `/${bobs}`), 401)
 assert.equal(await status('DELETE', `/${anns}`, { cookie: ann }), 200)
 assert.equal(await status('DELETE', `/${bobs}`, { cookie: owner }), 200)
-assert.equal(await status('POST', '', { cookie: ann, body: { body: 'again' } }), 429)
+assert.deepEqual(posts.map(([u, p]) => [u, p.embeds[0].title, p.embeds[0].description]), [
+  ['ann signed the guestbook', 'hello there <b>'],
+  ['bob signed the guestbook', "'); DROP TABLE entries;--"],
+  ['ann deleted their note', 'hello there <b>'],
+  ['owner deleted the note by bob', "'); DROP TABLE entries;--"],
+].map((p) => [env.DISCORD_WEBHOOK_URL, ...p]))
+assert.deepEqual(posts[0][1].allowed_mentions, { parse: [] })
+discord = 500 // the guestbook works without Discord
+for (let i = 1; i < 10; i++) {
+  assert.equal(await status('POST', '', { cookie: ann, body: { body: 'again' } }), 201)
+  assert.equal(await status('POST', '', { cookie: ann, body: { body: 'twice' } }), 429)
+  assert.equal(await status('DELETE', `/${(await call('GET')).data.entries[0].id}`, { cookie: ann }), 200)
+}
+assert.equal(await status('POST', '', { cookie: ann, body: { body: 'flood' } }), 429)
 assert.equal((await call('GET')).data.entries.length, 0)
 assert.equal(db.prepare('SELECT count(*) n FROM entries WHERE body IS NOT NULL').get().n, 0)
 
 // signing in: the state has to match, and the token never leaves the server
 const start = await call('GET', '/login'), state = new URL(start.headers.get('Location')).searchParams.get('state')
-const real = fetch
 globalThis.fetch = async (u) => Response.json(u.includes('access_token') ? { access_token: 'secret-token' } : { id: 7, login: 'new' })
 const bad = await call('GET', `/callback?code=c&state=other`, { cookie: `gb_state=${state}` })
 assert.equal(bad.headers.get('Set-Cookie'), null)
