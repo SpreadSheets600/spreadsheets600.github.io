@@ -94,8 +94,9 @@ collections:
             label_singular: Friend
             widget: list
             min: 1
+            collapsed: true
             summary: "{{name}}"
-            hint: "Shown on the guestbook page in this order. The first one is picked when the page opens."
+            hint: "Shown on the guestbook page in this order, so move them around to change it. The first one is picked when the page opens."
             fields:
               - { label: Name, name: name, widget: string }
               - { label: Class, name: kind, widget: string, hint: "Like in a game, such as Linux Wizard." }
