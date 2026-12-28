@@ -1,7 +1,12 @@
 // The guestbook API: sign in with GitHub, sign once a day, delete your own notes (the owner can delete any).
+// Signed and deleted notes are also sent to DISCORD_WEBHOOK_URL, when it is set.
 // handle(request, env) needs: DB (a D1 database with schema.sql), OWNER_ID, SESSION_SECRET, GITHUB_CLIENT_ID,
 // GITHUB_CLIENT_SECRET and PAGE (where to land after signing in). It answers every path under /api/guestbook.
+import { notify } from './discord.js'
+
 const DAY = 86_400_000
+// deleting gives the turn back, so this is what stops somebody from flooding Discord
+const TRIES = 10
 const LIMIT = 280
 const utf8 = new TextEncoder()
 const b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
@@ -65,6 +70,9 @@ async function callback(request, url, env) {
 // control characters, and the ones that turn text around, have no place in a note
 const clean = (text) => text.replace(/[\u202a-\u202e\u2066-\u2069]/g, '').replace(/[\s\p{Cc}]+/gu, ' ').trim()
 
+// a note is kept even when Discord does not answer
+const report = (env, title, description) => env.DISCORD_WEBHOOK_URL && notify(env.DISCORD_WEBHOOK_URL, { title, description })
+
 async function sign(request, env, user) {
   const sent = await request.json().catch(() => null)
   if (typeof sent?.body !== 'string') return fail(400, 'Write something first.')
@@ -75,15 +83,20 @@ async function sign(request, env, user) {
   const now = Date.now()
   // one statement, so two quick presses cannot both get in
   const { meta } = await env.DB.prepare(`INSERT INTO entries (user_id, login, body, created_at) SELECT ?1, ?2, ?3, ?4
-    WHERE NOT EXISTS (SELECT 1 FROM entries WHERE user_id = ?1 AND created_at > ?5)`).bind(user.id, user.login, body, now, now - DAY).run()
-  return meta.changes ? json({ ok: true }, 201) : fail(429, 'You have signed today already. Come back tomorrow.')
+    WHERE (SELECT count(body) = 0 AND count(*) < ?6 FROM entries WHERE user_id = ?1 AND created_at > ?5)`).bind(user.id, user.login, body, now, now - DAY, TRIES).run()
+  if (!meta.changes) return fail(429, 'One note a day. Delete your last one to write it again, or come back tomorrow.')
+  await report(env, `${user.login} signed the guestbook`, body)
+  return json({ ok: true }, 201)
 }
 
 async function remove(id, env, user) {
-  // the text goes, the row stays, so deleting a note does not hand its author a new one for the day
+  const { results: [note] } = await env.DB.prepare('SELECT user_id, login, body FROM entries WHERE id = ?1').bind(id).all()
+  // the text goes, the row stays and counts towards TRIES
   const { meta } = await env.DB.prepare('UPDATE entries SET body = NULL WHERE id = ?1 AND body IS NOT NULL AND (user_id = ?2 OR ?3)')
     .bind(id, user.id, isOwner(env, user) ? 1 : 0).run()
-  return meta.changes ? json({ ok: true }) : fail(404, 'That note is not there, or it is not yours.')
+  if (!meta.changes) return fail(404, 'That note is not there, or it is not yours.')
+  await report(env, note.user_id === user.id ? `${note.login} deleted their note` : `${user.login} deleted the note by ${note.login}`, note.body)
+  return json({ ok: true })
 }
 
 const isOwner = (env, user) => String(user?.id) === String(env.OWNER_ID)

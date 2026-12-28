@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { notify } from "../../lib/discord.js";
 
 export const prerender = false;
 
@@ -23,26 +24,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > MAX.email) return json({ error: "Please enter a valid email." }, 400);
 	if (!message || message.length > MAX.message) return json({ error: "Please enter a message (max 2000 characters)." }, 400);
 
-	const response = await fetch(webhookUrl, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({
-			// No mentions from visitor-supplied text
-			allowed_mentions: { parse: [] },
-			embeds: [
-				{
-					title: "Portfolio Contact",
-					color: 0xffffff,
-					fields: [
-						{ name: "Name", value: name, inline: true },
-						{ name: "Email", value: email, inline: true },
-						{ name: "Message", value: message },
-					],
-					timestamp: new Date().toISOString(),
-				},
-			],
-		}),
+	const sent = await notify(webhookUrl, {
+		title: "Portfolio Contact",
+		// a field holds only 1024 characters
+		description: message,
+		fields: [
+			{ name: "Name", value: name, inline: true },
+			{ name: "Email", value: email, inline: true },
+		],
 	});
 
-	return response.ok ? json({ ok: true }, 200) : json({ error: "Could not deliver the message." }, 502);
+	return sent ? json({ ok: true }, 200) : json({ error: "Could not deliver the message." }, 502);
 };
