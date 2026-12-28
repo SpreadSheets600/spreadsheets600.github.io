@@ -99,3 +99,16 @@ export const study = [
 	{ name: "IIT Madras", course: "BS in Data Science" },
 	{ name: "Bengal Institute of Technology", course: "B.Tech in Computer Science" },
 ];
+
+// Connect shows three of these at random. `id` is the end of the Spotify link, `img` the cover in public/img/playlist (208 px webp).
+export const playlists = [
+	{ name: "Coding Hard", img: "coding-hard", id: "5Pu9K7373G8kQrmahW1BqD" },
+	{ name: "Anime Vibes", img: "anime-vibes", id: "1E6DtHE7WtltFFNKYNTbvs" },
+	{ name: "Lo-Fi Vibes", img: "lo-fi-vibes", id: "0czTNHIiwozrVqINE6iSSa" },
+	{ name: "Morningy", img: "morningy", id: "6ubGLa1Y9bbPspJDNo2CIR" },
+	{ name: "Sad Songs", img: "sad-songs", id: "0asEhpTVTN39bVJZ9DE50n" },
+	{ name: "Study Vibes", img: "study-vibes", id: "1SFu2TrODleauORe3TdSAv" },
+	{ name: "The Vibes", img: "the-vibes", id: "7nOAT7s0YGtMwIDpmEW8hv" },
+	{ name: "Love You, Ramen", img: "love-you-ramen", id: "1AVTpEGVKvs3U6JLK6xDQD" },
+	{ name: "Closest To My Heart", img: "closest-to-my-heart", id: "1wEWEnz3yfrA3645EHkyB3" },
+];

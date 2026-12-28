@@ -1,7 +1,10 @@
-import { me, quips } from '../data/site.ts'
+import { me, playlists, quips } from '../data/site.ts'
+import { freshSong, live } from '../lib/presence.js'
 
 
 const API = 'https://spreadsheets600-api-io.spreadsheets600.workers.dev/snapshot'
+// the API is cached for 15 minutes, this answers right away
+const LANYARD = 'https://api.lanyard.rest/v1/users/727012870683885578'
 const $ = (s) => document.querySelector(s)
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`)
 const num = (n) => Number(n ?? 0).toLocaleString('en-IN')
@@ -184,11 +187,12 @@ const tick = () => {
     $('#day').textContent = kolkata({ weekday: 'long', day: 'numeric', month: 'long' })
   }
   $('#ftime').textContent = `${kolkata({ hour: 'numeric', minute: '2-digit', hour12: true })} in Kolkata`
+  if ($('#for')) $('#for').textContent = `For ${time(Math.max(60, (Date.now() - $('#for').dataset.since) / 1000))}`
   if (!song) return
-  const at = song.progress + Date.now() - song.seen
+  const at = Date.now() - song.start
   for (const bar of all('.track.song i')) bar.style.width = `${Math.min(100, (at / song.duration) * 100)}%`
-  if ($('#at')) $('#at').textContent = clock(Math.min(at, song.duration))
-  if (at > song.duration + 4000) { song = null; refresh().catch(() => {}) }
+  if ($('#at')) $('#at').textContent = clock(Math.max(0, Math.min(at, song.duration)))
+  if (at > song.duration + 4000) { data.spotify = { playing: false, lastPlayed: song }; song = null; refresh().catch(() => {}) }
 }
 
 /* face and cat */
@@ -242,8 +246,18 @@ $('#box').onclick = () => $('#box').close()
 let data = {}
 const get = (url, ms) => fetch(url, { signal: AbortSignal.timeout(ms) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
 // a source can be down while the rest work, so each one only replaces its own part
-const take = (raw) => { for (const [k, v] of Object.entries(raw)) if (v?.ok) data[k] = v.data }
-const refresh = () => get(API, 20000).then(take).then(now)
+const take = (raw) => { for (const [k, v] of Object.entries(raw)) if (v?.ok) data[k] = k === 'spotify' ? freshSong(v.data, raw.generatedAt) : v.data }
+const refresh = async () => {
+  const [api, lanyard] = await Promise.allSettled([get(API, 20000), get(LANYARD, 8000)])
+  if (api.value) take(api.value)
+  if (lanyard.value) {
+    const { presence, song } = live(lanyard.value.data)
+    if (data.discord?.presence) data.discord.presence = { ...data.discord.presence, ...presence }
+    if (song) data.spotify = song
+  }
+  now()
+  if (api.reason) throw api.reason
+}
 
 const face = (p) => `<span class="face2"><img src="${esc(p.avatarUrl)}" alt="">${p.decorationUrl ? `<img class="deco" src="${esc(p.decorationUrl)}" alt="">` : ''}<i class="st ${esc(p.status)}" role="img" aria-label="${MOOD[p.status] ?? 'Offline'}"></i></span>`
 const MOOD = { online: 'Online', idle: 'Away', dnd: 'Busy, do not disturb' }
@@ -252,39 +266,47 @@ const VERB = { streaming: 'Streaming', listening: 'Listening to', watching: 'Wat
 const EDITOR = /^(Visual Studio|VSCodium|Code$|Cursor$|Zed$|Neovim|Sublime|PyCharm|IntelliJ|Android Studio)/i
 // Spotify has its own tile
 const busy = (p) => (p.activity?.name && p.activity.name !== 'Spotify' ? p.activity : null)
-const doing = (a) => `${EDITOR.test(a.name) ? 'Working in' : VERB[a.kind] ?? 'Playing'} ${esc(a.name)}`
+const verb = (a) => (EDITOR.test(a.name) ? 'Working in' : VERB[a.kind] ?? 'Playing')
 const tag = (p) => (p.tag ? `<span class="tag">${p.badgeUrl ? `<img src="${esc(p.badgeUrl)}" alt="">` : ''}${esc(p.tag)}</span>` : '')
 // one row for everything with a cover: the song, the latest anime and the latest manga
 const media = (cls, url, img, small, title, text, foot = '') => `<a class="media ${cls}" href="${esc(url)}"><img src="${esc(img)}" alt=""><div><span class="dim">${small}</span><b title="${esc(title)}">${esc(title)}</b>${text}</div>${foot}</a>`
 const track = (part, cls = '') => `<span class="track ${cls}"><i style="width:${Math.min(100, part * 100)}%"></i></span>`
-const player = (s, full) => {
+const EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>'
+const player = (s) => {
   const t = s?.playing ? s : s?.lastPlayed
-  if (!t) return ''
-  const line = s.playing ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Listening now' : t.playedAt ? `Played ${ago(Date.parse(t.playedAt))}` : 'Last played'
-  const text = `<span>${esc(t.artists)}</span>${full && t.album ? `<span class="dim">${esc(t.album)}</span>` : ''}`
-  const bar = t.duration && (full || s.playing) ? track(s.playing ? 0 : 1, s.playing ? 'song' : '') : ''
-  const foot = bar && full ? `<div class="foot">${bar}<span${s.playing ? ' id="at"' : ''}>${clock(t.duration)}</span><span>${clock(t.duration)}</span></div>` : bar
-  return media('', t.url, t.image, line, t.title, text, foot)
+  return t ? media('', t.url, t.image, s.playing ? `${EQ}Now playing` : 'Last played', t.title, `<span>${esc(t.artists)}</span>`, s.playing ? track(0, 'song') : '') : ''
 }
 const DM = 'https://discord.com/users/727012870683885578'
 function now() {
   const { spotify: s, discord, github: g } = data
   const p = discord?.presence
-  song = s?.playing && s.duration ? { ...s, seen: Date.now() } : null
-  put($('#now-in'), `${p ? `<a class="who" href="${DM}">${face(p)}<div><div class="nm"><b>${esc(p.name)}</b></div><span class="dim">@${esc(p.username)}</span>${busy(p) ? `<span>${doing(busy(p))}</span>` : ''}</div></a>` : ''}${player(s)}` || '<p>Could not check what I am up to. Probably automating something.</p>')
-  if ($('#dc')) discordCard(discord, s)
+  song = s?.playing ? s : null
+  put($('#now-in'), `${p ? `<a class="who" href="${DM}">${face(p)}<div><div class="nm"><b>${esc(p.name)}</b></div><span class="dim">@${esc(p.username)}</span>${busy(p) ? `<span>${verb(busy(p))} ${esc(busy(p).name)}</span>` : ''}</div></a>` : ''}${player(s)}` || '<p>Could not check what I am up to. Probably automating something.</p>')
+  if ($('#dc')) { discordCard(discord); spotifyCard(s) }
   $('#fpush').textContent = g ? `Last push ${ago(Date.parse(g.lastPushed.pushedAt))}.` : ''
   tick()
 }
 
-function discordCard(d, s) {
+// both cards: a picture, a few lines and one row below them on each side
+const half = (pic, lines, foot) => `<div class="half">${pic}<div class="lines">${lines}</div><div class="foot">${foot}</div></div>`
+const line = (text) => (text ? `<span>${esc(text)}</span>` : '')
+function discordCard(d) {
   const p = d?.presence
   const act = p && busy(p)
-  put($('#dc'), `<div class="duo"><div class="dc">${p ? `<div class="top"></div>
-    <div class="me">${face(p)}<a class="btn" href="${DM}">${ph('e61a')}Message me</a></div>
-    <div class="id"><div class="nm"><h3>${esc(p.name)}</h3><span class="medals">${each(d.profile?.badges, (b) => `<img src="https://cdn.discordapp.com/badge-icons/${esc(b.icon)}.png" alt="${esc(b.description)}" title="${esc(b.description)}">`)}</span></div><div class="nm"><span>@${esc(p.username)}</span>${tag(p)}${!act && p.custom?.text ? `<span class="dim">${esc(p.custom.text)}</span>` : ''}</div><i class="mochi" aria-hidden="true"></i></div>
-    ${act ? `<div class="act">${act.image ? `<img src="${esc(act.image)}" alt="">` : ''}<div><b>${doing(act)}</b><span>${esc([act.details, act.state].filter(Boolean).join(', '))}</span></div></div>` : ''}` : `<p>Discord is not answering right now. You can still <a href="${DM}">message me there</a>.</p>`}</div>
-    ${player(s, true) || '<p class="media">Nothing from Spotify right now.</p>'}</div>`)
+  const button = `<a class="btn" href="${DM}">${ph('e61a')}Message me</a>`
+  put($('#dc'), (p ? half(face(p), `<div class="nm"><h3>${esc(p.name)}</h3><span class="medals">${each(d.profile?.badges, (b) => `<img src="https://cdn.discordapp.com/badge-icons/${esc(b.icon)}.png" alt="${esc(b.description)}" title="${esc(b.description)}">`)}</span></div><div class="nm">@${esc(p.username)}${tag(p)}</div>${line(p.custom?.text)}`, button)
+    : half(`<i class="tile">${ph('e61a')}</i>`, '<h3>Discord</h3><p>Not answering right now, but messages still reach me.</p>', button))
+    + (act ? half(act.image ? `<img src="${esc(act.image)}" alt="" onerror="this.style.visibility='hidden'">` : `<i class="tile">${ph(EDITOR.test(act.name) ? 'e1bc' : 'e26e')}</i>`, `<span class="dim">${verb(act)}</span><h3 title="${esc(act.name)}">${esc(act.name)}</h3>${line(act.details)}${line(act.state)}`, `${act.since ? `<span id="for" data-since="${Number(act.since)}"></span>` : ''}<i class="mochi" aria-hidden="true"></i>`)
+    : '<div class="half nap"><i aria-hidden="true"></i><p>No activity right now</p></div>'))
+}
+
+// picked once, so they only change on reload
+const picks = playlists.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, p]) => p)
+function spotifyCard(s) {
+  const t = s?.playing ? s : s?.lastPlayed
+  put($('#sp'), (t ? half(`<img src="${esc(t.image)}" alt="">`, `<span class="dim">${s.playing ? `${EQ}Now playing` : 'Last played'}</span><h3 title="${esc(t.title)}">${esc(t.title)}</h3>${line(t.artists)}${line(t.album)}`, s.playing ? `${track(0, 'song')}<span id="at"></span><span>${clock(t.duration)}</span>` : `<a class="btn" href="${esc(t.url)}">${ph('e66e')}Listen on Spotify</a>`)
+    : half(`<i class="tile">${ph('e66e')}</i>`, '<h3>Spotify</h3><p>Not answering right now.</p>', ''))
+    + `<div class="half lists"><p>From my playlists</p>${each(picks, (p) => `<a href="https://open.spotify.com/playlist/${p.id}"><img src="/img/playlist/${p.img}.webp" alt=""><span title="${esc(p.name)}">${esc(p.name)}</span></a>`)}</div>`)
 }
 
 function github(g) {
@@ -356,9 +378,9 @@ function steam(s) {
     return `<div><h3>${label}</h3><ul class="plays">${each(rows, ([g, m]) => `<li><a href="https://store.steampowered.com/app/${g.appid}"><img src="${art(g)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b title="${esc(g.name)}">${esc(g.name)}</b><span class="dim">${s.game === g.name ? 'now' : m < 60 ? `${m}m` : `${num(Math.round(m / 60))}h`}</span>${track(m / max)}</a></li>`)}</ul></div>`
   }
   const a = s.achievements
-  // the latest and the rarest come first, then a few from all over the list; the row shows as many as fit
+  // the latest and the rarest come first, then a few from all over the list
   const at = (x) => won.findIndex(([n, , g]) => n === x?.name && g === x.game)
-  const row = [...new Set([at(a.latest), at(a.rarest), ...won.map((_, i) => i).filter((i) => i % 8 === 0)])].filter((i) => i >= 0)
+  const row = [...new Set([at(a.latest), at(a.rarest), ...won.map((_, i) => i).filter((i) => i % 8 === 0)])].filter((i) => i >= 0).slice(0, 5)
   const trophy = (i) => {
     const [name, how, game] = won[i]
     const label = esc(`${i === at(a.latest) ? 'Latest: ' : i === at(a.rarest) ? 'Rarest: ' : ''}${name} (${game}). ${how}`)
@@ -367,8 +389,8 @@ function steam(s) {
   put($('#steam'), `
     ${nums([[num(s.ownedGames), 'games'], [num(s.totalHours), 'hours played'], [num(s.backlog), 'never opened'], [num(a.unlocked), 'achievements'], [num(a.perfect), 'perfected'], [s.averageHours, 'hours a game']])}
     <div class="two">${games('Most Played', s.topGames)}${games('Recently Played', s.recent)}</div>
-    <div class="sub"><h3>Achievements</h3><span class="dim">${num(a.unlocked)} of ${num(a.total)}, ${Math.round(a.percent)}%</span></div><div class="done">${each(row, trophy)}</div>
-    ${s.badgeList?.length ? `<div class="sub"><h3>Badges</h3><span class="dim">Level ${num(s.level)}, ${num(s.xpNeeded)} XP to the next</span></div><div class="done">${each(s.badgeList, (b) => `<img src="${esc(b.image)}" alt="${esc(b.name)}" title="${esc(b.name)}" loading="lazy">`)}</div>` : ''}`)
+    <div class="two few"><div><h3>Achievements</h3><p>${num(a.unlocked)} of ${num(a.total)}, ${Math.round(a.percent)}%</p><div class="done">${each(row, trophy)}</div></div>
+    <div><h3>Badges</h3><p>Level ${num(s.level)}, ${num(s.xpNeeded)} XP to go</p><div class="done">${each(s.badgeList?.slice(0, 5), (b) => `<img src="${esc(b.image)}" alt="${esc(b.name)}" title="${esc(b.name)}" loading="lazy">`)}</div></div></div>`)
 }
 
 /* a preview beside the pointer, or beside the link for people on a keyboard */
@@ -608,7 +630,6 @@ Promise.all([get('/snapshot.json', 9000), $('#steam') && get('/ach.json', 9000).
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   mark()
 }).catch(() => {}).then(refresh).then(stats).catch(() => {
-  if (!data.github) all('.load').forEach((el) => { el.innerHTML = '<p>These numbers could not load. Refresh to try again.</p>' })
-  now()
+  if (!data.github) all('.load:empty').forEach((el) => { el.innerHTML = '<p>These numbers could not load. Refresh to try again.</p>' })
 })
 setInterval(() => document.hidden || refresh().then(stats).catch(() => {}), 6e4)
