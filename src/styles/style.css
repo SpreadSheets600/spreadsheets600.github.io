@@ -455,17 +455,16 @@ dialog::backdrop{background:#000000b8}
   .home{display:none}
   #find{width:48px;height:48px;font-size:18px;background:var(--bg);transition:translate .2s}
   .down #find:not(:focus-visible){translate:0 -72px}
-  .front .hero{height:calc(100svh - 60px)}
   .front .hero-in::before{background:linear-gradient(#0b0b0d00,#0b0b0d9e 130px,#0b0b0db8)}
   .hero .hero-in{flex-direction:column;align-items:flex-start;gap:22px}
-  .front .hero-in{padding-bottom:44px}
+  .front .hero-in{padding-bottom:32px}
   h1{font-size:62px}body:not(.front) h1{font-size:64px}body.post h1{font-size:46px}
-  body:not(.front) .hero{height:60svh;min-height:400px}
+  .hero,.front .hero{height:60svh;min-height:400px}
+  .front .clock{display:none}
   .hero p{font-size:16px}
   .face{width:92px;height:92px;margin-bottom:14px}
   .clock{order:-1;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center}
   .clock :is(time,b){grid-row:1/3;font-size:60px;margin:0}
-  #weather{text-align:left;justify-content:flex-start;margin:0;min-height:44px}
   .now.in .now-in,.cards,.two:not(.few),.duo,#dc,#sp,.form:not(.pen),.near{grid-template-columns:minmax(0,1fr)}
   .now.in .now-in>.media{border-width:1px 0 0;border-top-style:dashed}
   .half+.half{border-left:0;border-top:1px dashed var(--line)}
