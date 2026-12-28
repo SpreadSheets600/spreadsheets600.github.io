@@ -41,46 +41,52 @@ export const profiles: { name: Icon; at: string; url: string; color: string; say
 	{ name: "Email", at: me.mail, url: `mailto:${me.mail}`, color: "var(--a)" },
 ];
 
-// The first five also show on the home page, with the short line.
+// The first six also show on the home page, with the short line. `still` keeps the picture, for sites that refuse to be embedded.
 export const projects = [
 	{
-		name: "Typeahead", img: "/uploads/typeahead-landing.webp",
-		short: "Fixes your typos in any program as you finish each word.",
-		text: "A small Windows tray app that fixes typos, capitals and common grammar slips in any program as you finish each word. A 4 MB model runs on your computer and nothing leaves it.",
-		url: "https://typeahead-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Typeahead",
-	},
-	{
-		name: "Komado", img: "/uploads/komado-landing.webp",
-		short: "Anime, manga and novels in one app, with watch parties.",
-		text: "Anime, manga and novels in one app for Windows, Linux, macOS and Android, written in Rust. Friends join with a code to watch the same moment or turn the same page.",
-		url: "https://komado.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Komado",
-	},
-	{
-		name: "Novatra", img: "/uploads/project-screenshot-5.webp",
+		name: "Novatra", img: "/uploads/project-screenshot-5.webp", still: true,
 		short: "Quizzes, past papers and explanations for exam prep.",
 		text: "Topic-wise quizzes, past papers, analytics and explanations for NSE, JEE, NEET and other exams.",
 		url: "https://novatra.in", repo: "https://github.com/novatrax",
 	},
 	{
-		name: "MindCache", img: "/uploads/mindcache-landing.webp",
+		name: "MindCache", img: "/uploads/mindcache-site.webp",
 		short: "Search everything you saved, by meaning or by keyword.",
 		text: "Search saved pages, video transcripts, notes and local files by meaning or keyword. The index is built on your computer.",
 		url: "https://mindcache-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/mindcache",
 	},
 	{
-		name: "TidyTabs", img: "/uploads/tidytabs-landing.webp",
+		name: "Tincan", img: "/uploads/tincan-landing.webp", still: true,
+		short: "Files, chat, calls and screens, straight to a friend.",
+		text: "Files, chat, calls and shared screens, straight from your device to a friend's with nobody holding them in between. Written in Rust, for Windows, Linux, macOS and Android.",
+		url: "https://tincan.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Tincan",
+	},
+	{
+		name: "Komado", img: "/uploads/komado-landing.webp", still: true,
+		short: "Anime, manga and novels in one app, with watch parties.",
+		text: "Anime, manga and novels in one app for Windows, Linux, macOS and Android, written in Rust. Friends join with a code to watch the same moment or turn the same page.",
+		url: "https://komado.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Komado",
+	},
+	{
+		name: "Typeahead", img: "/uploads/typeahead-site.webp",
+		short: "Fixes your typos in any program as you finish each word.",
+		text: "A small Windows tray app that fixes typos, capitals and common grammar slips in any program as you finish each word. A 4 MB model runs on your computer and nothing leaves it.",
+		url: "https://typeahead-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Typeahead",
+	},
+	{
+		name: "TidyTabs", img: "/uploads/tidytabs-site.webp",
 		short: "Groups your open tabs by topic. You check it, then apply.",
 		text: "Groups your open tabs by topic, lets you review the groups, and applies them in one click. The model can run in the browser, on your computer or through OpenRouter.",
 		url: "https://tidytabs-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/TidyTabs",
 	},
 	{
-		name: "MarkBase", img: "/uploads/markbase-landing.webp",
+		name: "MarkBase", img: "/uploads/markbase-site.webp",
 		short: "Your bookmarks, notes and reading history, on your own server.",
 		text: "Private sync for bookmarks, notes and reading history. One Cloudflare Worker keeps a Chrome and Firefox extension, a dashboard and an Android app in step.",
 		url: "https://markbase-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/MarkBase",
 	},
 	{
-		name: "Markdown Archive Engine", img: "/uploads/markdown-archive-engine-landing.webp",
+		name: "Markdown Archive Engine", img: "/uploads/markdown-archive-engine-site.webp",
 		short: "Turns a folder of Markdown into a quiet, fast reading site.",
 		text: "Turns a folder of Markdown into a quiet, fast reading site on GitHub Pages, with search, code highlighting and Mermaid diagrams.",
 		url: "https://markdown-archive-engine-landing.spreadsheets600.workers.dev/", repo: "https://github.com/SpreadSheets600/Markdown-Archive-Engine",

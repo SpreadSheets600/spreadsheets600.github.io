@@ -156,9 +156,11 @@ h2,.nums b,.clock time,.clock b,.prose :is(h3,h4){font-family:var(--pix);font-we
 /* projects */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
 .card{display:flex;flex-direction:column}
-.card .pic{display:block;aspect-ratio:16/10;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--up)}
+.card .pic{display:block;position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--up)}
 .card img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .4s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{scale:1.03}
+/* the site at desktop size, shrunk to fit; clicks go to the link around it */
+.card iframe{position:absolute;inset:0;width:350%;height:350%;border:0;transform:scale(calc(1/3.5));transform-origin:0 0;pointer-events:none}
 .card h3{font-size:16px;margin-top:14px}
 .card h3 a{text-decoration:none}
 .card p{font-size:14px;line-height:1.55;margin:3px 0 12px}
