@@ -359,7 +359,7 @@ function waka(w) {
 
 const STATUS = { COMPLETED: 'finished', CURRENT: 'in progress', PLANNING: 'planned', PAUSED: 'paused', DROPPED: 'dropped', REPEATING: 'on repeat' }
 function anilist(a) {
-  const latest = (kind, unit, x) => (x ? media('', `https://anilist.co/${kind}/${x.mediaId}`, x.cover ?? `https://img.anili.st/media/${x.mediaId}`, `Latest ${kind}, ${ago(x.updatedAt * 1000)}`, x.title, `<span>${unit} ${x.progress}${x.total ? ` of ${x.total}` : ''}${STATUS[x.status] ? `, ${STATUS[x.status]}` : ''}</span>${track(x.progress / x.total, x.total ? '' : 'none')}`) : '')
+  const latest = (kind, unit, x) => (x ? media('', `https://anilist.co/${kind}/${x.mediaId}`, x.cover ?? `https://img.anili.st/media/${x.mediaId}`, `Latest ${kind}, ${ago(x.updatedAt * 1000)}`, x.title, `<span>${unit} ${x.progress}${x.total ? ` of ${x.total}` : ''}${STATUS[x.status] ? `, ${STATUS[x.status]}` : ''}</span>`) : '')
   if (a.user?.name) $('#al').href = `https://anilist.co/user/${encodeURIComponent(a.user.name)}`
   put($('#ani'), `
     ${nums([[num(a.anime.count), 'anime'], [num(a.anime.episodesWatched), 'episodes'], [a.anime.daysWatched.toFixed(1), 'days watched'], [num(a.manga.count), 'manga'], [num(a.manga.chaptersRead), 'chapters'], [num(a.manga.volumesRead), 'volumes']])}

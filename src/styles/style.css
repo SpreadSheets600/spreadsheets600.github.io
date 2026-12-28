@@ -143,7 +143,6 @@ h2,.nums b,.clock time,.clock b,.prose h3{font-family:var(--pix);font-weight:400
 @keyframes eq{to{height:11px}}
 .track{display:block;height:4px;border-radius:4px;background:#303037;margin-top:9px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--a)}
-.track.none{visibility:hidden}
 
 .index{position:fixed;top:50%;translate:0 -50%;left:calc(50% + 388px + 36px);display:grid;font-size:13px}
 .index a{position:relative;padding:6px 0 6px 20px;color:var(--dim);text-decoration:none;transition:color .15s}
@@ -222,6 +221,7 @@ h2,.nums b,.clock time,.clock b,.prose h3{font-family:var(--pix);font-weight:400
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .duo>*{min-width:0}
 #ani .duo{margin-top:16px;--r:5/7}
+#ani .media b{margin:8px 0 10px}
 #steam .two{gap:24px 40px;margin-top:24px}
 .plays{display:grid;gap:14px;margin-top:12px}
 .plays a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0 10px;align-items:center;text-decoration:none;font-size:13px;line-height:1.4}
