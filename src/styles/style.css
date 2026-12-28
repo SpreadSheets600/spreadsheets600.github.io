@@ -502,14 +502,6 @@ dialog::backdrop{background:#000000b8}
 @media (max-width:350px){.repos{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}::view-transition-old(root){display:none}}
 
-/* loading screen: Mochi hops along the bar while the page downloads */
-#load{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);place-items:center;--done:0}
-.loading,.leaving{overflow:hidden}
-.loading #load,.leaving #load{display:grid}
-#load>div{position:relative;width:min(300px,70vw);padding-top:64px;text-align:center}
-#load i{position:absolute;top:2px;left:calc(var(--done)*(100% - 64px));width:64px;height:64px;background:url(/img/cat/mochi.png) 0 0/640px 64px;image-rendering:pixelated;transition:left .5s steps(10);animation:sit 1.6s steps(10) infinite,hop .5s steps(4) infinite}
-#load span{display:block;height:16px;padding:4px;border:2px solid var(--ink)}
-#load span::before{content:"";display:block;height:100%;width:calc(var(--done)*100%);background:repeating-linear-gradient(90deg,var(--a) 0 8px,transparent 8px 10px);transition:width .5s steps(10)}
-#load p{margin-top:12px;font:22px/1 var(--pix);color:var(--ink);opacity:0}
-#load.named p{opacity:1}
-.leaving #load{pointer-events:none;animation:gone .7s steps(18) both;mask:url(/img/dither.png) repeat-x 0 0/64px 320px,linear-gradient(#000 0 0) no-repeat 0 320px/100% 200vh}
+/* loading screen: pixel ripples that open the page */
+#load{display:none;position:fixed;inset:0;z-index:20;image-rendering:pixelated}
+.loading #load{display:block}
