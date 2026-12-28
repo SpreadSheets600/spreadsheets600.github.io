@@ -10,7 +10,7 @@ const { link } = Astro.props as { link: Awaited<ReturnType<typeof getLinks>>[num
 const { Content } = await render(link.entry);
 ---
 <Layout class="post" title={`${link.title}, a link saved by Soham Maity`} description={link.description ?? `${link.title}, saved from ${link.host}`}>
-	<div slot="hero"><h1>{link.title}</h1><p>Saved on {link.date}.{link.tags.length > 0 && ` Filed under ${link.tags.join(", ")}.`}</p></div>
+	<div slot="hero"><h1>{link.title}</h1><p class="filed"><time datetime={link.published.toISOString()}>{link.date}</time><span>Saved link</span></p>{link.tags.length > 0 && <ul class="tags" aria-label="Tags">{link.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>}</div>
 	<section>
 		<Head title={link.host}><a class="btn" href={link.site}><Icon name="open" />Open the site</a></Head>
 		{link.description && <p>{link.description}</p>}

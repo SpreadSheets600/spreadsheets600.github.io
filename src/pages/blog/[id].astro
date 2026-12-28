@@ -8,10 +8,9 @@ export async function getStaticPaths() {
 }
 const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
 const { Content } = post;
-const tags = post.tags.slice(0, 3).join(", ");
 ---
 <Layout class="post" title={`${post.title}, Soham Maity`} description={post.line || post.title}>
-	<div slot="hero"><h1>{post.title}</h1><p>{post.date}, {post.minutes} min read.{tags && ` Filed under ${tags}.`}</p></div>
+	<div slot="hero"><h1>{post.title}</h1><p class="filed"><time datetime={post.published.toISOString()}>{post.date}</time><span>{post.minutes} min read</span></p>{post.tags.length > 0 && <ul class="tags" aria-label="Tags">{post.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>}</div>
 	<section><article class="prose"><Content /></article></section>
 	<section class="near" aria-label="More posts">
 		{newer && <a href={newer.url}><span>Newer</span><b>{newer.title}</b></a>}
