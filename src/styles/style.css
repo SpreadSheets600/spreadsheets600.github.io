@@ -435,7 +435,13 @@ dialog::backdrop{background:#000000b8}
 .prose pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal}
 .prose blockquote{max-width:none;margin:22px 0;padding:14px 18px;border:1px dashed #44444d;border-radius:12px;font-size:16px;text-wrap:pretty}
 .prose a{text-underline-offset:4px;text-decoration-color:var(--a);overflow-wrap:anywhere}
-.prose table{display:block;overflow-x:auto}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.table table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.table :is(th,td){min-width:120px;padding:11px 16px;vertical-align:top}
+.table :is(th,td):not([align]){text-align:left}
+.table th{background:var(--up);color:var(--ink);font-weight:600}
+.table td{border-top:1px dashed var(--line)}
+.table :is(th,td)+*{border-left:1px dashed var(--line)}
 .near{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .near a{padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-size:13px;color:var(--dim)}
 .near a:hover{border-color:var(--a)}

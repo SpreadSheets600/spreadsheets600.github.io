@@ -10,6 +10,7 @@ export const prose = () => async (tree, file) => {
 			await visit(child);
 			if (/^h[1-6]$/.test(child.tagName)) child.tagName = `h${Math.min(Math.max(child.tagName[1], 2), 4)}`;
 			if (child.tagName === "pre") Object.assign(child.properties, { tabIndex: 0, role: "group", ariaLabel: "Code" });
+			if (child.tagName === "table") node.children[i] = { type: "element", tagName: "div", properties: { className: ["table"], tabIndex: 0, role: "group", ariaLabel: "Table" }, children: [child] };
 			if (child.tagName !== "img") continue;
 			const { src, alt } = child.properties;
 			// a missing or remote picture only loses its reserved space
