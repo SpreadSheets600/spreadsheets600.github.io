@@ -1,0 +1,44 @@
+<canvas id="load" aria-hidden="true"></canvas>
+<script is:inline>
+// The first visit of a session opens with pixel ripples: they pulse until the page is ready (3 seconds at most), then one takes the cover with it.
+window.opened = new Promise((open) => {
+	const root = document.documentElement, load = document.getElementById("load");
+	if (!root.classList.contains("loading")) return load.remove(), open();
+	const PULSE = 500, TRAVEL = 900, BAND = 16;
+	const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+	const size = Math.max(8, Math.round(innerWidth / 130));
+	const W = (load.width = Math.ceil(innerWidth / size)), H = (load.height = Math.ceil(innerHeight / size));
+	load.style.cssText = `width:${W * size}px;height:${H * size}px`;
+	const pen = load.getContext("2d"), css = getComputedStyle(root);
+	const dark = css.getPropertyValue("--bg"), accent = css.getPropertyValue("--a");
+	const reach = Math.hypot(W, H) / 2 + BAND;
+	let start, ready = false, last = Infinity;
+	const draw = (now) => {
+		start ??= now;
+		const time = now - start;
+		if (ready && last === Infinity) {
+			last = Math.ceil(time / PULSE) * PULSE;
+			setTimeout(open, last - time);
+		}
+		if (time > last + TRAVEL) return root.classList.remove("loading"), load.remove();
+		pen.fillStyle = dark;
+		pen.fillRect(0, 0, W, H);
+		pen.fillStyle = accent;
+		for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+			const far = Math.hypot(x - W / 2, y - H / 2), dot = DITHER[(y % 4) * 4 + (x % 4)];
+			for (let from = 0; from <= Math.min(time, last); from += PULSE) {
+				// 0 where the ripple arrives, 1 where it has passed
+				const part = (((time - from) / TRAVEL) * reach - far) / BAND;
+				if (from === last && part > 0.5 + dot / 2) pen.clearRect(x, y, 1, 1);
+				else if (part > 0 && part < 1 && 1 - Math.abs(2 * part - 1) > dot) pen.fillRect(x, y, 1, 1);
+			}
+		}
+		requestAnimationFrame(draw);
+	};
+	requestAnimationFrame(draw);
+	Promise.race([
+		Promise.allSettled([window.firstWall.decode(), document.fonts.load('20px "Jersey 15"'), new Promise((done) => addEventListener("DOMContentLoaded", done))]),
+		new Promise((done) => setTimeout(done, 3000)),
+	]).then(() => (ready = true));
+});
+</script>

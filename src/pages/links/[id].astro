@@ -1,0 +1,21 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Head from "../../components/Head.astro";
+import Icon from "../../components/Icon.astro";
+import { getLinks } from "../../lib/content";
+
+export const getStaticPaths = async () => (await getLinks()).map((link) => ({ params: { id: link.entry.id }, props: { link } }));
+const { link } = Astro.props as { link: Awaited<ReturnType<typeof getLinks>>[number] };
+const { Content } = await render(link.entry);
+---
+<Layout class="post" title={`${link.title}, a link saved by Soham Maity`} description={link.description ?? `${link.title}, saved from ${link.host}`}>
+	<div slot="hero"><h1>{link.title}</h1><p>Saved on {link.date}.{link.tags.length > 0 && ` Filed under ${link.tags.join(", ")}.`}</p></div>
+	<section>
+		<Head title={link.host}><a class="btn" href={link.site}><Icon name="open" />Open the site</a></Head>
+		{link.description && <p>{link.description}</p>}
+		{link.cover && <a class="site" href={link.site}><img src={link.cover} alt={`Front page of ${link.title}`} width="960" height="600" /></a>}
+		{link.body && <article class="prose"><Content /></article>}
+	</section>
+	<section class="near"><a href="/blog"><span>Back to</span><b>Notes and Rambles</b></a></section>
+</Layout>

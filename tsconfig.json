@@ -8,8 +8,6 @@
     "dist"
   ],
   "compilerOptions": {
-    "moduleResolution": "NodeNext",
-    "module": "NodeNext",
     "types": [
       "node"
     ],

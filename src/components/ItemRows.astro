@@ -1,0 +1,14 @@
+---
+import type { Item } from "../lib/content";
+const { items } = Astro.props as { items: (Item & { note: string })[] };
+---
+<ul class="rows">
+	{items.map((item) => (
+		<li>
+			<a href={item.url} data-pic={item.cover ?? ""} data-words={item.body.slice(0, 220)} data-foot={item.note}>
+				<b>{item.title}</b>{item.description && <p>{item.description.replace(/([^.!?])$/, "$1.")}</p>}
+			</a>
+			<span>{item.note}</span>
+		</li>
+	))}
+</ul>

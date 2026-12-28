@@ -1,32 +1,20 @@
 ---
-import Background from "../components/Background.astro";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-import CommandPalette from "../components/CommandPalette.astro";
-import "@fontsource/poppins/300.css";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
-import "../styles/phosphor.generated.css";
-import "../styles/global.css";
-import poppins400 from "@fontsource/poppins/files/poppins-latin-400-normal.woff2?url";
-import phosphorRegular from "@phosphor-icons/web/regular/Phosphor.woff2?url";
-import phosphorLight from "@phosphor-icons/web/light/Phosphor-Light.woff2?url";
-import poppins600 from "@fontsource/poppins/files/poppins-latin-600-normal.woff2?url";
+import "../styles/style.css";
+import Icon from "../components/Icon.astro";
+import Loader from "../components/Loader.astro";
+import { profile } from "../data/profile";
+import { pages, walls } from "../data/site";
 
 interface Props {
 	title: string;
-	description?: string;
+	description: string;
+	class?: string;
 }
-
-import { profile } from "../data/profile";
+const { title, description, class: kind } = Astro.props;
 const SITE = profile.site;
-const {
-	title,
-	description = "Soham Maity (SpreadSheets600) is a developer who tinkers with ideas and turns them into small utilities and automations. Projects, live coding stats, blog and what Soham is building right now.",
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE).href;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "");
+const here = path.replace(/^\/(prompts|links)\//, "/blog/").split("/", 2).join("/");
+const current = (page: string) => (here === page ? "page" : undefined);
 const ogImage = `${SITE}/og.png?v=2`;
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -34,78 +22,100 @@ const jsonLd = {
 		{
 			"@type": "Person",
 			"@id": `${SITE}/#person`,
-			name: "Soham Maity",
-			alternateName: "SpreadSheets600",
+			name: profile.name,
+			alternateName: profile.handle,
 			url: SITE,
 			image: SITE + profile.avatar,
 			jobTitle: "Software developer",
 			description: "Developer who tinkers with ideas and builds small utilities and automations.",
 			sameAs: ["https://github.com/SpreadSheets600", "https://blogs.spreadsheets600.xyz", "https://anilist.co/user/SpreadSheeets"],
 		},
-		{
-			"@type": "WebSite",
-			"@id": `${SITE}/#website`,
-			url: SITE,
-			name: "SpreadSheets600",
-			alternateName: "Soham Maity",
-			author: { "@id": `${SITE}/#person` },
-		},
+		{ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: profile.handle, alternateName: profile.name, author: { "@id": `${SITE}/#person` } },
 	],
 };
+// a different wallpaper on every load, chosen before anything is drawn; the loading screen shows once per session
+const before = `
+var walls=${JSON.stringify(walls)},ids=Object.keys(walls),root=document.documentElement,last
+try{last=localStorage.last}catch(e){}
+ids=ids.filter(function(i){return i!==last})
+var wall=ids[Math.floor(Math.random()*ids.length)],firstWall=new Image()
+firstWall.src='/img/wall/'+wall+'.webp'
+root.style.setProperty('--a',walls[wall][0])
+try{localStorage.last=wall;if(!sessionStorage.seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)root.classList.add('loading');sessionStorage.seen=1}catch(e){}`;
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content={description} />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<title>{title}</title>
-		<link rel="canonical" href={canonical} />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={SITE + (path || "/")} />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="SpreadSheets600" />
+		<meta property="og:site_name" content={profile.handle} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
+		<meta property="og:url" content={SITE + (path || "/")} />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={profile.name + " | " + profile.handle} />
+		<meta property="og:image:alt" content={`${profile.name} | ${profile.handle}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
-		<meta name="twitter:image:alt" content={profile.name + " | " + profile.handle} />
+		<meta name="twitter:image:alt" content={`${profile.name} | ${profile.handle}`} />
 		<link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48 64x64" />
 		<link rel="icon" type="image/png" sizes="64x64" href="/avatar-icon.png?v=3" />
-  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3" />
+		<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=3" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-		<meta name="theme-color" content="#0a0a0a" />
-		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<link rel="alternate" type="application/rss+xml" title="Posts by Soham Maity" href="/rss.xml" />
+		<meta name="theme-color" content="#0b0b0d" />
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+		<style is:inline>@view-transition{navigation:auto}</style>
+		<script is:inline set:html={before} />
 		<link rel="preconnect" href="https://spreadsheets600-api-io.spreadsheets600.workers.dev" crossorigin />
-		<script is:inline>
-			document.documentElement.classList.add("js");
-		</script>
-
-		<link rel="preload" href={poppins400} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href={poppins600} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href={phosphorRegular} as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href={phosphorLight} as="font" type="font/woff2" crossorigin />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=JetBrains+Mono:wght@400;600&display=swap" />
 	</head>
-	<body class="min-h-screen relative">
-		<Background />
-		<div class="app-container min-h-screen flex flex-col">
-			<Navbar />
-			<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				<slot />
-			</main>
-			<Footer />
+	<body class={kind}>
+		<Loader />
+		<a class="skip" href="#main">Skip to content</a>
+		<div id="blast" aria-hidden="true"></div>
+		<header class="bar"><div>
+			<a class="home" href="/" aria-current={current("")}><img src="/img/icon.png" alt="" width="28" height="28" /><b>SpreadSheets600</b></a>
+			<nav aria-label="Main">
+				<a class="phone" href="/" aria-current={current("")}><Icon name="home" />Home</a>
+				{pages.map((page) => <a href={page.path} aria-current={current(page.path)}><Icon name={page.icon} />{page.name}</a>)}
+			</nav>
+			<button id="find" aria-label="Search"><Icon name="search" /></button>
+		</div></header>
+		<section class="hero" aria-label={title}>
+			<img id="wall" alt="" /><canvas id="pixels" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
+			<div class="hero-in"><slot name="hero" /></div>
+		</section>
+		<aside class="now" id="now" aria-label="What I am up to now">
+			<button class="cat" id="cat" aria-label="Pet the cat" title="Mochi, from the Cat Mega pack"><i></i><span role="status"></span></button>
+			<div class="now-in" id="now-in"><p class="dim">Checking what I am up to…</p></div>
+		</aside>
+		<nav class="index" id="index" aria-label="On this page"></nav>
+		<div class="page">
+			<main id="main"><slot /></main>
+			{/* the pixels at the bottom fit about 16 letters */}
+			<div class="end" id="end"><canvas role="img" aria-label="SpreadSheets600 with pixel flowers growing out of the letters"></canvas></div>
+			<footer><span>© {new Date().getFullYear()} Soham Maity</span><span id="ftime"></span><span id="fpush"></span></footer>
 		</div>
-		<CommandPalette />
+		<div id="peek" aria-hidden="true"></div>
+		<dialog id="pal" aria-label="Search">
+			<input id="q" placeholder="Search projects, posts and repos" aria-label="Search projects, posts and repos" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="hits" />
+			<ul id="hits" role="listbox"></ul>
+			<p class="keys"><kbd>↑</kbd><kbd>↓</kbd> to move <kbd>Enter</kbd> to open <kbd>Esc</kbd> to close</p>
+		</dialog>
+		<dialog id="box" aria-label="Picture"><button aria-label="Close" class="x"><Icon name="close" /></button><img alt="" /></dialog>
 		<script>
-			import { initFx } from "../lib/fx";
-			initFx();
+			import "../scripts/app.js";
 		</script>
 	</body>
 </html>

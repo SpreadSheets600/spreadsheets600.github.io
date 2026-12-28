@@ -1,0 +1,17 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Head from "../../components/Head.astro";
+import Icon from "../../components/Icon.astro";
+import { getPrompts, type Item } from "../../lib/content";
+
+export const getStaticPaths = async () => (await getPrompts()).map((prompt) => ({ params: { id: prompt.entry.id }, props: { prompt } }));
+const { prompt } = Astro.props as { prompt: Item };
+---
+<Layout class="post" title={`${prompt.title}, a prompt kept by Soham Maity`} description={prompt.description ?? prompt.title}>
+	<div slot="hero"><h1>{prompt.title}</h1><p>{prompt.description && `${prompt.description}. `}Kept on {prompt.date}.</p></div>
+	<section>
+		<Head title="The Prompt"><button class="btn" id="copy"><Icon name="copy" /><span role="status">Copy the prompt</span></button></Head>
+		<blockquote class="prompt" id="prompt">{prompt.body.split(/\n\n+/).map((part) => <p>{part}</p>)}</blockquote>
+	</section>
+	<section class="near"><a href="/blog"><span>Back to</span><b>Notes and Rambles</b></a></section>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getPosts, type Post } from "../../lib/content";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post, i) => ({ params: { id: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
+const { Content } = post;
+const tags = post.tags.slice(0, 3).join(", ");
+---
+<Layout class="post" title={`${post.title}, Soham Maity`} description={post.line || post.title}>
+	<div slot="hero"><h1>{post.title}</h1><p>{post.date}, {post.minutes} min read.{tags && ` Filed under ${tags}.`}</p></div>
+	<section><article class="prose"><Content /></article></section>
+	<section class="near" aria-label="More posts">
+		{newer && <a href={newer.url}><span>Newer</span><b>{newer.title}</b></a>}
+		{older && <a href={older.url}><span>Older</span><b>{older.title}</b></a>}
+	</section>
+</Layout>

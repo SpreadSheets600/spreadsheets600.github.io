@@ -4,6 +4,9 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
 [vars]
+# Guestbook: the GitHub user who may delete any note, and where to land after signing in
+OWNER_ID = "115402296"
+PAGE = "/guestbook#guests"
 # Add your environment variables here or in Cloudflare dashboard
 # STEAM_API_KEY = "your-steam-api-key"
 # GITHUB_TOKEN = "your-github-pat"
@@ -14,3 +17,11 @@ pages_build_output_dir = "dist"
 # [[kv_namespaces]]
 # binding = "SESSION"
 # id = "your-kv-namespace-id"
+
+# Guestbook. The tables are in schema.sql. Signing in needs three secrets, set for production and preview each:
+# SESSION_SECRET (a long random text), and GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET of a public GitHub App without
+# permissions, whose callbacks are /api/guestbook/callback on both sites.
+[[d1_databases]]
+binding = "DB"
+database_name = "guestbook"
+database_id = "4307cbd4-861c-4386-93cb-35deb39cb3ed"

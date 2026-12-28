@@ -1,90 +1,39 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/PageHeader.astro";
+import Head from "../components/Head.astro";
+import Icon from "../components/Icon.astro";
+import Strip from "../components/Strip.astro";
+import { profiles } from "../data/site";
+import numbers from "../data/numbers.json";
 
-import LinksCard from "../components/connect/LinksCard.astro";
-import SteamCard from "../components/connect/SteamCard.astro";
-import AniListStats from "../components/connect/AniListStats.astro";
-import DiscordStatusCard from "../components/connect/DiscordStatusCard.astro";
-import SpotifyNowPlaying from "../components/connect/SpotifyNowPlaying.astro";
-
-export const prerender = true;
-
-const sections = [
-	{ id: "social-links", label: "Links", icon: "ph-link" },
-	{ id: "live-status", label: "Live", icon: "ph-wave-sine" },
-	{ id: "games", label: "Games", icon: "ph-game-controller" },
-	{ id: "anime", label: "Anime", icon: "ph-television" },
-];
+// a number left empty in the editor is not shown
+const nums = (name: string) => {
+	const filled = Object.entries(numbers[name as keyof typeof numbers] ?? {}).filter(([, n]) => typeof n === "number");
+	return filled.length ? JSON.stringify(filled.map(([label, n]) => [n, label])) : undefined;
+};
 ---
-
-<Layout title="Connect | SpreadSheets600">
-	<div class="py-8 sm:py-16 flex-1">
-		<PageHeader title="Connect" subtitle="Where I hang out, what I play, listen to and watch." icon="ph-link" subtitleId="connect-status">
-			<nav slot="aside" class="flex flex-wrap gap-2" aria-label="Sections">
-				{
-					sections.map((section) => (
-						<a href={`#${section.id}`} class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
-							<i class={`ph ${section.icon}`} />
-							{section.label}
-						</a>
-					))
-				}
-			</nav>
-		</PageHeader>
-
-		<section id="social-links" class="scroll-mt-24 mb-12">
-			<LinksCard />
-		</section>
-
-		<section id="live-status" class="scroll-mt-24 mb-12">
-			<div class="mb-6 flex items-center gap-3" data-reveal>
-				<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
-					<i class="ph ph-wave-sine text-2xl"></i>
-				</div>
-				<h2 class="text-2xl font-bold text-white">Live Status</h2>
-			</div>
-
-			<div class="grid gap-6 lg:grid-cols-2">
-				<DiscordStatusCard />
-				<SpotifyNowPlaying />
-			</div>
-		</section>
-
-		<section id="games" class="scroll-mt-24 mb-12">
-			<div class="mb-6 flex items-center gap-3" data-reveal>
-				<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
-					<i class="ph ph-game-controller text-2xl"></i>
-				</div>
-				<h2 class="text-2xl font-bold text-white">Steam</h2>
-			</div>
-
-			<SteamCard />
-		</section>
-
-		<section id="anime" class="scroll-mt-24 mb-12">
-			<div class="mb-6 flex items-center gap-3" data-reveal>
-				<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
-					<i class="ph ph-television text-2xl"></i>
-				</div>
-				<h2 class="text-2xl font-bold text-white">AniList</h2>
-			</div>
-
-			<AniListStats />
-		</section>
-	</div>
+<Layout class="connect" title="Connect with Soham Maity" description="Where to find Soham Maity online, and what he is playing, watching and listening to.">
+	<Fragment slot="hero">
+		<div><h1>Say Hi</h1><p>Where to find me, and what I am up to when I am not coding.</p></div>
+		<div class="clock"><time id="clock"></time><span id="day"></span></div>
+	</Fragment>
+	<section id="links">
+		<Head title="Find Me" />
+		<ul class="social">
+			{profiles.map(({ name, at, url, color, says }) => (
+				<li style={`--b:${color}`}><a href={url} data-who={name} data-at={says && at} data-says={says} data-nums={nums(name)}><Icon name={name} /><span><b>{name}</b>{at}</span></a></li>
+			))}
+		</ul>
+	</section>
+	<section id="live"><Head title="Right Now" /><div class="pairs"><div id="dc" class="load"></div><div id="sp" class="load"></div></div></section>
+	<section id="anime">
+		<Head title="Anime and Manga"><a class="btn" href="https://anilist.co/user/SpreadSheeets" id="al"><Icon name="AniList" />My AniList</a></Head>
+		<Strip pictures={["manga/59", "manga/60", "manga/61", "manga/62", "manga/63", "manga/65"]} />
+		<div id="ani" class="load"></div>
+	</section>
+	<section id="games">
+		<Head title="Games"><a class="btn" href="https://steamcommunity.com/id/SpreadSheeets/"><Icon name="Steam" />My Steam</a></Head>
+		<Strip pictures={["w118", "w119", "w126", "w129"]} />
+		<div id="steam" class="load"></div>
+	</section>
 </Layout>
-
-<script>
-	import { onSnapshot, pick } from "../lib/api";
-
-	const status = document.getElementById("connect-status")!;
-	const LABEL: Record<string, string> = { online: "Online", idle: "Idle", dnd: "Busy" };
-
-	onSnapshot((snapshot) => {
-		const presence = pick(snapshot, "discord")?.presence;
-		if (!presence) return;
-		const activity = presence.activity?.name ? ` · ${presence.activity.name}` : "";
-		status.textContent = presence.status === "offline" ? "Offline right now. Links below still work." : `${LABEL[presence.status] ?? "Online"}${activity}`;
-	});
-</script>

@@ -1,56 +1,59 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-export const prerender = true;
-
-import Hero from "../components/index/Hero.astro";
-import About from "../components/index/About.astro";
-
-import Skills from "../components/index/Skills.astro";
-import Projects from "../components/index/Projects.astro";
-import Terminal from "../components/index/Terminal.astro";
-
-import GitHub from "../components/index/GitHub.astro";
-import WakaTime from "../components/index/WakaTime.astro";
-
-import Blog from "../components/index/Blog.astro";
-import Contact from "../components/index/Contact.astro";
+import Cards from "../components/Cards.astro";
+import Head from "../components/Head.astro";
+import Icon from "../components/Icon.astro";
+import PostRows from "../components/PostRows.astro";
+import { clubs, me, projects, skills, study } from "../data/site";
+import { getPosts, getRepos } from "../lib/content";
+const [posts, repos] = await Promise.all([getPosts(), getRepos()]);
 ---
-
-<Layout title="Soham Maity | SpreadSheets600">
-  <section>
-    <Hero />
-  </section>
-
-  <section>
-    <About />
-  </section>
-
-  <section>
-    <Skills />
-  </section>
-
-  <section>
-    <Projects />
-  </section>
-
-  <section>
-    <Terminal />
-  </section>
-
-  <section>
-    <WakaTime />
-  </section>
-
-  <section>
-    <GitHub />
-  </section>
-
-  <section>
-    <Blog />
-  </section>
-
-  <section>
-    <Contact />
-  </section>
+<Layout class="front" title="Soham Maity (SpreadSheets600)" description="Soham Maity, a computer science student in Kolkata who builds small tools that take the boring parts out of everyday work.">
+	<Fragment slot="hero">
+		<div>
+			<button class="face" id="face" aria-label="Say hi"><img src="/soham-avatar.png" alt="Pixel portrait of Soham" width="112" height="112" /><i class="lid l"></i><i class="lid r"></i><span class="bubble" role="status"></span></button>
+			<h1>Soham Maity</h1>
+			<p>I build small tools that take the boring parts out of everyday work.</p>
+			<div class="acts"><a class="btn main" href="/projects">View projects</a><a class="btn" href="/guestbook#contact">Get in touch</a></div>
+		</div>
+		<div class="clock"><time id="clock"></time><span id="day"></span><button id="weather" title="Change the weather"></button></div>
+	</Fragment>
+	<section id="about">
+		<Head title="About Me"><a class="btn" href={me.cv}>Download my CV</a></Head>
+		<p>I am a computer science student in Kolkata, online as <b>SpreadSheets600</b>. I write CLI tools, utilities and automations: small things that scratch a real itch, then get shared in case they scratch yours.</p>
+		<p>I am doing a <b>B.Tech at Bengal Institute of Technology</b> and a <b>BS in Data Science at IIT Madras</b> at the same time. Linux is where I work and Windows is where I play. The rest of my day goes to anime, manga and Terraria.</p>
+		<div id="now-slot"></div>
+	</section>
+	<section id="skills">
+		<Head title="Skills" />
+		<div class="skills">
+			{skills.map(({ group, span, items }) => (
+				<div style={`--s:${span}`}>
+					<h3>{group}</h3>
+					<ul>{items.map(({ name, file }) => <li tabindex="0" data-tip={name}><img src={`/skills/${file ?? name.toLowerCase()}.svg`} alt={name} width="40" height="40" /></li>)}</ul>
+				</div>
+			))}
+		</div>
+	</section>
+	<section id="projects">
+		<Head title="Projects"><a class="btn" href="/projects">All {repos.length} projects</a></Head>
+		<Cards projects={projects.slice(0, 4)} words="short" />
+	</section>
+	<section id="github">
+		<Head title="GitHub"><a class="btn" href="https://github.com/SpreadSheets600"><Icon name="GitHub" />My GitHub</a></Head>
+		<div id="gh" class="load"></div>
+	</section>
+	<section id="coding"><Head title="Coding Time" /><div id="waka" class="load"></div></section>
+	<section id="writing">
+		<Head title="Latest Posts"><a class="btn" href="/blog">All {posts.length} posts</a></Head>
+		<PostRows posts={posts.slice(0, 3)} />
+	</section>
+	<section id="study">
+		<Head title="Study" />
+		<ul class="rows">{study.map(({ name, course }) => <li><div><b>{name}</b><p>{course}</p></div><span>2024 to 2028</span></li>)}</ul>
+	</section>
+	<section id="community">
+		<Head title="Community" />
+		<ul class="rows org">{clubs.map((club) => <li><a href={club.url}><img src={club.logo} alt="" width="52" height="52" /><div><b>{club.name}</b><p>{club.place}</p></div></a><span>{club.role}</span></li>)}</ul>
+	</section>
 </Layout>

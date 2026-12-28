@@ -1,0 +1,5 @@
+---
+import { icons, type Icon } from "../data/site";
+const { name } = Astro.props as { name: Icon };
+---
+<i class="ph" aria-hidden="true" set:html={`&#x${icons[name]};`} />
