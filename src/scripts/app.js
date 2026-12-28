@@ -286,9 +286,8 @@ const line = (text) => (text ? `<span>${esc(text)}</span>` : '')
 function discordCard(d) {
   const p = d?.presence
   const act = p && busy(p)
-  const button = `<a class="btn" href="${DM}">${ph('e61a')}Message me</a>`
-  put($('#dc'), (p ? half(face(p), `<div class="nm"><h3>${esc(p.name)}</h3><span class="medals">${each(d.profile?.badges, (b) => `<img src="https://cdn.discordapp.com/badge-icons/${esc(b.icon)}.png" alt="${esc(b.description)}" title="${esc(b.description)}">`)}</span></div><div class="nm">@${esc(p.username)}${tag(p)}</div>${line(p.custom?.text)}`, button)
-    : half(`<i class="tile">${ph('e61a')}</i>`, '<h3>Discord</h3><p>Not answering right now, but messages still reach me.</p>', button))
+  put($('#dc'), (p ? half(face(p), `<div class="nm"><h3>${esc(p.name)}</h3><span class="medals">${each(d.profile?.badges, (b) => `<img src="https://cdn.discordapp.com/badge-icons/${esc(b.icon)}.png" alt="${esc(b.description)}" title="${esc(b.description)}">`)}</span></div><div class="nm">@${esc(p.username)}${tag(p)}</div>${line(p.custom?.text)}`)
+    : half(`<i class="tile">${ph('e61a')}</i>`, '<h3>Discord</h3><p>Not answering right now.</p>'))
     + (act ? half(act.image ? `<img src="${esc(act.image)}" alt="" onerror="this.style.visibility='hidden'">` : `<i class="tile">${ph(EDITOR.test(act.name) ? 'e1bc' : 'e26e')}</i>`, `<h3 title="${esc(act.name)}">${esc(act.name)}</h3>${line(act.details)}${line(act.state)}`)
     : '<div class="half nap"><i aria-hidden="true"></i><p>No activity right now</p></div>'))
 }
