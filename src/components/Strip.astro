@@ -1,0 +1,4 @@
+---
+const { pictures } = Astro.props as { pictures: string[] };
+---
+<div class="strip" data-pics={pictures.map((name) => `/img/${name}.webp`).join("|")}><img alt="" /></div>

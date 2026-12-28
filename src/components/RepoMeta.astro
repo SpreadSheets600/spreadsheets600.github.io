@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro";
+interface Props { name: string; stars: number; demo?: string; code: string }
+const { name, stars, demo, code } = Astro.props;
+---
+<div class="meta">
+	{stars ? <span role="img" aria-label={`${stars} star${stars > 1 ? "s" : ""}`}><Icon name="star" />{stars}</span> : <span></span>}
+	<div class="go">
+		{demo && <a class="mini" href={demo} aria-label={`${name} demo`}><Icon name="open" />Demo</a>}
+		<a class="mini" href={code} aria-label={`${name} code`}><Icon name="code" />Code</a>
+	</div>
+</div>

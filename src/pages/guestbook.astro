@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Head from "../components/Head.astro";
+---
+<Layout class="book" title="Guestbook of Soham Maity" description="Write to Soham Maity or sign the guestbook.">
+	<Fragment slot="hero">
+		<div><h1>Leave a Mark</h1><p>Write to me in private, or sign the book for everyone to read.</p></div>
+		<div class="clock"><time id="clock"></time><span id="day"></span></div>
+	</Fragment>
+	<section id="contact">
+		<Head title="Write to Me" />
+		<form id="mail" class="form">
+			<label>Name<input name="name" autocomplete="name" /></label>
+			<label>Email<input name="email" type="email" required autocomplete="email" /></label>
+			<label class="wide">Message<textarea name="message" rows="6" required></textarea></label>
+			<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+			<div class="send wide"><button class="btn main">Send message</button><p role="status" id="sent"></p></div>
+		</form>
+	</section>
+	<section id="guests">
+		<Head title="Guestbook"><span id="total"></span></Head>
+		<div id="sign"></div><p id="signed" role="status"></p><ul class="guests" id="book"></ul>
+	</section>
+	<section id="friends"><Head title="Friends" /><div class="soon"><b>Under construction</b><p>Something different is going here.</p></div></section>
+</Layout>

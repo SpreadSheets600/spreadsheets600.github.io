@@ -1,0 +1,20 @@
+---
+// a pinned version with its hash, because this page holds a GitHub token that can write to the repository
+const version = "5.26.0";
+const integrity = "sha384-yojZYRsH75iipQJwcYMysDIKdNct6QJxPe3X+XcI3wkdbY55ZZlVgIWyu3N1EOzp";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Blog Editor</title>
+		<link rel="icon" type="image/png" href="/avatar-icon.png?v=3" />
+		<link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+	</head>
+	<body>
+		<script is:inline src={`https://unpkg.com/@sveltia/cms@${version}/dist/sveltia-cms.js`} integrity={integrity} crossorigin="anonymous"></script>
+	</body>
+</html>

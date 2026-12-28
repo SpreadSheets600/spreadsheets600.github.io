@@ -1,0 +1,32 @@
+<div id="load" aria-hidden="true"><div><i></i><span></span><p>Mochi is fetching the page</p></div></div>
+<script is:inline>
+// The first visit of a session waits here for the real downloads, for 6 seconds at most. A click or a key skips it.
+window.opened = new Promise((open) => {
+	const root = document.documentElement, load = document.getElementById("load");
+	if (!root.classList.contains("loading")) return load.remove(), open();
+	const loaded = window.firstWall.decode();
+	const jobs = [
+		loaded,
+		document.fonts.load('20px "Jersey 15"').then(() => load.classList.add("named")),
+		fetch("/snapshot.json").then((reply) => reply.blob()),
+		new Promise((done) => addEventListener("load", done)),
+	];
+	let finished = 0;
+	const step = () => load.style.setProperty("--done", ++finished / jobs.length);
+	const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+	const leave = () => {
+		open();
+		root.classList.replace("loading", "leaving");
+		load.addEventListener("animationend", (event) => {
+			if (event.target !== load) return;
+			root.classList.remove("leaving");
+			load.remove();
+		});
+	};
+	Promise.race([
+		Promise.all([wait(1600), ...jobs.map((job) => job.then(step, step))]).then(() => wait(350)),
+		wait(6000),
+		new Promise((skip) => { addEventListener("pointerdown", skip, { once: true }); addEventListener("keydown", skip, { once: true }); }),
+	]).then(leave);
+});
+</script>

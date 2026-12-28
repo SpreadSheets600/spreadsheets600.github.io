@@ -1,198 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/PageHeader.astro";
-
-export const prerender = true;
-
-import ProjectCard from "../components/ProjectCard.astro";
-import { fetchPublicRepos, type GitHubRepo } from "../lib/repositories.ts";
-import { API_BASE } from "../lib/api";
-import { getLanguageColorMap, getLanguageColorSync, DEFAULT_LANGUAGE_COLOR } from "../lib/languageColors.js";
-
-const GITHUB_USERNAME = "SpreadSheets600";
-
-let allProjects: GitHubRepo[] = [];
-let error = false;
-
-try {
-	const githubToken = Astro.locals.runtime?.env?.GITHUB_PAT || Astro.locals.runtime?.env?.GITHUB_TOKEN || import.meta.env.GITHUB_PAT || import.meta.env.GITHUB_TOKEN;
-	const { repos } = await fetchPublicRepos(GITHUB_USERNAME, githubToken);
-	allProjects = repos;
-	error = repos.length === 0;
-} catch (e) {
-	error = true;
-}
-
-interface ApiGithub {
-	repos?: number;
-	stars?: number;
-	languages?: { name: string; color: string | null; repos: number }[];
-}
-
-const fetchApiGithub = async (): Promise<ApiGithub | null> => {
-	try {
-		const response = await fetch(`${API_BASE}/snapshot`, { signal: AbortSignal.timeout(15000) });
-		if (!response.ok) return null;
-		const snapshot = await response.json();
-		return snapshot?.github?.ok ? (snapshot.github.data as ApiGithub) : null;
-	} catch {
-		return null;
-	}
-};
-
-const api = await fetchApiGithub();
-
-const localStars = allProjects.reduce((sum, project) => sum + (project.stargazers_count || 0), 0);
-const repoCountLabel = (api?.repos ?? allProjects.length).toLocaleString();
-const starCountLabel = (api?.stars ?? localStars).toLocaleString();
-
-const languageRows: { language: string; count: number; color: string | null }[] = api?.languages?.length
-	? api.languages.map((item) => ({ language: item.name, count: item.repos, color: item.color }))
-	: Object.entries(
-			allProjects.reduce(
-				(acc, project) => {
-					if (project.language) acc[project.language] = (acc[project.language] || 0) + 1;
-					return acc;
-				},
-				{} as Record<string, number>,
-			),
-		).map(([language, count]) => ({ language, count, color: null }));
-
-const sortedLanguages = languageRows.filter((row) => row.count > 0).sort((a, b) => b.count - a.count);
-const totalLangCount = sortedLanguages.reduce((sum, row) => sum + row.count, 0);
-const languageColorMap = await getLanguageColorMap();
-
-const sortedProjects = [...allProjects].sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
-const FILTER_LIMIT = 8;
-const languageCounts = new Map<string, number>();
-for (const project of sortedProjects) {
-	if (project.language) languageCounts.set(project.language, (languageCounts.get(project.language) ?? 0) + 1);
-}
-const filterLanguages = [...languageCounts].sort((a, b) => b[1] - a[1]).slice(0, FILTER_LIMIT).map(([language]) => language);
-
-const topLanguageStats = sortedLanguages.slice(0, 5).map((row) => ({
-	language: row.language,
-	count: row.count,
-	percent: totalLangCount ? (row.count / totalLangCount) * 100 : 0,
-	color: row.color ?? getLanguageColorSync(row.language, languageColorMap),
-}));
-
-const topLanguageTotal = topLanguageStats.reduce((sum, stat) => sum + stat.count, 0);
-const otherCount = totalLangCount - topLanguageTotal;
-
-const languageSegments =
-	otherCount > 0 ?
-		[
-			...topLanguageStats,
-			{
-				language: "Other",
-				count: otherCount,
-				percent: totalLangCount ? (otherCount / totalLangCount) * 100 : 0,
-				color: DEFAULT_LANGUAGE_COLOR,
-			},
-		]
-	:	topLanguageStats;
-
+import Cards from "../components/Cards.astro";
+import Head from "../components/Head.astro";
+import Icon from "../components/Icon.astro";
+import RepoMeta from "../components/RepoMeta.astro";
+import { projects } from "../data/site";
+import { getRepos } from "../lib/content";
+const repos = await getRepos();
 ---
-
-<Layout title="Projects | SpreadSheets600">
-	<main class="py-8 sm:py-16 flex-1">
-		<PageHeader title="Projects" subtitle="Everything I've built in public, most recently active first." icon="ph-folder-open">
-			<ul slot="aside" class="flex flex-wrap gap-2 text-xs">
+<Layout title="Projects by Soham Maity" description="Everything Soham Maity has built in public, from tray apps to browser extensions.">
+	<Fragment slot="hero">
+		<div><h1>Projects</h1><p>Small tools, most of them made because something annoyed me.</p></div>
+		<div class="clock"><b>{repos.length}</b><span>public repos</span></div>
+	</Fragment>
+	<section id="featured"><Head title="Featured" /><Cards projects={projects} words="text" /></section>
+	<section id="all">
+		<Head title="Everything on GitHub"><a class="btn" href="https://github.com/SpreadSheets600?tab=repositories"><Icon name="GitHub" />Open GitHub</a></Head>
+		<label class="filter">Search<input id="rq" type="search" autocomplete="off" placeholder="Name or description" /></label>
+		<p id="rn" role="status">{repos.length} repositories</p>
+		<ul class="repos" id="repos">
+			{repos.map((repo) => (
 				<li>
-					<a href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`} target="_blank" rel="noopener noreferrer" class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
-						<i class="ph ph-git-branch" /><span class="font-semibold text-white">{repoCountLabel}</span> repositories
-					</a>
+					<a class="pic" href={repo.url}><img src={repo.picture} alt="" loading="lazy" width="480" height="300" /><b>{repo.name}</b><p>{repo.description}</p></a>
+					<RepoMeta name={repo.name} stars={repo.stars} demo={repo.demo} code={repo.url} />
 				</li>
-				<li>
-					{/* The count is stars received, so this opens the repos sorted by stars (the profile's Stars tab lists repos starred by me). */}
-					<a href={`https://github.com/${GITHUB_USERNAME}?tab=repositories&sort=stargazers`} target="_blank" rel="noopener noreferrer" class="filter-chip inline-flex items-center gap-2 px-3 py-1.5">
-						<i class="ph ph-star" /><span class="font-semibold text-white">{starCountLabel}</span> stars
-					</a>
-				</li>
-			</ul>
-			{
-				totalLangCount > 0 && (
-					<div class="mt-8 flex h-2 overflow-hidden rounded-full bg-white/5" role="img" aria-label={languageSegments.map((segment) => `${segment.language} ${Math.round(segment.percent)}%`).join(", ")}>
-						{languageSegments.map((segment) => (
-							<div class="h-full transition-[filter] hover:brightness-125" style={`flex: 0 0 ${segment.percent.toFixed(2)}%; background: ${segment.color}; min-width: 2px;`} data-tip={`${segment.language} · ${Math.round(segment.percent)}%`} />
-						))}
-					</div>
-				)
-			}
-		</PageHeader>
-
-		{
-			error ?
-				<div class="card-empty">
-					<i class="ph ph-warning text-4xl text-white/40 mb-4" />
-					<p class="text-white/60">Unable to load projects from GitHub. Please try again later.</p>
-				</div>
-			: allProjects.length === 0 ?
-				<div class="card-empty">
-					<i class="ph ph-folder-open text-4xl text-white/40 mb-4" />
-					<p class="text-white/60">No projects found.</p>
-				</div>
-			:	<>
-					<div class="mb-6 flex flex-wrap gap-2" id="lang-filters" role="group" aria-label="Filter by language">
-						<button type="button" class="filter-chip is-active" data-lang="">All</button>
-						{filterLanguages.map((language) => (
-							<button type="button" class="filter-chip inline-flex items-center gap-1.5" data-lang={language}>
-								<span class="h-2 w-2 rounded-full" style={`background: ${getLanguageColorSync(language, languageColorMap)};`} />
-								{language}
-							</button>
-						))}
-					</div>
-					<div class="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3" id="project-grid">
-						{sortedProjects.map((project) => (
-							<div data-lang={project.language ?? ""} class="contents">
-								<ProjectCard project={project} />
-							</div>
-						))}
-					</div>
-					<div class="mt-8 flex justify-center">
-						<button type="button" id="load-more" class="btn-outline">
-							Load more <span id="load-more-count" class="text-white/50"></span> <i class="ph ph-caret-down"></i>
-						</button>
-					</div>
-				</>
-		}
-	</main>
+			))}
+		</ul>
+		<button class="btn" id="more">Show all {repos.length}</button>
+	</section>
 </Layout>
-
-<script>
-	const PAGE_SIZE = 12;
-	const filters = document.getElementById("lang-filters");
-	const loadMore = document.getElementById("load-more");
-	const cards = [...document.querySelectorAll<HTMLElement>("#project-grid > [data-lang]")];
-	let language = "";
-	let limit = PAGE_SIZE;
-
-	const render = () => {
-		const matches = cards.filter((card) => !language || card.dataset.lang === language);
-		for (const card of cards) {
-			const index = matches.indexOf(card);
-			const show = index > -1 && index < limit;
-			card.classList.toggle("contents", show);
-			card.classList.toggle("hidden", !show);
-		}
-		loadMore?.classList.toggle("hidden", matches.length <= limit);
-		document.getElementById("load-more-count")!.textContent = `${Math.min(limit, matches.length)} of ${matches.length}`;
-	};
-
-	filters?.addEventListener("click", (event) => {
-		const chip = (event.target as Element).closest<HTMLButtonElement>("[data-lang]");
-		if (!chip) return;
-		filters.querySelectorAll(".filter-chip").forEach((el) => el.classList.toggle("is-active", el === chip));
-		language = chip.dataset.lang ?? "";
-		limit = PAGE_SIZE;
-		render();
-	});
-
-	loadMore?.addEventListener("click", () => {
-		limit += PAGE_SIZE;
-		render();
-	});
-
-	render();
-</script>

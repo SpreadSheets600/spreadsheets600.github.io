@@ -4,7 +4,7 @@
 /skills/*
   Cache-Control: public, max-age=2592000
 
-/backgrounds/*
+/img/*
   Cache-Control: public, max-age=2592000
 
 /uploads/*

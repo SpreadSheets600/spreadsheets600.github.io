@@ -1,0 +1,12 @@
+---
+import type { Post } from "../lib/content";
+const { posts } = Astro.props as { posts: Post[] };
+---
+<ul class="posts">
+	{posts.map((post) => (
+		<li><a href={post.url} data-pic={post.cover} data-words={post.excerpt} data-foot={post.tags.slice(0, 4).join(", ")}>
+			<img src={`/thumb/${post.id}.png`} alt="" width="112" height="72" />
+			<div><b>{post.title}</b><p>{post.line}</p><span>{post.date}, {post.minutes} min read</span></div>
+		</a></li>
+	))}
+</ul>
