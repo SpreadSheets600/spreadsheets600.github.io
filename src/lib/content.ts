@@ -52,20 +52,25 @@ export const getLinks = async () =>
 
 // these demos answer with an error or a blank page
 const DEAD = ["IITM-TDS", "Message-Logger", "PoraHobeBot", "SpreadSheets600", "CleanTube", "smp"];
+// these demos refuse to be embedded, or show next to nothing in a small box
+const STILL = ["Tincan", "Komado", "Mezzo", "Augmented-Reality", "Dashboard-Designs", "Landing-Page-Designs", "spreadsheets600.api.io"];
 export const getRepos = async () =>
 	(await getCollection("repositories"))
 		.map(({ data }) => {
-			const own = projects.find((project) => same(project.repo, data.html_url))?.url;
+			const own = projects.find((project) => same(project.repo, data.html_url));
 			// the is-a.dev domain is gone, the same pages are on github.io
 			const home = data.homepage?.includes("spreadsheets600.is-a.dev") ? `https://spreadsheets600.github.io/${data.name}/` : data.homepage;
-			const picture = `/img/repo/${data.name}.webp`;
+			const picture = own?.img ?? `/img/repos/${data.name}.webp`;
+			const demo = own?.url ?? (DEAD.includes(data.name) ? undefined : home || undefined);
 			return {
 				name: data.name,
 				description: data.description,
 				url: data.html_url,
 				stars: data.stargazers_count,
 				pushed: data.pushed_at,
-				demo: own ?? (DEAD.includes(data.name) ? undefined : home || undefined),
+				date: day(new Date(data.pushed_at)),
+				demo,
+				embed: STILL.includes(data.name) ? undefined : demo,
 				picture: existsSync(`public${picture}`) ? picture : `https://opengraph.githubassets.com/1/SpreadSheets600/${data.name}`,
 			};
 		})

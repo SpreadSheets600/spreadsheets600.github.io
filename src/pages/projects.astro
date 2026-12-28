@@ -17,12 +17,13 @@ const repos = await getRepos();
 	<section id="all">
 		<Head title="Everything on GitHub"><a class="btn" href="https://github.com/SpreadSheets600?tab=repositories"><Icon name="GitHub" />Open GitHub</a></Head>
 		<label class="filter">Search<input id="rq" type="search" autocomplete="off" placeholder="Name or description" /></label>
-		<p id="rn" role="status">{repos.length} repositories</p>
+		<p id="rn" role="status">{repos.length} repositories, latest activity first</p>
 		<ul class="repos" id="repos">
 			{repos.map((repo) => (
 				<li>
-					<a class="pic" href={repo.url}><img src={repo.picture} alt="" loading="lazy" width="480" height="300" /><b>{repo.name}</b><p>{repo.description}</p></a>
-					<RepoMeta name={repo.name} stars={repo.stars} demo={repo.demo} code={repo.url} />
+					<a href={repo.demo ?? repo.url} data-shot={repo.picture} data-embed={repo.embed}><b>{repo.name}</b><p>{repo.description}</p></a>
+					<time datetime={repo.pushed}>{repo.date}</time>
+					<RepoMeta name={repo.name} stars={repo.stars} code={repo.url} />
 				</li>
 			))}
 		</ul>

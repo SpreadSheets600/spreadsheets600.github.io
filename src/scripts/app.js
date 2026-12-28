@@ -378,12 +378,20 @@ const about = {
   Steam: () => data.steam && [data.steam.avatar, data.steam.name, `Level ${data.steam.level}`, [[data.steam.ownedGames, 'games'], [data.steam.totalHours, 'hours'], [data.steam.achievements.perfect, 'perfect']]],
   AniList: () => data.anilist?.user && [data.anilist.user.avatar, data.anilist.user.name, data.anilist.user.about, [[data.anilist.anime.count, 'anime'], [data.anilist.anime.episodesWatched, 'episodes'], [data.anilist.manga.count, 'manga']]],
 }
-let held = null
-const hide = () => { held = null; card.classList.remove('on') }
+let held = null, wait
+const hide = () => { held = null; clearTimeout(wait); card.classList.remove('on'); card.querySelector('iframe')?.remove() }
 const show = (a) => {
   if (a === held) return true
-  const { pic, words, foot, who, at, says, nums = '[]' } = a.dataset
-  if (who) {
+  const { pic, words, foot, who, at, says, nums = '[]', shot, embed } = a.dataset
+  clearTimeout(wait)
+  if (shot) {
+    card.innerHTML = `<figure class="shot"><img src="${esc(shot)}" alt=""></figure>`
+    // the site covers its picture once it has loaded, and only for a pointer that stays
+    if (embed) wait = setTimeout(() => {
+      const site = Object.assign(document.createElement('iframe'), { src: embed, tabIndex: -1, onload: () => site.classList.add('in') })
+      card.firstChild.append(site)
+    }, 150)
+  } else if (who) {
     const x = says ? ['/img/icon.png', at, says, who === 'Twitter' && data.twitter ? Object.entries(data.twitter).map(([label, n]) => [n, label]) : JSON.parse(nums)] : about[who]?.()
     if (!x) return hide()
     const [face, name, line, list] = x
@@ -398,7 +406,7 @@ const beside = (x, y) => {
   const left = x + 24 + w > innerWidth - 12 ? x - 24 - w : x + 24
   card.style.translate = `${Math.max(12, left)}px ${Math.max(80, Math.min(innerHeight - h - 12, y - h / 3))}px`
 }
-const PEEK = '[data-words],[data-who]'
+const PEEK = '[data-words],[data-who],[data-shot]'
 if (matchMedia('(hover:hover)').matches) {
   addEventListener('pointermove', (e) => {
     const a = e.pointerType === 'mouse' && e.target.closest?.(PEEK)
@@ -489,7 +497,7 @@ if ($('#repos')) {
     const found = rows.filter((r) => r.firstElementChild.textContent.toLowerCase().includes(words))
     const shown = new Set(open || words ? found : found.slice(0, 12))
     rows.forEach((r) => (r.hidden = !shown.has(r)))
-    $('#rn').textContent = found.length ? `${found.length} ${found.length === 1 ? 'repository' : 'repositories'}` : 'Nothing matches. Try a shorter word.'
+    $('#rn').textContent = found.length ? `${found.length} ${found.length === 1 ? 'repository' : 'repositories'}, latest activity first` : 'Nothing matches. Try a shorter word.'
     $('#more').hidden = shown.size === found.length
   }
   $('#rq').oninput = sift
