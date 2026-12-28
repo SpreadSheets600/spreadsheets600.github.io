@@ -4,9 +4,9 @@ html_url: "https://github.com/SpreadSheets600/Tincan"
 homepage: "https://tincan.spreadsheets600.workers.dev/"
 language: Rust
 stargazers_count: 1
-forks_count: 1
+forks_count: 2
 updated_at: "2026-12-25T17:48:43Z"
-pushed_at: "2026-12-26T10:53:30Z"
+pushed_at: "2026-12-28T06:34:37Z"
 topics:
   - file-sharing
   - gpui
