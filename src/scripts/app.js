@@ -391,7 +391,7 @@ const card = $('#peek')
 const about = {
   GitHub: () => data.github && [data.github.avatarUrl, 'SpreadSheets600', data.github.bio, [[data.github.repos, 'repos'], [data.github.stars, 'stars'], [data.github.followers, 'followers']]],
   Steam: () => data.steam && [data.steam.avatar, data.steam.name, `Level ${data.steam.level}`, [[data.steam.ownedGames, 'games'], [data.steam.totalHours, 'hours'], [data.steam.achievements.perfect, 'perfect']]],
-  AniList: () => data.anilist?.user && [data.anilist.user.avatar, data.anilist.user.name, data.anilist.user.about, [[data.anilist.anime.count, 'anime'], [data.anilist.anime.episodesWatched, 'episodes'], [data.anilist.manga.count, 'manga']], data.anilist.user.bannerImage],
+  AniList: () => data.anilist?.user && [data.anilist.user.avatar, data.anilist.user.name, data.anilist.user.about, [[data.anilist.anime.count, 'anime'], [data.anilist.anime.episodesWatched, 'episodes'], [data.anilist.manga.count, 'manga']]],
 }
 let held = null
 const hide = () => { held = null; card.classList.remove('on') }
@@ -401,8 +401,8 @@ const show = (a) => {
   if (who) {
     const x = says ? ['/img/icon.png', at, says, []] : about[who]?.()
     if (!x) return hide()
-    const [face, name, line, list, banner] = x
-    card.innerHTML = `${banner ? `<img src="${esc(banner)}" alt="">` : ''}<div><div class="top"><img src="${esc(face)}" alt=""><div><b>${esc(name)}</b>${esc(line)}</div></div>${list.length ? `<dl>${each(list, ([n, l]) => `<dd><b>${num(n)}</b>${l}</dd>`)}</dl>` : ''}</div>`
+    const [face, name, line, list] = x
+    card.innerHTML = `<div><div class="top"><img src="${esc(face)}" alt=""><div><b>${esc(name)}</b>${esc(line)}</div></div>${list.length ? `<dl>${each(list, ([n, l]) => `<dd><b>${num(n)}</b>${l}</dd>`)}</dl>` : ''}</div>`
   } else card.innerHTML = `${pic ? `<img src="${pic}" alt="">` : ''}<div><p>${esc(words)}</p>${foot ? `<p class="dim">${esc(foot)}</p>` : ''}</div>`
   held = a
   card.classList.add('on')
@@ -600,7 +600,7 @@ all('.load').forEach((el) => watch.observe(el))
 
 function stats() {
   // the previews on the social links open instantly only if their pictures are already here
-  if ($('.social')) for (const src of [data.github?.avatarUrl, data.steam?.avatar, data.anilist?.user?.avatar, data.anilist?.user?.bannerImage]) if (src) new Image().src = src
+  if ($('.social')) for (const src of [data.github?.avatarUrl, data.steam?.avatar, data.anilist?.user?.avatar]) if (src) new Image().src = src
   if ($('#gh')) github(data.github)
   if ($('#waka')) waka(data.wakatime)
   if ($('#ani')) anilist(data.anilist)
