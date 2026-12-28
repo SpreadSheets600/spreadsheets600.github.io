@@ -92,6 +92,7 @@ export const skills: { group: string; span: number; items: { name: string; file?
 ];
 
 export const clubs = [
+	{ name: "<hack-IT-on/>", place: "Official Coding Club of BIT", role: "General Secretary", logo: "/img/hack-it-on-mark.png", url: "https://hackiton.vercel.app" },
 	{ name: "GDG On Campus", place: "Bengal Institute of Technology", role: "Organizer", logo: "/img/gdg-mark.png", url: "https://gdg.community.dev/gdg-on-campus-bengal-institute-of-technology-kolkata-india/" },
 ];
 
