@@ -101,7 +101,7 @@ collections:
               - { label: Name, name: name, widget: string }
               - { label: Class, name: kind, widget: string, hint: "Like in a game, such as Linux Wizard." }
               - { label: About them, name: says, widget: string, hint: "One line." }
-              - { label: Picture, name: pic, widget: image, hint: "A square one looks best." }
+              - { label: GitHub username, name: github, widget: string, pattern: ["^[A-Za-z0-9-]+$", "Only the username, not the link"], hint: "Their photo comes from here, and changes when they change it." }
               - { label: Website, name: url, widget: string, pattern: ["^https?://.+", "Start with https://"] }
       - name: numbers
         label: Profile Numbers
