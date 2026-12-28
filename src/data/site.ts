@@ -100,6 +100,9 @@ export const study = [
 	{ name: "Bengal Institute of Technology", course: "B.Tech in Computer Science" },
 ];
 
+// The friends to pick from on the guestbook page. `pic` is a square picture in public/img/friends, `kind` a made-up class like in a game.
+export const friends: { name: string; kind: string; says: string; pic: string; url: string }[] = [];
+
 // Connect shows three of these at random. `id` is the end of the Spotify link, `img` the cover in public/img/playlist (208 px webp).
 export const playlists = [
 	{ name: "Coding Hard", img: "coding-hard", id: "5Pu9K7373G8kQrmahW1BqD" },

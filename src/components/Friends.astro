@@ -1,0 +1,33 @@
+---
+import sharp from "sharp";
+import Head from "./Head.astro";
+import { friends, me } from "../data/site";
+
+// the small pictures are pixel art, 40 by 40 in 16 colours
+const pixels = await Promise.all(friends.map(async ({ pic }) => {
+	const small = await sharp(`public${pic}`).resize(40, 40).png({ palette: true, colours: 16, dither: 0.6 }).toBuffer();
+	return `data:image/png;base64,${small.toString("base64")}`;
+}));
+// rows of eight, always with a slot left for the next friend
+const locked = 7 - (friends.length % 8);
+---
+<section id="friends">
+	<Head title="Friends" />
+	<div class="friend" aria-live="polite">
+		{friends.map((f, i) => (
+			<article class:list={{ on: !i }}>
+				<div class="portrait" style={`background-image:url(${pixels[i]})`}><img src={f.pic} alt="" width="160" height="160" loading="lazy" /></div>
+				<div><h3>{f.name}</h3><p class="kind">{f.kind}</p><p>{f.says}</p><a class="btn main" href={f.url} target="_blank" rel="noopener">Visit Site</a></div>
+			</article>
+		))}
+		<article class:list={{ on: !friends.length }}>
+			<div class="portrait" aria-hidden="true">?</div>
+			<div><h3>This Could Be You</h3><p class="kind">Open slot</p><p>Are we friends? Send me a picture, your site and one true thing about you.</p><a class="btn main" href={`mailto:${me.mail}?subject=Friends%20page`}>Take This Slot</a></div>
+		</article>
+	</div>
+	<div class="slots" role="radiogroup" aria-label="Pick a friend">
+		{friends.map((f, i) => <label><input type="radio" name="friend" aria-label={f.name} checked={!i} /><img src={pixels[i]} alt="" /></label>)}
+		<label><input type="radio" name="friend" aria-label="Open slot" checked={!friends.length} />?</label>
+		{Array.from({ length: locked }, () => <span />)}
+	</div>
+</section>

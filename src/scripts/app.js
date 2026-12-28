@@ -541,7 +541,7 @@ if ($('#sign')) {
   const photo = (u) => `<img src="https://avatars.githubusercontent.com/u/${+u.id}?s=96" alt="" width="48" height="48" loading="lazy">`
   let mine = null
   const open = async () => {
-    const { me: user, entries } = await ask('')
+    const { me: user, entries, canSign } = await ask('')
     $('#total').textContent = entries.length ? `${entries.length} ${entries.length === 1 ? 'note' : 'notes'}` : ''
     $('#book').innerHTML = each(entries, (g) => `<li>${photo({ id: g.user })}<div><a href="https://github.com/${esc(g.login)}"><b>${esc(g.login)}</b></a><span class="dim">${day(new Date(g.at).toISOString().slice(0, 10))}</span><p>${esc(g.body)}</p></div>${g.canDelete ? `<button data-id="${g.id}" aria-label="Delete the note by ${esc(g.login)}">${ph('e4a6')}</button>` : ''}</li>`) || '<li class="none">No notes yet. Yours would be the first.</li>'
     // a half-written note must survive the list being drawn again
@@ -549,7 +549,9 @@ if ($('#sign')) {
     mine = user?.login ?? ''
     $('#sign').innerHTML = user
       ? `<form class="form pen">${photo(user)}<label class="wide">Signing as ${esc(user.login)}<textarea name="body" rows="3" maxlength="280" required placeholder="Up to 280 letters, no links"></textarea></label><div class="send wide"><button class="btn main">Sign the book</button><button class="btn" type="button" id="out">Sign out</button></div></form>`
-      : `<div class="gate"><p>Sign in with GitHub to leave a note. Your name and picture go next to it, so everyone can see who wrote what.</p><a class="btn main" href="${BOOK}/login">${ph('e576')}Sign in with GitHub</a></div>`
+      : canSign
+        ? `<div class="gate"><p>Sign in with GitHub to leave a note. Your name and picture go next to it, so everyone can see who wrote what.</p><a class="btn main" href="${BOOK}/login">${ph('e576')}Sign in with GitHub</a></div>`
+        : '<div class="gate"><p>Signing opens soon.</p></div>'
   }
   const act = (path, opts, done) => ask(path, opts).then(async () => { await open(); tell(done); return true }).catch((e) => tell(e.message || 'That did not work. Try again in a minute.'))
   $('#sign').onsubmit = async (e) => {
@@ -571,6 +573,10 @@ if ($('#sign')) {
   }
   open().catch(() => { $('#sign').innerHTML = '<div class="gate"><p>The guestbook is not answering right now. Please try again later.</p></div>' })
 }
+
+/* friends: the picked slot shows its card */
+const slots = all('.slots input'), cards = all('.friend article')
+slots.forEach((slot, i) => { slot.onchange = () => cards.forEach((card, n) => card.classList.toggle('on', n === i)) })
 
 /* numbers count up and charts draw themselves the first time they are seen */
 const inView = new Set()

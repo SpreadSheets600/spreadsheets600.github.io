@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Head from "../components/Head.astro";
+import Friends from "../components/Friends.astro";
 ---
 <Layout class="book" title="Guestbook of Soham Maity" description="Write to Soham Maity or sign the guestbook.">
 	<Fragment slot="hero">
@@ -21,5 +22,5 @@ import Head from "../components/Head.astro";
 		<Head title="Guestbook"><span id="total"></span></Head>
 		<div id="sign"></div><p id="signed" role="status"></p><ul class="guests" id="book"></ul>
 	</section>
-	<section id="friends"><Head title="Friends" /><div class="soon"><b>Under construction</b><p>Something different is going here.</p></div></section>
+	<Friends />
 </Layout>
