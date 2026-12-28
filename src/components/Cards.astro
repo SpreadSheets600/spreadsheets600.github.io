@@ -8,7 +8,7 @@ const repos = await getRepos();
 <div class="cards">
 	{projects.map((project) => (
 		<article class="card">
-			<a class="pic" href={project.url} tabindex="-1" aria-hidden="true"><img src={project.img} alt="" loading="lazy" width="960" height="600" /></a>
+			<a class="pic" href={project.url} tabindex="-1" aria-hidden="true"><img src={project.img} alt="" loading="lazy" width="960" height="600" />{!project.still && <iframe src={project.url} title="" loading="lazy" tabindex="-1"></iframe>}</a>
 			<h3><a href={project.url}>{project.name}</a></h3>
 			<p>{project[words]}</p>
 			<RepoMeta name={project.name} stars={starsOf(repos, project.repo)} demo={project.url} code={project.repo} />
