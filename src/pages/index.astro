@@ -8,19 +8,18 @@ import { clubs, me, projects, skills, study } from "../data/site";
 import { getPosts, getRepos } from "../lib/content";
 const [posts, repos] = await Promise.all([getPosts(), getRepos()]);
 ---
-<Layout class="front" title="Soham Maity (SpreadSheets600)" description="Soham Maity, a computer science student in Kolkata who builds small tools that take the boring parts out of everyday work.">
+<Layout class="front" title="Soham Maity (SpreadSheets600)" description="Soham Maity, a computer science student who builds small tools that take the boring parts out of everyday work.">
 	<Fragment slot="hero">
 		<div>
-			<button class="face" id="face" aria-label="Say hi"><img src="/soham-avatar.png" alt="Pixel portrait of Soham" width="112" height="112" /><i class="lid l"></i><i class="lid r"></i><span class="bubble" role="status"></span></button>
 			<h1>Soham Maity</h1>
 			<p>I build small tools that take the boring parts out of everyday work.</p>
 			<div class="acts"><a class="btn main" href="/projects">View projects</a><a class="btn" href="/guestbook#contact">Get in touch</a></div>
 		</div>
-		<div class="clock"><time id="clock"></time><span id="day"></span><button id="weather" title="Change the weather"></button></div>
+		<button class="face" id="face" aria-label="Say hi"><img src="/soham-avatar.png" alt="Pixel portrait of Soham" width="112" height="112" /><i class="lid l"></i><i class="lid r"></i><span class="bubble" role="status"></span></button>
 	</Fragment>
 	<section id="about">
 		<Head title="About Me"><a class="btn" href={me.cv}>Download my CV</a></Head>
-		<p>I am a computer science student in Kolkata, online as <b>SpreadSheets600</b>. I write CLI tools, utilities and automations: small things that scratch a real itch, then get shared in case they scratch yours.</p>
+		<p>I am a computer science student, online as <b>SpreadSheets600</b>. I write CLI tools, utilities and automations: small things that scratch a real itch, then get shared in case they scratch yours.</p>
 		<p>I am doing a <b>B.Tech at Bengal Institute of Technology</b> and a <b>BS in Data Science at IIT Madras</b> at the same time. Linux is where I work and Windows is where I play. The rest of my day goes to anime, manga and Terraria.</p>
 		<div id="now-slot"></div>
 	</section>

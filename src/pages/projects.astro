@@ -11,7 +11,7 @@ const repos = await getRepos();
 <Layout title="Projects by Soham Maity" description="Everything Soham Maity has built in public, from tray apps to browser extensions.">
 	<Fragment slot="hero">
 		<div><h1>Projects</h1><p>Small tools, most of them made because something annoyed me.</p></div>
-		<div class="clock"><b>{repos.length}</b><span>public repos</span></div>
+		<div class="count"><b>{repos.length}</b><span>public repos</span></div>
 	</Fragment>
 	<section id="featured"><Head title="Featured" /><Cards projects={projects} words="text" /></section>
 	<section id="all">

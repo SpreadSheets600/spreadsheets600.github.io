@@ -9,7 +9,7 @@ const [posts, prompts, links] = await Promise.all([getPosts(), getPrompts(), get
 <Layout title="Blog by Soham Maity" description="Posts by Soham Maity on Linux, games, anime, code and life.">
 	<Fragment slot="hero">
 		<div><h1>Notes and Rambles</h1><p>Linux, games, anime, code, and life when it gets loud.</p></div>
-		<div class="clock"><b>{posts.length}</b><span>posts so far</span></div>
+		<div class="count"><b>{posts.length}</b><span>posts so far</span></div>
 	</Fragment>
 	<section id="posts"><Head title="Posts"><a class="btn" href="/rss.xml">RSS feed</a></Head><PostRows posts={posts} /></section>
 	<section id="prompts"><Head title="Prompts I Keep" /><ItemRows items={prompts.map((prompt) => ({ ...prompt, note: prompt.date }))} /></section>
