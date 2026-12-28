@@ -162,6 +162,14 @@ h2,.nums b,.clock time,.clock b,.prose :is(h3,h4){font-family:var(--pix);font-we
 .card h3{font-size:16px;margin-top:14px}
 .card h3 a{text-decoration:none}
 .card p{font-size:14px;line-height:1.55;margin:3px 0 12px}
+/* an odd last card takes the whole row, its text beside the picture */
+@media (min-width:641px){
+  .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template:1fr auto 1fr/1fr 1fr;column-gap:16px}
+  .card:last-child:nth-child(odd) .pic{grid-row:1/4}
+  .card:last-child:nth-child(odd) :is(h3,p,.meta){grid-column:2}
+  .card:last-child:nth-child(odd) h3{align-self:end;margin-top:0}
+  .card:last-child:nth-child(odd) .meta{margin-top:0;align-self:start}
+}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:auto;font-size:13px;color:var(--dim)}
 .meta span{display:flex;align-items:center;gap:5px}
 .meta .go{margin-left:auto}

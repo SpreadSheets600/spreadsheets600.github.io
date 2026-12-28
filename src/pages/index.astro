@@ -37,7 +37,7 @@ const [posts, repos] = await Promise.all([getPosts(), getRepos()]);
 	</section>
 	<section id="projects">
 		<Head title="Projects"><a class="btn" href="/projects">All {repos.length} projects</a></Head>
-		<Cards projects={projects.slice(0, 4)} words="short" />
+		<Cards projects={projects.slice(0, 5)} words="short" />
 	</section>
 	<section id="github">
 		<Head title="GitHub"><a class="btn" href="https://github.com/SpreadSheets600"><Icon name="GitHub" />My GitHub</a></Head>
