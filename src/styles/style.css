@@ -383,12 +383,13 @@ dialog::backdrop{background:#000000b8}
 .half .face2{width:96px;height:96px}
 .half .st{width:22px;height:22px;border-width:4px;right:4px;bottom:4px}
 .half h3{font:400 28px/1.05 var(--pix)}
+/* one gap between every line, so both halves of a card sit on the same rows */
+.lines{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .lines>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lines>h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.lines>h3+span{margin-top:4px}
-.medals{display:flex;flex-wrap:wrap;gap:5px}
+.lines .tag{line-height:18px}
+.medals{display:flex;flex-wrap:wrap;gap:8px}
 .medals img{width:20px;height:20px}
-.lines .nm+.nm{margin-top:4px}
 .half>.btn{grid-column:1/-1;justify-content:center}
 .nap{grid-template:1fr auto/1fr;justify-items:center;text-align:center;gap:4px}
 .nap i{align-self:end;width:128px;height:112px;background:url(/img/cat/nap.png) 0 0/512px 112px;image-rendering:pixelated;animation:nap 3.2s steps(4) infinite}
