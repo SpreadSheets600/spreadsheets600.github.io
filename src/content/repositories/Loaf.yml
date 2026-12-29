@@ -2,9 +2,9 @@ name: Loaf
 description: A pixel cat on a window sill that times your study and keeps other apps shut
 html_url: "https://github.com/SpreadSheets600/Loaf"
 homepage: ""
-language: TypeScript
+language: Rust
 stargazers_count: 0
 forks_count: 0
-updated_at: "2026-12-28T06:56:14Z"
-pushed_at: "2026-12-28T09:51:26Z"
+updated_at: "2026-12-28T19:59:04Z"
+pushed_at: "2026-12-28T18:59:08Z"
 topics:
