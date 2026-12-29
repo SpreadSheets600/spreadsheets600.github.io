@@ -1,2 +1,4 @@
 /sitemap.xml /sitemap-0.xml 301
 /tags/* /blog 301
+/blogs /blog 301
+/blogs/ /blog 301
