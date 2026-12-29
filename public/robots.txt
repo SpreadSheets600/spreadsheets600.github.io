@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://spreadsheets600.xyz/sitemap.xml
+Sitemap: https://spreadsheets600.xyz/sitemap-0.xml
