@@ -93,9 +93,10 @@ try{localStorage.last=wall;if(!sessionStorage.seen&&!matchMedia('(prefers-reduce
 			<button id="find" aria-label="Search"><Icon name="search" /></button>
 		</div></header>
 		<section class="hero" aria-label={title}>
-			<img id="wall" alt="" /><canvas id="pixels" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
+			<img id="wall" alt="" /><canvas id="sky" aria-hidden="true"></canvas>
 			<div class="hero-in"><slot name="hero" /></div>
 		</section>
+		<div id="meet" aria-hidden="true"></div>
 		<aside class="now" id="now" aria-label="What I am up to now">
 			<button class="cat" id="cat" aria-label="Pet the cat" title="Mochi, from the Cat Mega pack"><i></i><span role="status"></span></button>
 			<div class="now-in" id="now-in"><p class="dim">Checking what I am up to…</p></div>
