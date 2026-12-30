@@ -28,13 +28,11 @@ const bars = (list, label) => {
   return `<ul class="hbars">${each(list, ([n, v]) => `<li><span>${esc(n)}</span><div class="t"><i style="width:${(v / max) * 100}%"></i></div><em>${label(v)}</em></li>`)}</ul>`
 }
 
-/* opening: a sharp wallpaper that turns into pixel art and falls apart into the page: late on the home page, slowly on the others */
+/* the wallpaper: sharp all the way down, with a short pixel edge where the page starts */
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches
-// where pixel art starts and ends taking over, then where the page does, as parts of the height
-const zones = document.body.matches('.front') ? [0.76, 0.86, 0.84, 1] : [0.3, 0.52, 0.42, 1]
 const hero = $('.hero'), wall = $('#wall'), pixels = $('#pixels'), sky = $('#sky')
 const clamp = (v) => Math.max(0, Math.min(1, v))
-let cell, W, H, art, enter = still ? 0 : 1
+let cell, W, H, art
 let big, SW, SH, words
 const fit = (canvas, size, w, h) => { Object.assign(canvas, { width: w, height: h }).style.cssText = `width:${w * size}px;height:${h * size}px` }
 const measure = () => {
@@ -58,24 +56,15 @@ const measure = () => {
 }
 const draw = () => {
   if (!art) return
-  const rise = enter + (scrollY / hero.clientHeight) * 0.25
   const out = new ImageData(W, H)
-  const top = dissolve(art.data, out.data, W, H, zones, rise)
-  // the sharp picture stops where the cells take over, so the ones that fall away show the page
+  const top = dissolve(art.data, out.data, W, H)
+  // the sharp picture stops where the cells take over, so the faded ones show the page
   wall.style.clipPath = `inset(0 0 ${wall.clientHeight - top * cell}px 0)`
   pixels.getContext('2d').putImageData(out, 0, 0)
 }
-const settle = () => {
-  draw()
-  if (enter <= 0) return
-  enter = enter < 0.02 ? 0 : enter * 0.8
-  setTimeout(settle, 50)
-}
 wall.style.objectPosition = `${window.walls[window.wall][1]}% 50%`
-wall.onload = () => { measure(); draw(); wall.style.opacity = 1; window.opened.then(settle) }
+wall.onload = () => { measure(); draw(); window.opened.then(() => hero.classList.add('shown')) }
 wall.src = `/img/wall/${window.wall}.webp`
-let queued
-addEventListener('scroll', () => { queued ??= requestAnimationFrame(() => { queued = null; if (scrollY < hero.clientHeight) draw() }) }, { passive: true })
 new ResizeObserver(() => { measure(); draw() }).observe(hero)
 document.fonts.ready.then(() => { measure(); draw() })
 let above = true

@@ -40,7 +40,7 @@ export async function GET() {
   const wall = await sharp(WALL).resize(W, H).png().toBuffer();
   const art = await sharp(wall).resize(w, h).ensureAlpha().raw().toBuffer();
   const cells = new Uint8ClampedArray(art.length);
-  const top = dissolve(art, cells, w, h, [0.5, 0.68, 0.62, 1]) * CELL;
+  const top = dissolve(art, cells, w, h) * CELL;
   const pixels = await sharp(cells, { raw: { width: w, height: h, channels: 4 } }).resize(W, H, { kernel: "nearest" }).png().toBuffer();
   const sharpPart = await sharp(wall).extract({ left: 0, top: 0, width: W, height: top }).toBuffer();
 
