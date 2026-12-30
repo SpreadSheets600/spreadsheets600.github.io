@@ -1,5 +1,4 @@
 import { me, playlists, quips } from '../data/site.ts'
-import { dissolve } from '../lib/pixels.js'
 import { freshSong, live } from '../lib/presence.js'
 
 
@@ -28,56 +27,25 @@ const bars = (list, label) => {
   return `<ul class="hbars">${each(list, ([n, v]) => `<li><span>${esc(n)}</span><div class="t"><i style="width:${(v / max) * 100}%"></i></div><em>${label(v)}</em></li>`)}</ul>`
 }
 
-/* opening: a sharp wallpaper that turns into pixel art and falls apart into the page: late on the home page, slowly on the others */
+/* the wallpaper, and the weather in front of it */
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches
-// where pixel art starts and ends taking over, then where the page does, as parts of the height
-const zones = document.body.matches('.front') ? [0.76, 0.86, 0.84, 1] : [0.3, 0.52, 0.42, 1]
-const hero = $('.hero'), wall = $('#wall'), pixels = $('#pixels'), sky = $('#sky')
+const hero = $('.hero'), wall = $('#wall'), sky = $('#sky')
 const clamp = (v) => Math.max(0, Math.min(1, v))
-let cell, W, H, art, enter = still ? 0 : 1
 let big, SW, SH, words
 const fit = (canvas, size, w, h) => { Object.assign(canvas, { width: w, height: h }).style.cssText = `width:${w * size}px;height:${h * size}px` }
 const measure = () => {
   const { clientWidth, clientHeight } = hero
-  // fine cells for the wallpaper, bigger ones for the weather
-  cell = Math.max(3, Math.round(innerWidth / 480))
-  W = Math.ceil(clientWidth / cell)
-  H = Math.ceil(clientHeight / cell)
   big = Math.max(innerWidth < 640 ? 4 : 5, Math.round(innerWidth / 288))
   SW = Math.ceil(clientWidth / big)
   SH = Math.ceil(clientHeight / big)
   words = $('.hero-in').offsetTop / clientHeight
-  fit(pixels, cell, W, H)
   fit(sky, big, SW, SH)
-  if (!wall.naturalWidth) return
-  const small = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d', { willReadFrequently: true })
-  small.imageSmoothingQuality = 'high'
-  const { naturalWidth: w, naturalHeight: h } = wall, k = Math.max(W / w, H / h)
-  small.drawImage(wall, (W - w * k) * (window.walls[window.wall][1] / 100), (H - h * k) / 2, w * k, h * k)
-  art = small.getImageData(0, 0, W, H)
-}
-const draw = () => {
-  if (!art) return
-  const rise = enter + (scrollY / hero.clientHeight) * 0.25
-  const out = new ImageData(W, H)
-  const top = dissolve(art.data, out.data, W, H, zones, rise)
-  // the sharp picture stops where the cells take over, so the ones that fall away show the page
-  wall.style.clipPath = `inset(0 0 ${wall.clientHeight - top * cell}px 0)`
-  pixels.getContext('2d').putImageData(out, 0, 0)
-}
-const settle = () => {
-  draw()
-  if (enter <= 0) return
-  enter = enter < 0.02 ? 0 : enter * 0.8
-  setTimeout(settle, 50)
 }
 wall.style.objectPosition = `${window.walls[window.wall][1]}% 50%`
-wall.onload = () => { measure(); draw(); wall.style.opacity = 1; window.opened.then(settle) }
+wall.onload = () => window.opened.then(() => hero.classList.add('shown'))
 wall.src = `/img/wall/${window.wall}.webp`
-let queued
-addEventListener('scroll', () => { queued ??= requestAnimationFrame(() => { queued = null; if (scrollY < hero.clientHeight) draw() }) }, { passive: true })
-new ResizeObserver(() => { measure(); draw() }).observe(hero)
-document.fonts.ready.then(() => { measure(); draw() })
+new ResizeObserver(measure).observe(hero)
+document.fonts.ready.then(measure)
 let above = true
 new IntersectionObserver(([e]) => {
   above = e.isIntersecting
@@ -586,7 +554,7 @@ if (!still) requestAnimationFrame(drift)
 tick()
 setInterval(tick, 1000)
 import('./garden.js').then(({ garden }) => garden($('#end'), window.walls[window.wall][0], still))
-import('./pixelblast.js').then(({ pixelBlast }) => pixelBlast($('#blast'), { color: window.walls[window.wall][0], dpr: 1 }))
+import('./pixelblast.js').then(({ pixelBlast }) => { for (const box of [$('#blast'), $('#meet')]) pixelBlast(box, { color: window.walls[window.wall][0], dpr: 1 }) })
 Promise.all([get('/snapshot.json', 9000), $('#steam') && get('/ach.json', 9000).catch(() => [])]).then(([saved, list]) => {
   won = list ?? []
   take(saved)
