@@ -1,21 +1,29 @@
-const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + 0.5) / 64)
-const LEVELS = 12
-// how many rows of cells the edge takes
-const EDGE = 24
+// the edge is made of square blocks: cells per block, and blocks from top to bottom
+const BLOCK = 3
+const ROWS = 5
 
-// Copies the last rows of an RGBA picture into `out`, fading them into the page in dithered steps.
-// Returns the row where that edge starts; everything above it stays the sharp picture.
+// always the same "random" number for the same column, so the edge never moves
+const noise = (n) => {
+  const v = Math.sin(n * 127.1) * 43758.5453
+  return v - Math.floor(v)
+}
+
+// Ends an RGBA picture in uneven columns of blocks, like a skyline upside down, and writes them into `out`.
+// Returns the row where the blocks start; everything above it stays the sharp picture.
 export const dissolve = (art, out, W, H) => {
-  const top = Math.max(0, H - EDGE)
-  for (let y = top; y < H; y++) {
-    const t = (H - y - 0.5) / EDGE
-    // eased at both ends, so neither the start nor the end of the edge shows as a line
-    const left = t * t * (3 - 2 * t)
-    for (let x = 0; x < W; x++) {
+  const top = Math.max(0, H - BLOCK * ROWS)
+  for (let x = 0; x < W; x++) {
+    const column = Math.floor(x / BLOCK)
+    // pairs of columns share part of their length, which gives wider steps between the thin ones
+    const length = 1 + Math.floor((noise(column) * 0.5 + noise(1000 + (column >> 1)) * 0.5) * ROWS)
+    for (let y = top; y < H; y++) {
+      const row = Math.floor((y - top) / BLOCK)
+      if (row >= length) break
+      const middle = (Math.min(H - 1, top + row * BLOCK + 1) * W + Math.min(W - 1, column * BLOCK + 1)) * 4
       const i = (y * W + x) * 4
-      for (let c = 0; c < 3; c++) out[i + c] = art[i + c]
-      // steps of opacity instead of holes: black dots in a bright picture flicker to the eye
-      out[i + 3] = (Math.floor(left * LEVELS + BAYER[(y % 8) * 8 + (x % 8)]) / LEVELS) * 255
+      for (let c = 0; c < 3; c++) out[i + c] = art[middle + c]
+      // the tip of each column is half faded, which keeps the edge soft
+      out[i + 3] = row === length - 1 ? 128 : 255
     }
   }
   return top

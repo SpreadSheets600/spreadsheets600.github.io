@@ -68,7 +68,7 @@ code{font:13px var(--mono);color:var(--ink)}
 #find:hover{border-color:#4a4a54;background:#1b1b20}
 kbd{font:12px var(--mono);color:var(--mid)}
 
-/* the wallpaper: sharp nearly all the way down, then a short pixel edge into the page */
+/* the wallpaper: sharp nearly all the way down, then a short skyline of pixels into the page */
 .hero{position:relative;height:64svh;min-height:440px;padding:0;border-bottom:1px dashed var(--line);overflow:hidden;display:grid;align-items:end}
 .front .hero{height:100svh;min-height:560px}
 .hero>img,.hero>canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -78,7 +78,7 @@ kbd{font:12px var(--mono);color:var(--mid)}
 .hero>canvas{image-rendering:pixelated}
 .hero-in{position:relative;z-index:2;width:min(776px,100%);margin:auto auto 0;padding:0 var(--pad) 34px;display:flex;justify-content:space-between;align-items:end;gap:24px;color:var(--ink)}
 .hero-in{isolation:isolate}
-.hero-in::before{content:"";position:absolute;z-index:-1;mask:linear-gradient(90deg,#0007 calc(50% - 760px),#000 calc(50% - 400px),#000 calc(50% + 400px),#0007 calc(50% + 760px));inset:-150px -100vw 0;background:linear-gradient(#0b0b0d00,#0b0b0d8c 150px,#0b0b0dd9 calc(100% - 100px))}
+.hero-in::before{content:"";position:absolute;z-index:-1;mask:linear-gradient(90deg,#0007 calc(50% - 760px),#000 calc(50% - 400px),#000 calc(50% + 400px),#0007 calc(50% + 760px));inset:-150px -100vw 0;background:linear-gradient(#0b0b0d00,#0b0b0d8c 150px,#0b0b0da6 calc(100% - 100px))}
 .front .hero-in{padding-bottom:64px}
 body:not(.front) .hero-in{padding-bottom:32px}
 .hero p,.count{text-shadow:0 0 3px var(--bg),0 0 7px var(--bg)}
