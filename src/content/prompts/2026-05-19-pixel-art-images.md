@@ -1,6 +1,6 @@
 ---
 title: Pixel Art Images
-description: Pixel art images using a reference image
+description: ''
 date: 2026-05-19T21:12:00
 draft: false
 tags: []
