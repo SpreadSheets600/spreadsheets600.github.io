@@ -12,15 +12,13 @@ tags:
 quote: "I reported my own downfall with a smiley."
 ---
 
-Yooo, for the ones who are reading, cheer up I am back. ( Not that you have to do, it’s fine if you just skip XD )
+Yooo, for the ones who are reading — cheer up, I am back. ( Not that you have to do, it’s fine if you just skip XD )
 
-It has been three days since the last post. *Three.* I usually disappear for months and then walk back in like nothing happened, so please don't get used to this.
+It has been three days since the last post. Three. I usually disappear for months and then walk back in like nothing happened, so please don't get used to this.
 
 And no, the half-written drafts are still not finished. There are three of them, they are doing fine, thanks for asking. I am starting a new one anyway.
 
-The timing … let’s not talk about that. This is a year in review, and it is the last day of the year. I only had 364 other days to start it.
-
-Not like I am bound to write one, however just something I have been thinking of doing for a while. I need to review where I go wrong.
+The timing ... let’s not talk about that. This is a year in review, and it is the last day of the year. I only had 364 other days to start it. Not like I am bound to write one, however just something I have been thinking of doing for a while. I need to review where I go wrong.
 
 The plan was simple. Sit down, remember what I did this year, write it down, look cool. Small problem : I don't remember what I did this year. Like, at all. I know I was there. I have the eye bags.
 
@@ -33,7 +31,7 @@ Right. I opened my journal to announce that I will not be writing in my journal.
 It does not get better from there. But the more I read, the more one name kept coming up. One poor soul, all over those pages, getting blamed, begged, and handed things at 1 AM.
 
 > That seems like a problem for tomorrow me ... good night!
-
+>
 > Good luck my future self!
 
 I wrote "tomorrow" 35 times in there. I also wrote "cooked" 14 times. I think those two are related.
@@ -44,7 +42,9 @@ I am so sorry, bro.
 
 ![Four panels: today me leaves the quiz, the slides, sleep and 3 drafts for tomorrow me, who leaves them for the next one. Nobody ever opened a box](/uploads/tomorrow-relay.webp)
 
-### The Crime Scene
+---
+
+## The Crime Scene
 
 Let me show you how it works. It is the day before a quiz. I open my journal, because obviously the first step of studying is writing about studying :
 
@@ -54,7 +54,7 @@ Strong. Focused. A person with a plan. Next update :
 
 > did nothing till now. Like even if I played games for a while I would have been happy I just did nothing.
 
-I did not even *waste* the day properly. I just existed near a book. And then the final update of the night :
+I did not even waste the day properly. I just existed near a book. And then the final update of the night :
 
 > Confession did nothing :D
 
@@ -66,14 +66,14 @@ The smiley came back, by the way. Different day, same guy :
 
 > it's fucking 9:00 AM and guess what I have done till now, nothing :D
 
-9 in the morning. I was *early* to my own failure.
+9 in the morning. I was early to my own failure.
 
 And this is what happens when I remember that something is due. All of this is one single page :
 
 > THE FUCKING WEEK 5 for DL GEN AI OMG let me do them first. I AM COOKED.
-
+>
 > so I still got time, but I will do it now itself.
-
+>
 > Ok update I was getting bored so installed Shadow Of Tomb Raider, quite fun
 
 Panic, hope, Lara Croft. A complete three act story.
@@ -86,7 +86,7 @@ Some people run from their problems. I repartition the disk.
 
 You would think that is rock bottom. Brother. Those were the small ones.
 
-The night before my Deep Learning end term, I wrote more than a thousand words in my journal. Not notes. *Feelings.*
+The night before my Deep Learning end term, I wrote more than a thousand words in my journal. Not notes. Feelings.
 
 The study plan was to watch a video by "three blue one brown or one brown three blue whatever the guy's name is".
 
@@ -100,11 +100,13 @@ That is not a goal. That is someone haggling at a fish market with no money.
 
 ![Haggling at a fish stall that sells the grades C, D and E. The seller says: sir, this is an exam](/uploads/tomorrow-fish-market.webp)
 
-The stupid part is that I *love* this subject. Transformers, embeddings, how a machine can look at a sentence and know what you meant and not just what you typed. It is as interesting as it is difficult, and it has beaten me once already. The rematch is on. I am still getting crushed. I keep going back like it owes me something.
+The stupid part is that I love this subject. Transformers, embeddings, how a machine can look at a sentence and know what you meant and not just what you typed. It is as interesting as it is difficult, and it has beaten me once already. The rematch is on. I am still getting crushed. I keep going back like it owes me something.
 
-### My Laptop Also Gave Up
+---
 
-Somewhere in the middle of all this, my keyboard started dying. The `L` key went first. Then `Caps` and `Enter` started going mad, like the whole row had seen my exam prep and wanted out.
+## My Laptop Also Gave Up
+
+Somewhere in the middle of all this, my keyboard started dying. The L key went first. Then Caps and Enter started going mad, like the whole row had seen my exam prep and wanted out.
 
 I sat down to write about this tragedy, and halfway through the paragraph I got distracted and started reviewing my notes app. The next paragraph starts with :
 
@@ -112,7 +114,7 @@ I sat down to write about this tragedy, and halfway through the paragraph I got 
 
 I cannot even complain in a straight line.
 
-The fix was to move `L` to `Page Up`. So for weeks, every single time I wanted to type "lol", I had to go on a small journey to the other side of the keyboard. Twice. It was not lol.
+The fix was to move L to Page Up. So for weeks, every single time I wanted to type "lol", I had to go on a small journey to the other side of the keyboard. Twice. It was not lol.
 
 ![My keyboard with a gravestone where the L key was. L now lives on Page Up, so typing lol is a long trip](/uploads/tomorrow-rip-l.webp)
 
@@ -122,15 +124,17 @@ I also tried just talking to the laptop instead :
 
 Left on seen by my own microphone.
 
-And yes. I had no `L`, and I still managed to take every L available.
+And yes. I had no L, and I still managed to take every L available.
 
-### I Need To Talk About Lucy
+---
 
-I uninstalled everything on my laptop for a game. Everything. *Wuthering Waves* was doing a Cyberpunk collab, Lucy was in it, and I was a person of principle.
+## I Need To Talk About Lucy
+
+I uninstalled everything on my laptop for a game. Everything. *Wuthering Waves* was doing a *Cyberpunk* collab, Lucy was in it, and I was a person of principle.
 
 Ten pulls. Nothing. The journal just says "i need lucy TT", and I think that is the most honest line in there.
 
-Then one of my own projects quietly ate 60 GB of my storage, just with build files. My code was eating my laptop alive, and my first thought, in writing, was that I might have to delete the *game*.
+Then one of my own projects quietly ate 60 GB of my storage, just with build files. My code was eating my laptop alive, and my first thought, in writing, was that I might have to delete the game.
 
 ![Meme: sweating over two buttons, delete 60 GB of build files or delete the game](/uploads/tomorrow-meme-buttons.webp)
 
@@ -138,13 +142,15 @@ Then I got bored and deleted it anyway. In all caps. Finally free. Growth.
 
 Then I wiped Windows, installed Linux, themed the entire thing after that same game, and ended up putting [Shorekeeper in my bootloader](https://spreadsheets600.xyz/blog/2026-10-21-how-shorekeeper-made-me-secure-boot-linux). So no, I did not move on. I got it cryptographically signed.
 
-*Valorant* was the other toxic one. One day I dropped an ace, got MVP, and came home to my journal glowing. ( "but the lobby was low". Shhh. ) A few weeks later the same person, in the same journal :
+Valorant was the other toxic one. One day I dropped an ace, got MVP, and came home to my journal glowing. ( "but the lobby was low". Shhh. ) A few weeks later the same person, in the same journal :
 
 > I don't even fucking know how to aim lol
 
 Still, let the record show that I got a teeny tiny bit good at games this year. Teeny. Tiny. But I am taking it.
 
-### A Short Break To Explain Machine Learning Using Anime
+---
+
+## A Short Break To Explain Machine Learning Using Anime
 
 I was supposed to be studying embeddings. I was watching anime. But hear me out, because I have found a way to call it the same thing.
 
@@ -162,9 +168,7 @@ And my list also claims that I read the *Black Clover* manga, all 392 chapters o
 
 Now, here is the fun part. *Nana* and *Boy's Abyss* do not share a single word in their names. So how would a machine know that both of them are going to ruin my week ?
 
-It makes a map. Every show becomes a dot, and the dots that *feel* the same end up close together. Nobody sits there telling it "these two are sad".
-
-It has read so much that it just knows where to put them. That is an embedding. That is the whole trick, and I think it is one of the prettiest ideas I have ever learnt.
+It makes a map. Every show becomes a dot, and the dots that feel the same end up close together. Nobody sits there telling it "these two are sad". It has read so much that it just knows where to put them. That is an embedding. That is the whole trick, and I think it is one of the prettiest ideas I have ever learnt.
 
 So this is me, as a map :
 
@@ -174,13 +178,15 @@ So this is me, as a map :
 
 You can tell exactly how my year went from that thing. *Frieren* and *The Apothecary Diaries* for when I needed to breathe. *Black Clover*, *Dandadan* and *Sakamoto Days* for when I needed somebody to get hit. *Vinland Saga* standing alone in the middle, because it does both. Thank you to all of them, professionally, for holding me together.
 
-And then that last corner. I am on episode 1177 of *One Piece* and 1130 of *Detective Conan*. So I *can* commit to something. Just not to a blog draft. Weirdly enough I have not yet caught up with One Piece Anime yet, but I started reading the manga already like a champ.
+And then that last corner. I am on episode 1177 of *One Piece* and 1130 of *Detective Conan*. So I can commit to something. Just not to a blog draft. Weirdly enough I have not yet caught up with *One Piece* Anime yet, but I started reading the manga already like a champ.
 
 ( *Violet Evergarden* is still on the "plan to watch" list. It is only 13 episodes, but after *Nana* I know better. I have left that one for, well. You know who. )
 
 Keep that map in your head. It is about to win something.
 
-### I Found Out About My Own Promotion From A T-Shirt
+---
+
+## I Found Out About My Own Promotion From A T-Shirt
 
 Now the good part, because there was one, and nobody was more shocked than me.
 
@@ -204,11 +210,11 @@ So that is what "sucks" looks like, apparently. Also, please look at the last ba
 
 But somewhere in all that green, there was a cool one. It just had not told me yet.
 
-It is called [MindCache](https://github.com/SpreadSheets600/MindCache), and it was my project for the fest. You know when you remember a page, but only in a "that one blue site with the thing" way ? You type that, and it finds the page. I usually run away from ML projects because I am scared I will not understand them. This time I stayed.
+It is called [**MindCache**](https://github.com/SpreadSheets600/MindCache), and it was my project for the fest. You know when you remember a page, but only in a "that one blue site with the thing" way ? You type that, and it finds the page. I usually run away from ML projects because I am scared I will not understand them. This time I stayed.
 
 And it works because of the map. Every page you visit becomes a few dots. Your terrible description becomes a dot too. Then it just looks at who is standing nearby.
 
-But a map of feelings is a bit of a dreamer. Give it the exact name of a thing, and it might come back with something that has the same *energy*. So there are two searches, and in my head they are two guys who share an office. The word guy only cares about the exact words you typed. The vibe guy only cares about what you *meant*. They look at the same time, and then they compare notes.
+But a map of feelings is a bit of a dreamer. Give it the exact name of a thing, and it might come back with something that has the same energy. So there are two searches, and in my head they are two guys who share an office. The word guy only cares about the exact words you typed. The vibe guy only cares about what you meant. They look at the same time, and then they compare notes.
 
 The vibe guy gets the bigger vote. The word guy keeps him honest. And when you click on a result, it remembers, so that page climbs a little higher the next time. All of it stays on your own PC. ( Nobody else gets to see what I search for. Don't read into it. )
 
@@ -238,7 +244,9 @@ I don't have many proud moments, so please let me stand here for a second.
 
 Okay. And you know what gets me ? I gave a thousand words to an exam I did not study for, and four lines to the best day of my year. I did start writing the full story. It is called *Unexpected Victories Are The Sweetest* and it is sitting in my drafts, unfinished. Guess who I left it for.
 
-### They Gave Me Responsibilities. On Purpose.
+---
+
+## They Gave Me Responsibilities. On Purpose.
 
 So let us review. This is a person who needs three journal updates to not start studying for a quiz.
 
@@ -246,7 +254,7 @@ This year, my college made that person the GDG on Campus Organizer. And then the
 
 Our first event was a talk on building real apps with Firebase and AI, right around Puja, when the entire city has better things to do. It went great. Then we built a whole team. And then came the second one, on Git and GitHub.
 
-163 people signed up. 102 came. The seminar hall was *full*. It was a mess at the end but I would still consider that a win.
+163 people signed up. 102 came. The seminar hall was full. It was a mess at the end but I would still consider that a win.
 
 I went home and wrote this :
 
@@ -256,7 +264,9 @@ You have seen what I do when I have an exam in the morning. A thousand words, mi
 
 ![Meme: buff doge is me when 102 people are waiting for me. Sad doge is me when it is just me and one quiz](/uploads/tomorrow-meme-doge.webp)
 
-### The Part I Can't Make Funny
+---
+
+## The Part I Can't Make Funny
 
 I tried. It kept coming out as a joke, and it isn't one.
 
@@ -288,7 +298,9 @@ I was busy on GitHub on 311 days this year. So it is not that I was lazy. I was 
 
 Nobody stopped me. There is no villain in this one. I laughed about it for half of this post because it is easier to say it that way, but I wanted those things. I really did. And I let them go, one "tomorrow" at a time.
 
-### But Also,
+---
+
+## But Also,
 
 There was this one day with two exams, and I had studied for neither. But that day we all got half mixed chow near college, for 100 bucks, and chilli chicken, and it was the first time in a long time that we were all together like that. I went home and wrote :
 
@@ -298,9 +310,11 @@ There was this one day with two exams, and I had studied for neither. But that d
 
 I have read a lot of advice this year. I don't think any of it beats that.
 
-There were more of those. Nightreign with the boys, with characters we had no business picking. A grainy little horror game with my friends. Going to my grandpa's house to vote for the first time in my life. ( Democracy did not send a thank you note. )
+There were more of those. *Nightreign* with the boys, with characters we had no business picking. A grainy little horror game with my friends. Going to my grandpa's house to vote for the first time in my life. ( Democracy did not send a thank you note. )
 
-### The Page That Just Stops
+---
+
+## The Page That Just Stops
 
 A couple of weeks ago I sat down to complain about my aim. Again. I know I should not hold down the trigger, I know exactly what to do instead, and I still "spam like a child". That was supposed to be the whole entry.
 
@@ -326,7 +340,9 @@ I once wrote on this very blog that I don't write daily because there is no one 
 
 Well. I am later. I am the one reading. And I was so happy to find those four lines, you have no idea. I just wish you had left me more.
 
-### Dear Tomorrow Me
+---
+
+## Dear Tomorrow Me
 
 Hey.
 
@@ -354,7 +370,7 @@ And if you get another day like that one, the absolute cinema kind, please. More
 
 ![Next year, hopefully: today me hands over just one small box, and tomorrow me is shocked](/uploads/tomorrow-handover.webp)
 
-> Good luck my future self!
+Good luck my future self!
 
 This time I mean it.
 
