@@ -1,6 +1,7 @@
 ---
 title: That Seems Like A Problem For Tomorrow Me
-description: "My 2026 in review : the exams, the anime, the wins, the promises I broke, and everything I left for Tomorrow Me."
+quote: I reported my own downfall with a smiley.
+description: 'My 2026 in review : the exams, the anime, the wins, the promises I broke, and everything I left for Tomorrow Me.'
 date: 2026-12-31T23:30:00+05:30
 draft: false
 tags:
@@ -9,10 +10,10 @@ tags:
   - Anime
   - Machine Learning
   - Gaming
-quote: "I reported my own downfall with a smiley."
+cover: ''
 ---
 
-Yooo, for the ones who are reading — cheer up, I am back. ( Not that you have to do, it’s fine if you just skip XD )
+Yooo, for the ones who are reading - cheer up, I am back. ( Not that you have to do, it’s fine if you just skip XD )
 
 It has been three days since the last post. Three. I usually disappear for months and then walk back in like nothing happened, so please don't get used to this.
 
@@ -42,7 +43,7 @@ I am so sorry, bro.
 
 ![Four panels: today me leaves the quiz, the slides, sleep and 3 drafts for tomorrow me, who leaves them for the next one. Nobody ever opened a box](/uploads/tomorrow-relay.webp)
 
----
+***
 
 ## The Crime Scene
 
@@ -90,7 +91,7 @@ The night before my Deep Learning end term, I wrote more than a thousand words i
 
 The study plan was to watch a video by "three blue one brown or one brown three blue whatever the guy's name is".
 
-In the same breath I reviewed the whole of *Silicon Valley*, which I had watched from top to bottom. ( Great show. Not in the syllabus. )
+In the same breath I reviewed the whole of _Silicon Valley_, which I had watched from top to bottom. ( Great show. Not in the syllabus. )
 
 And then I started bargaining. With who ? No idea. There was nobody there.
 
@@ -102,7 +103,7 @@ That is not a goal. That is someone haggling at a fish market with no money.
 
 The stupid part is that I love this subject. Transformers, embeddings, how a machine can look at a sentence and know what you meant and not just what you typed. It is as interesting as it is difficult, and it has beaten me once already. The rematch is on. I am still getting crushed. I keep going back like it owes me something.
 
----
+***
 
 ## My Laptop Also Gave Up
 
@@ -126,11 +127,11 @@ Left on seen by my own microphone.
 
 And yes. I had no L, and I still managed to take every L available.
 
----
+***
 
 ## I Need To Talk About Lucy
 
-I uninstalled everything on my laptop for a game. Everything. *Wuthering Waves* was doing a *Cyberpunk* collab, Lucy was in it, and I was a person of principle.
+I uninstalled everything on my laptop for a game. Everything. _Wuthering Waves_ was doing a _Cyberpunk_ collab, Lucy was in it, and I was a person of principle.
 
 Ten pulls. Nothing. The journal just says "i need lucy TT", and I think that is the most honest line in there.
 
@@ -148,7 +149,7 @@ Valorant was the other toxic one. One day I dropped an ace, got MVP, and came ho
 
 Still, let the record show that I got a teeny tiny bit good at games this year. Teeny. Tiny. But I am taking it.
 
----
+***
 
 ## A Short Break To Explain Machine Learning Using Anime
 
@@ -156,17 +157,17 @@ I was supposed to be studying embeddings. I was watching anime. But hear me out,
 
 ![Meme: plain Winnie the Pooh is watching anime when I have an exam. Fancy Winnie the Pooh is collecting data for my research on embeddings](/uploads/tomorrow-meme-pooh.webp)
 
-It started with *Nana*. 47 episodes in two days, and I came out of it a slightly different person. Then, having learnt absolutely nothing, I read all 185 chapters of *Boy's Abyss*. Peak. I need a hug.
+It started with _Nana_. 47 episodes in two days, and I came out of it a slightly different person. Then, having learnt absolutely nothing, I read all 185 chapters of _Boy's Abyss_. Peak. I need a hug.
 
-*86* is on my list as started and finished on the same day. Both parts. That is a nine hour shift. I have never given Java a nine hour shift, and Java noticed :
+_86_ is on my list as started and finished on the same day. Both parts. That is a nine hour shift. I have never given Java a nine hour shift, and Java noticed :
 
 > java showed me my "aukat"
 
 ( "Aukat" : your place in this world, shown to you, without mercy. )
 
-And my list also claims that I read the *Black Clover* manga, all 392 chapters of it, in one day. I don't think that is humanly possible. But I have met me, so I am not ruling it out. ( Note for the geeks, it was a bug in the application I was reading manga in. It pushed all the progress at once ;D )
+And my list also claims that I read the _Black Clover_ manga, all 392 chapters of it, in one day. I don't think that is humanly possible. But I have met me, so I am not ruling it out. ( Note for the geeks, it was a bug in the application I was reading manga in. It pushed all the progress at once ;D )
 
-Now, here is the fun part. *Nana* and *Boy's Abyss* do not share a single word in their names. So how would a machine know that both of them are going to ruin my week ?
+Now, here is the fun part. _Nana_ and _Boy's Abyss_ do not share a single word in their names. So how would a machine know that both of them are going to ruin my week ?
 
 It makes a map. Every show becomes a dot, and the dots that feel the same end up close together. Nobody sits there telling it "these two are sad". It has read so much that it just knows where to put them. That is an embedding. That is the whole trick, and I think it is one of the prettiest ideas I have ever learnt.
 
@@ -176,15 +177,15 @@ So this is me, as a map :
 
 ( A real one has hundreds of directions and not just two. My brain has two, so we are working with that. )
 
-You can tell exactly how my year went from that thing. *Frieren* and *The Apothecary Diaries* for when I needed to breathe. *Black Clover*, *Dandadan* and *Sakamoto Days* for when I needed somebody to get hit. *Vinland Saga* standing alone in the middle, because it does both. Thank you to all of them, professionally, for holding me together.
+You can tell exactly how my year went from that thing. _Frieren_ and _The Apothecary Diaries_ for when I needed to breathe. _Black Clover_, _Dandadan_ and _Sakamoto Days_ for when I needed somebody to get hit. _Vinland Saga_ standing alone in the middle, because it does both. Thank you to all of them, professionally, for holding me together.
 
-And then that last corner. I am on episode 1177 of *One Piece* and 1130 of *Detective Conan*. So I can commit to something. Just not to a blog draft. Weirdly enough I have not yet caught up with *One Piece* Anime yet, but I started reading the manga already like a champ.
+And then that last corner. I am on episode 1177 of _One Piece_ and 1130 of _Detective Conan_. So I can commit to something. Just not to a blog draft. Weirdly enough I have not yet caught up with _One Piece_ Anime yet, but I started reading the manga already like a champ.
 
-( *Violet Evergarden* is still on the "plan to watch" list. It is only 13 episodes, but after *Nana* I know better. I have left that one for, well. You know who. )
+( _Violet Evergarden_ is still on the "plan to watch" list. It is only 13 episodes, but after _Nana_ I know better. I have left that one for, well. You know who. )
 
 Keep that map in your head. It is about to win something.
 
----
+***
 
 ## I Found Out About My Own Promotion From A T-Shirt
 
@@ -210,7 +211,7 @@ So that is what "sucks" looks like, apparently. Also, please look at the last ba
 
 But somewhere in all that green, there was a cool one. It just had not told me yet.
 
-It is called [**MindCache**](https://github.com/SpreadSheets600/MindCache), and it was my project for the fest. You know when you remember a page, but only in a "that one blue site with the thing" way ? You type that, and it finds the page. I usually run away from ML projects because I am scared I will not understand them. This time I stayed.
+It is called **[MindCache](https://github.com/SpreadSheets600/MindCache)**, and it was my project for the fest. You know when you remember a page, but only in a "that one blue site with the thing" way ? You type that, and it finds the page. I usually run away from ML projects because I am scared I will not understand them. This time I stayed.
 
 And it works because of the map. Every page you visit becomes a few dots. Your terrible description becomes a dot too. Then it just looks at who is standing nearby.
 
@@ -242,9 +243,9 @@ I don't have many proud moments, so please let me stand here for a second.
 
 ...
 
-Okay. And you know what gets me ? I gave a thousand words to an exam I did not study for, and four lines to the best day of my year. I did start writing the full story. It is called *Unexpected Victories Are The Sweetest* and it is sitting in my drafts, unfinished. Guess who I left it for.
+Okay. And you know what gets me ? I gave a thousand words to an exam I did not study for, and four lines to the best day of my year. I did start writing the full story. It is called _Unexpected Victories Are The Sweetest_ and it is sitting in my drafts, unfinished. Guess who I left it for.
 
----
+***
 
 ## They Gave Me Responsibilities. On Purpose.
 
@@ -264,7 +265,7 @@ You have seen what I do when I have an exam in the morning. A thousand words, mi
 
 ![Meme: buff doge is me when 102 people are waiting for me. Sad doge is me when it is just me and one quiz](/uploads/tomorrow-meme-doge.webp)
 
----
+***
 
 ## The Part I Can't Make Funny
 
@@ -298,7 +299,7 @@ I was busy on GitHub on 311 days this year. So it is not that I was lazy. I was 
 
 Nobody stopped me. There is no villain in this one. I laughed about it for half of this post because it is easier to say it that way, but I wanted those things. I really did. And I let them go, one "tomorrow" at a time.
 
----
+***
 
 ## But Also,
 
@@ -310,9 +311,9 @@ There was this one day with two exams, and I had studied for neither. But that d
 
 I have read a lot of advice this year. I don't think any of it beats that.
 
-There were more of those. *Nightreign* with the boys, with characters we had no business picking. A grainy little horror game with my friends. Going to my grandpa's house to vote for the first time in my life. ( Democracy did not send a thank you note. )
+There were more of those. _Nightreign_ with the boys, with characters we had no business picking. A grainy little horror game with my friends. Going to my grandpa's house to vote for the first time in my life. ( Democracy did not send a thank you note. )
 
----
+***
 
 ## The Page That Just Stops
 
@@ -340,7 +341,7 @@ I once wrote on this very blog that I don't write daily because there is no one 
 
 Well. I am later. I am the one reading. And I was so happy to find those four lines, you have no idea. I just wish you had left me more.
 
----
+***
 
 ## Dear Tomorrow Me
 
